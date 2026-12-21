@@ -12689,9 +12689,9 @@ type AsnWhoisLookupResponseParsedWhoisResponse struct {
 	Status            bool                                                              `json:"status" url:"status"`
 	WhoisServer       string                                                            `json:"whois_server" url:"whois_server"`
 	AutNums           []*AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem           `json:"aut_nums" url:"aut_nums"`
-	Organization      *AsnWhoisLookupResponseParsedWhoisResponseOrganization            `json:"organization" url:"organization"`
+	Organization      *AsnWhoisLookupResponseParsedWhoisResponseOrganization            `json:"organization,omitempty" url:"organization,omitempty"`
 	TechnicalContacts []*AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem `json:"technical_contacts" url:"technical_contacts"`
-	AbuseContacts     []*AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem     `json:"abuse_contacts" url:"abuse_contacts"`
+	AbuseContacts     []*AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem     `json:"abuse_contacts,omitempty" url:"abuse_contacts,omitempty"`
 	// Timestamp when the WHOIS query was executed, in `YYYY-MM-DD HH:mm:ss` format — not ISO 8601 (no `T` separator, no milliseconds, no `Z`).
 	QueryTime *string `json:"query_time,omitempty" url:"query_time,omitempty"`
 	// Raw referral WHOIS (rwhois) text, when the registry delegates to a referral server.
@@ -12900,8 +12900,8 @@ var (
 
 type AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem struct {
 	Handle string   `json:"handle" url:"handle"`
-	Name   string   `json:"name" url:"name"`
-	Email  []string `json:"email" url:"email"`
+	Name   *string  `json:"name,omitempty" url:"name,omitempty"`
+	Email  []string `json:"email,omitempty" url:"email,omitempty"`
 	Phone  []string `json:"phone,omitempty" url:"phone,omitempty"`
 	Source *string  `json:"source,omitempty" url:"source,omitempty"`
 
@@ -12919,9 +12919,9 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem) GetHandle()
 	return a.Handle
 }
 
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem) GetName() string {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem) GetName() *string {
 	if a == nil {
-		return ""
+		return nil
 	}
 	return a.Name
 }
@@ -12972,7 +12972,7 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem) SetHandle(h
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem) SetName(name string) {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem) SetName(name *string) {
 	a.Name = name
 	a.require(asnWhoisLookupResponseParsedWhoisResponseAbuseContactsItemFieldName)
 }
@@ -13067,29 +13067,29 @@ var (
 )
 
 type AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem struct {
-	AutNum                 string    `json:"aut_num" url:"aut_num"`
-	AsHandle               string    `json:"as_handle" url:"as_handle"`
-	AsName                 string    `json:"as_name" url:"as_name"`
-	TechContacts           []string  `json:"tech_contacts" url:"tech_contacts"`
-	AbuseContacts          []string  `json:"abuse_contacts" url:"abuse_contacts"`
-	DateCreated            time.Time `json:"date_created" url:"date_created" format:"date"`
-	DateUpdated            time.Time `json:"date_updated" url:"date_updated" format:"date"`
-	Source                 string    `json:"source" url:"source"`
-	Description            *string   `json:"description,omitempty" url:"description,omitempty"`
-	Country                *string   `json:"country,omitempty" url:"country,omitempty"`
-	Status                 []string  `json:"status,omitempty" url:"status,omitempty"`
-	MemberOf               []string  `json:"member_of,omitempty" url:"member_of,omitempty"`
-	ImportVia              []string  `json:"import_via,omitempty" url:"import_via,omitempty"`
-	Import                 []string  `json:"import,omitempty" url:"import,omitempty"`
-	MpImport               []string  `json:"mp_import,omitempty" url:"mp_import,omitempty"`
-	ExportVia              []string  `json:"export_via,omitempty" url:"export_via,omitempty"`
-	Export                 []string  `json:"export,omitempty" url:"export,omitempty"`
-	MpExport               []string  `json:"mp_export,omitempty" url:"mp_export,omitempty"`
-	Default                []string  `json:"default,omitempty" url:"default,omitempty"`
-	MpDefault              []string  `json:"mp_default,omitempty" url:"mp_default,omitempty"`
-	Organization           *string   `json:"organization,omitempty" url:"organization,omitempty"`
-	SponsoringOrganization *string   `json:"sponsoring_organization,omitempty" url:"sponsoring_organization,omitempty"`
-	AdminContacts          []string  `json:"admin_contacts,omitempty" url:"admin_contacts,omitempty"`
+	AutNum                 string     `json:"aut_num" url:"aut_num"`
+	AsHandle               *string    `json:"as_handle,omitempty" url:"as_handle,omitempty"`
+	AsName                 *string    `json:"as_name,omitempty" url:"as_name,omitempty"`
+	TechContacts           []string   `json:"tech_contacts" url:"tech_contacts"`
+	AbuseContacts          []string   `json:"abuse_contacts,omitempty" url:"abuse_contacts,omitempty"`
+	DateCreated            *time.Time `json:"date_created,omitempty" url:"date_created,omitempty" format:"date"`
+	DateUpdated            *time.Time `json:"date_updated,omitempty" url:"date_updated,omitempty" format:"date"`
+	Source                 string     `json:"source" url:"source"`
+	Description            []string   `json:"description,omitempty" url:"description,omitempty"`
+	Country                *string    `json:"country,omitempty" url:"country,omitempty"`
+	Status                 *string    `json:"status,omitempty" url:"status,omitempty"`
+	MemberOf               []string   `json:"member_of,omitempty" url:"member_of,omitempty"`
+	ImportVia              []string   `json:"import_via,omitempty" url:"import_via,omitempty"`
+	Import                 []string   `json:"import,omitempty" url:"import,omitempty"`
+	MpImport               []string   `json:"mp_import,omitempty" url:"mp_import,omitempty"`
+	ExportVia              []string   `json:"export_via,omitempty" url:"export_via,omitempty"`
+	Export                 []string   `json:"export,omitempty" url:"export,omitempty"`
+	MpExport               []string   `json:"mp_export,omitempty" url:"mp_export,omitempty"`
+	Default                []string   `json:"default,omitempty" url:"default,omitempty"`
+	MpDefault              []string   `json:"mp_default,omitempty" url:"mp_default,omitempty"`
+	Organization           *string    `json:"organization,omitempty" url:"organization,omitempty"`
+	SponsoringOrganization *string    `json:"sponsoring_organization,omitempty" url:"sponsoring_organization,omitempty"`
+	AdminContacts          []string   `json:"admin_contacts,omitempty" url:"admin_contacts,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -13105,16 +13105,16 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetAutNum() strin
 	return a.AutNum
 }
 
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetAsHandle() string {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetAsHandle() *string {
 	if a == nil {
-		return ""
+		return nil
 	}
 	return a.AsHandle
 }
 
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetAsName() string {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetAsName() *string {
 	if a == nil {
-		return ""
+		return nil
 	}
 	return a.AsName
 }
@@ -13133,16 +13133,16 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetAbuseContacts(
 	return a.AbuseContacts
 }
 
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetDateCreated() time.Time {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetDateCreated() *time.Time {
 	if a == nil {
-		return time.Time{}
+		return nil
 	}
 	return a.DateCreated
 }
 
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetDateUpdated() time.Time {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetDateUpdated() *time.Time {
 	if a == nil {
-		return time.Time{}
+		return nil
 	}
 	return a.DateUpdated
 }
@@ -13154,7 +13154,7 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetSource() strin
 	return a.Source
 }
 
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetDescription() *string {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetDescription() []string {
 	if a == nil {
 		return nil
 	}
@@ -13168,7 +13168,7 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetCountry() *str
 	return a.Country
 }
 
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetStatus() []string {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) GetStatus() *string {
 	if a == nil {
 		return nil
 	}
@@ -13284,14 +13284,14 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetAutNum(autNum 
 
 // SetAsHandle sets the AsHandle field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetAsHandle(asHandle string) {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetAsHandle(asHandle *string) {
 	a.AsHandle = asHandle
 	a.require(asnWhoisLookupResponseParsedWhoisResponseAutNumsItemFieldAsHandle)
 }
 
 // SetAsName sets the AsName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetAsName(asName string) {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetAsName(asName *string) {
 	a.AsName = asName
 	a.require(asnWhoisLookupResponseParsedWhoisResponseAutNumsItemFieldAsName)
 }
@@ -13312,14 +13312,14 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetAbuseContacts(
 
 // SetDateCreated sets the DateCreated field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetDateCreated(dateCreated time.Time) {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetDateCreated(dateCreated *time.Time) {
 	a.DateCreated = dateCreated
 	a.require(asnWhoisLookupResponseParsedWhoisResponseAutNumsItemFieldDateCreated)
 }
 
 // SetDateUpdated sets the DateUpdated field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetDateUpdated(dateUpdated time.Time) {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetDateUpdated(dateUpdated *time.Time) {
 	a.DateUpdated = dateUpdated
 	a.require(asnWhoisLookupResponseParsedWhoisResponseAutNumsItemFieldDateUpdated)
 }
@@ -13333,7 +13333,7 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetSource(source 
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetDescription(description *string) {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetDescription(description []string) {
 	a.Description = description
 	a.require(asnWhoisLookupResponseParsedWhoisResponseAutNumsItemFieldDescription)
 }
@@ -13347,7 +13347,7 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetCountry(countr
 
 // SetStatus sets the Status field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetStatus(status []string) {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) SetStatus(status *string) {
 	a.Status = status
 	a.require(asnWhoisLookupResponseParsedWhoisResponseAutNumsItemFieldStatus)
 }
@@ -13440,8 +13440,8 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) UnmarshalJSON(dat
 	type embed AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem
 	var unmarshaler = struct {
 		embed
-		DateCreated *internal.Date `json:"date_created"`
-		DateUpdated *internal.Date `json:"date_updated"`
+		DateCreated *internal.Date `json:"date_created,omitempty"`
+		DateUpdated *internal.Date `json:"date_updated,omitempty"`
 	}{
 		embed: embed(*a),
 	}
@@ -13449,8 +13449,8 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) UnmarshalJSON(dat
 		return err
 	}
 	*a = AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(unmarshaler.embed)
-	a.DateCreated = unmarshaler.DateCreated.Time()
-	a.DateUpdated = unmarshaler.DateUpdated.Time()
+	a.DateCreated = unmarshaler.DateCreated.TimePtr()
+	a.DateUpdated = unmarshaler.DateUpdated.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *a)
 	if err != nil {
 		return err
@@ -13464,12 +13464,12 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem) MarshalJSON() ([]
 	type embed AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem
 	var marshaler = struct {
 		embed
-		DateCreated *internal.Date `json:"date_created"`
-		DateUpdated *internal.Date `json:"date_updated"`
+		DateCreated *internal.Date `json:"date_created,omitempty"`
+		DateUpdated *internal.Date `json:"date_updated,omitempty"`
 	}{
 		embed:       embed(*a),
-		DateCreated: internal.NewDate(a.DateCreated),
-		DateUpdated: internal.NewDate(a.DateUpdated),
+		DateCreated: internal.NewOptionalDate(a.DateCreated),
+		DateUpdated: internal.NewOptionalDate(a.DateUpdated),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
 	return json.Marshal(explicitMarshaler)
@@ -13774,8 +13774,8 @@ var (
 
 type AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem struct {
 	Handle string   `json:"handle" url:"handle"`
-	Name   string   `json:"name" url:"name"`
-	Email  []string `json:"email" url:"email"`
+	Name   *string  `json:"name,omitempty" url:"name,omitempty"`
+	Email  []string `json:"email,omitempty" url:"email,omitempty"`
 	Phone  []string `json:"phone,omitempty" url:"phone,omitempty"`
 	Source *string  `json:"source,omitempty" url:"source,omitempty"`
 
@@ -13793,9 +13793,9 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem) GetHand
 	return a.Handle
 }
 
-func (a *AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem) GetName() string {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem) GetName() *string {
 	if a == nil {
-		return ""
+		return nil
 	}
 	return a.Name
 }
@@ -13846,7 +13846,7 @@ func (a *AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem) SetHand
 
 // SetName sets the Name field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (a *AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem) SetName(name string) {
+func (a *AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem) SetName(name *string) {
 	a.Name = name
 	a.require(asnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItemFieldName)
 }
@@ -21668,7 +21668,7 @@ type BulkDomainDNSLookupResponseBulkDNSInfoItem struct {
 	DomainRegistered *bool `json:"domainRegistered,omitempty" url:"domainRegistered,omitempty"`
 	// Queried IP address, present when this result is for reverse DNS (PTR) enrichment instead of a domain name.
 	IPAddress *string                                             `json:"ipAddress,omitempty" url:"ipAddress,omitempty"`
-	DNSTypes  *BulkDomainDNSLookupResponseBulkDNSInfoItemDNSTypes `json:"dnsTypes" url:"dnsTypes"`
+	DNSTypes  *BulkDomainDNSLookupResponseBulkDNSInfoItemDNSTypes `json:"dnsTypes,omitempty" url:"dnsTypes,omitempty"`
 	// List of DNS records, each based on its type.
 	DNSRecords []*BulkDomainDNSLookupResponseBulkDNSInfoItemDNSRecordsItem `json:"dnsRecords" url:"dnsRecords"`
 
@@ -29834,8 +29834,8 @@ type BulkEmailValidateResponseEmailResponseItem struct {
 	ValidEmail  BulkEmailValidateResponseEmailResponseItemValidEmail `json:"validEmail" url:"validEmail"`
 	ValidSyntax bool                                                 `json:"validSyntax" url:"validSyntax"`
 	Domain      *BulkEmailValidateResponseEmailResponseItemDomain    `json:"domain" url:"domain"`
-	Account     *BulkEmailValidateResponseEmailResponseItemAccount   `json:"account" url:"account"`
-	DNS         *BulkEmailValidateResponseEmailResponseItemDNS       `json:"dns" url:"dns"`
+	Account     *BulkEmailValidateResponseEmailResponseItemAccount   `json:"account,omitempty" url:"account,omitempty"`
+	DNS         *BulkEmailValidateResponseEmailResponseItemDNS       `json:"dns,omitempty" url:"dns,omitempty"`
 	IP          *string                                              `json:"ip,omitempty" url:"ip,omitempty"`
 	Address     *BulkEmailValidateResponseEmailResponseItemAddress   `json:"address,omitempty" url:"address,omitempty"`
 
@@ -30574,8 +30574,8 @@ type BulkEmailValidateResponseEmailResponseItemAddressSecurity struct {
 	ThreatScore     float64 `json:"threat_score" url:"threat_score"`
 	IsTor           bool    `json:"is_tor" url:"is_tor"`
 	IsProxy         bool    `json:"is_proxy" url:"is_proxy"`
-	ProxyType       string  `json:"proxy_type" url:"proxy_type"`
-	ProxyProvider   string  `json:"proxy_provider" url:"proxy_provider"`
+	ProxyType       *string `json:"proxy_type,omitempty" url:"proxy_type,omitempty"`
+	ProxyProvider   *string `json:"proxy_provider,omitempty" url:"proxy_provider,omitempty"`
 	IsAnonymous     bool    `json:"is_anonymous" url:"is_anonymous"`
 	IsKnownAttacker bool    `json:"is_known_attacker" url:"is_known_attacker"`
 	IsSpam          bool    `json:"is_spam" url:"is_spam"`
@@ -30611,16 +30611,16 @@ func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) GetIsProxy()
 	return b.IsProxy
 }
 
-func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) GetProxyType() string {
+func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) GetProxyType() *string {
 	if b == nil {
-		return ""
+		return nil
 	}
 	return b.ProxyType
 }
 
-func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) GetProxyProvider() string {
+func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) GetProxyProvider() *string {
 	if b == nil {
-		return ""
+		return nil
 	}
 	return b.ProxyProvider
 }
@@ -30706,14 +30706,14 @@ func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) SetIsProxy(i
 
 // SetProxyType sets the ProxyType field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) SetProxyType(proxyType string) {
+func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) SetProxyType(proxyType *string) {
 	b.ProxyType = proxyType
 	b.require(bulkEmailValidateResponseEmailResponseItemAddressSecurityFieldProxyType)
 }
 
 // SetProxyProvider sets the ProxyProvider field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) SetProxyProvider(proxyProvider string) {
+func (b *BulkEmailValidateResponseEmailResponseItemAddressSecurity) SetProxyProvider(proxyProvider *string) {
 	b.ProxyProvider = proxyProvider
 	b.require(bulkEmailValidateResponseEmailResponseItemAddressSecurityFieldProxyProvider)
 }
@@ -30916,9 +30916,9 @@ var (
 
 type BulkEmailValidateResponseEmailResponseItemDomain struct {
 	Name        string `json:"name" url:"name"`
-	Disposable  bool   `json:"disposable" url:"disposable"`
-	Spam        bool   `json:"spam" url:"spam"`
-	Free        bool   `json:"free" url:"free"`
+	Disposable  *bool  `json:"disposable,omitempty" url:"disposable,omitempty"`
+	Spam        *bool  `json:"spam,omitempty" url:"spam,omitempty"`
+	Free        *bool  `json:"free,omitempty" url:"free,omitempty"`
 	CatchAll    *bool  `json:"catchAll,omitempty" url:"catchAll,omitempty"`
 	ValidDomain bool   `json:"validDomain" url:"validDomain"`
 
@@ -30936,23 +30936,23 @@ func (b *BulkEmailValidateResponseEmailResponseItemDomain) GetName() string {
 	return b.Name
 }
 
-func (b *BulkEmailValidateResponseEmailResponseItemDomain) GetDisposable() bool {
+func (b *BulkEmailValidateResponseEmailResponseItemDomain) GetDisposable() *bool {
 	if b == nil {
-		return false
+		return nil
 	}
 	return b.Disposable
 }
 
-func (b *BulkEmailValidateResponseEmailResponseItemDomain) GetSpam() bool {
+func (b *BulkEmailValidateResponseEmailResponseItemDomain) GetSpam() *bool {
 	if b == nil {
-		return false
+		return nil
 	}
 	return b.Spam
 }
 
-func (b *BulkEmailValidateResponseEmailResponseItemDomain) GetFree() bool {
+func (b *BulkEmailValidateResponseEmailResponseItemDomain) GetFree() *bool {
 	if b == nil {
-		return false
+		return nil
 	}
 	return b.Free
 }
@@ -30996,21 +30996,21 @@ func (b *BulkEmailValidateResponseEmailResponseItemDomain) SetName(name string) 
 
 // SetDisposable sets the Disposable field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BulkEmailValidateResponseEmailResponseItemDomain) SetDisposable(disposable bool) {
+func (b *BulkEmailValidateResponseEmailResponseItemDomain) SetDisposable(disposable *bool) {
 	b.Disposable = disposable
 	b.require(bulkEmailValidateResponseEmailResponseItemDomainFieldDisposable)
 }
 
 // SetSpam sets the Spam field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BulkEmailValidateResponseEmailResponseItemDomain) SetSpam(spam bool) {
+func (b *BulkEmailValidateResponseEmailResponseItemDomain) SetSpam(spam *bool) {
 	b.Spam = spam
 	b.require(bulkEmailValidateResponseEmailResponseItemDomainFieldSpam)
 }
 
 // SetFree sets the Free field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (b *BulkEmailValidateResponseEmailResponseItemDomain) SetFree(free bool) {
+func (b *BulkEmailValidateResponseEmailResponseItemDomain) SetFree(free *bool) {
 	b.Free = free
 	b.require(bulkEmailValidateResponseEmailResponseItemDomainFieldFree)
 }
@@ -58217,7 +58217,7 @@ type DomainDNSLookupResponse struct {
 	DomainName *string `json:"domainName,omitempty" url:"domainName,omitempty"`
 	// Indicates whether the domain is registered.
 	DomainRegistered *bool                            `json:"domainRegistered,omitempty" url:"domainRegistered,omitempty"`
-	DNSTypes         *DomainDNSLookupResponseDNSTypes `json:"dnsTypes" url:"dnsTypes"`
+	DNSTypes         *DomainDNSLookupResponseDNSTypes `json:"dnsTypes,omitempty" url:"dnsTypes,omitempty"`
 	// List of DNS records, each based on its type.
 	DNSRecords []*DomainDNSLookupResponseDNSRecordsItem `json:"dnsRecords" url:"dnsRecords"`
 	// IP address queried (present when ipAddress parameter is used instead of host-name).
@@ -67047,9 +67047,9 @@ var (
 )
 
 type DomainSslChainLookupResponseSslCertificatesItemExtensions struct {
-	AuthorityKeyIdentifier  string                                                                              `json:"authorityKeyIdentifier" url:"authorityKeyIdentifier"`
-	SubjectKeyIdentifier    string                                                                              `json:"subjectKeyIdentifier" url:"subjectKeyIdentifier"`
-	KeyUsages               []string                                                                            `json:"keyUsages" url:"keyUsages"`
+	AuthorityKeyIdentifier  *string                                                                             `json:"authorityKeyIdentifier,omitempty" url:"authorityKeyIdentifier,omitempty"`
+	SubjectKeyIdentifier    *string                                                                             `json:"subjectKeyIdentifier,omitempty" url:"subjectKeyIdentifier,omitempty"`
+	KeyUsages               []string                                                                            `json:"keyUsages,omitempty" url:"keyUsages,omitempty"`
 	ExtendedKeyUsages       []string                                                                            `json:"extendedKeyUsages,omitempty" url:"extendedKeyUsages,omitempty"`
 	CrlDistributionPoints   []string                                                                            `json:"crlDistributionPoints,omitempty" url:"crlDistributionPoints,omitempty"`
 	AuthorityInfoAccess     *DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess       `json:"authorityInfoAccess,omitempty" url:"authorityInfoAccess,omitempty"`
@@ -67063,16 +67063,16 @@ type DomainSslChainLookupResponseSslCertificatesItemExtensions struct {
 	rawJSON         json.RawMessage
 }
 
-func (d *DomainSslChainLookupResponseSslCertificatesItemExtensions) GetAuthorityKeyIdentifier() string {
+func (d *DomainSslChainLookupResponseSslCertificatesItemExtensions) GetAuthorityKeyIdentifier() *string {
 	if d == nil {
-		return ""
+		return nil
 	}
 	return d.AuthorityKeyIdentifier
 }
 
-func (d *DomainSslChainLookupResponseSslCertificatesItemExtensions) GetSubjectKeyIdentifier() string {
+func (d *DomainSslChainLookupResponseSslCertificatesItemExtensions) GetSubjectKeyIdentifier() *string {
 	if d == nil {
-		return ""
+		return nil
 	}
 	return d.SubjectKeyIdentifier
 }
@@ -67137,14 +67137,14 @@ func (d *DomainSslChainLookupResponseSslCertificatesItemExtensions) require(fiel
 
 // SetAuthorityKeyIdentifier sets the AuthorityKeyIdentifier field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DomainSslChainLookupResponseSslCertificatesItemExtensions) SetAuthorityKeyIdentifier(authorityKeyIdentifier string) {
+func (d *DomainSslChainLookupResponseSslCertificatesItemExtensions) SetAuthorityKeyIdentifier(authorityKeyIdentifier *string) {
 	d.AuthorityKeyIdentifier = authorityKeyIdentifier
 	d.require(domainSslChainLookupResponseSslCertificatesItemExtensionsFieldAuthorityKeyIdentifier)
 }
 
 // SetSubjectKeyIdentifier sets the SubjectKeyIdentifier field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DomainSslChainLookupResponseSslCertificatesItemExtensions) SetSubjectKeyIdentifier(subjectKeyIdentifier string) {
+func (d *DomainSslChainLookupResponseSslCertificatesItemExtensions) SetSubjectKeyIdentifier(subjectKeyIdentifier *string) {
 	d.SubjectKeyIdentifier = subjectKeyIdentifier
 	d.require(domainSslChainLookupResponseSslCertificatesItemExtensionsFieldSubjectKeyIdentifier)
 }
@@ -68959,9 +68959,9 @@ var (
 )
 
 type DomainSslLookupResponseSslCertificatesItemExtensions struct {
-	AuthorityKeyIdentifier  string                                                                         `json:"authorityKeyIdentifier" url:"authorityKeyIdentifier"`
-	SubjectKeyIdentifier    string                                                                         `json:"subjectKeyIdentifier" url:"subjectKeyIdentifier"`
-	KeyUsages               []string                                                                       `json:"keyUsages" url:"keyUsages"`
+	AuthorityKeyIdentifier  *string                                                                        `json:"authorityKeyIdentifier,omitempty" url:"authorityKeyIdentifier,omitempty"`
+	SubjectKeyIdentifier    *string                                                                        `json:"subjectKeyIdentifier,omitempty" url:"subjectKeyIdentifier,omitempty"`
+	KeyUsages               []string                                                                       `json:"keyUsages,omitempty" url:"keyUsages,omitempty"`
 	ExtendedKeyUsages       []string                                                                       `json:"extendedKeyUsages,omitempty" url:"extendedKeyUsages,omitempty"`
 	CrlDistributionPoints   []string                                                                       `json:"crlDistributionPoints,omitempty" url:"crlDistributionPoints,omitempty"`
 	AuthorityInfoAccess     *DomainSslLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess       `json:"authorityInfoAccess,omitempty" url:"authorityInfoAccess,omitempty"`
@@ -68975,16 +68975,16 @@ type DomainSslLookupResponseSslCertificatesItemExtensions struct {
 	rawJSON         json.RawMessage
 }
 
-func (d *DomainSslLookupResponseSslCertificatesItemExtensions) GetAuthorityKeyIdentifier() string {
+func (d *DomainSslLookupResponseSslCertificatesItemExtensions) GetAuthorityKeyIdentifier() *string {
 	if d == nil {
-		return ""
+		return nil
 	}
 	return d.AuthorityKeyIdentifier
 }
 
-func (d *DomainSslLookupResponseSslCertificatesItemExtensions) GetSubjectKeyIdentifier() string {
+func (d *DomainSslLookupResponseSslCertificatesItemExtensions) GetSubjectKeyIdentifier() *string {
 	if d == nil {
-		return ""
+		return nil
 	}
 	return d.SubjectKeyIdentifier
 }
@@ -69049,14 +69049,14 @@ func (d *DomainSslLookupResponseSslCertificatesItemExtensions) require(field *bi
 
 // SetAuthorityKeyIdentifier sets the AuthorityKeyIdentifier field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DomainSslLookupResponseSslCertificatesItemExtensions) SetAuthorityKeyIdentifier(authorityKeyIdentifier string) {
+func (d *DomainSslLookupResponseSslCertificatesItemExtensions) SetAuthorityKeyIdentifier(authorityKeyIdentifier *string) {
 	d.AuthorityKeyIdentifier = authorityKeyIdentifier
 	d.require(domainSslLookupResponseSslCertificatesItemExtensionsFieldAuthorityKeyIdentifier)
 }
 
 // SetSubjectKeyIdentifier sets the SubjectKeyIdentifier field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (d *DomainSslLookupResponseSslCertificatesItemExtensions) SetSubjectKeyIdentifier(subjectKeyIdentifier string) {
+func (d *DomainSslLookupResponseSslCertificatesItemExtensions) SetSubjectKeyIdentifier(subjectKeyIdentifier *string) {
 	d.SubjectKeyIdentifier = subjectKeyIdentifier
 	d.require(domainSslLookupResponseSslCertificatesItemExtensionsFieldSubjectKeyIdentifier)
 }
@@ -82331,8 +82331,8 @@ type EmailValidateResponse struct {
 	ValidEmail  EmailValidateResponseValidEmail `json:"validEmail" url:"validEmail"`
 	ValidSyntax bool                            `json:"validSyntax" url:"validSyntax"`
 	Domain      *EmailValidateResponseDomain    `json:"domain" url:"domain"`
-	Account     *EmailValidateResponseAccount   `json:"account" url:"account"`
-	DNS         *EmailValidateResponseDNS       `json:"dns" url:"dns"`
+	Account     *EmailValidateResponseAccount   `json:"account,omitempty" url:"account,omitempty"`
+	DNS         *EmailValidateResponseDNS       `json:"dns,omitempty" url:"dns,omitempty"`
 	IP          *string                         `json:"ip,omitempty" url:"ip,omitempty"`
 	Address     *EmailValidateResponseAddress   `json:"address,omitempty" url:"address,omitempty"`
 
@@ -83071,8 +83071,8 @@ type EmailValidateResponseAddressSecurity struct {
 	ThreatScore     float64 `json:"threat_score" url:"threat_score"`
 	IsTor           bool    `json:"is_tor" url:"is_tor"`
 	IsProxy         bool    `json:"is_proxy" url:"is_proxy"`
-	ProxyType       string  `json:"proxy_type" url:"proxy_type"`
-	ProxyProvider   string  `json:"proxy_provider" url:"proxy_provider"`
+	ProxyType       *string `json:"proxy_type,omitempty" url:"proxy_type,omitempty"`
+	ProxyProvider   *string `json:"proxy_provider,omitempty" url:"proxy_provider,omitempty"`
 	IsAnonymous     bool    `json:"is_anonymous" url:"is_anonymous"`
 	IsKnownAttacker bool    `json:"is_known_attacker" url:"is_known_attacker"`
 	IsSpam          bool    `json:"is_spam" url:"is_spam"`
@@ -83108,16 +83108,16 @@ func (e *EmailValidateResponseAddressSecurity) GetIsProxy() bool {
 	return e.IsProxy
 }
 
-func (e *EmailValidateResponseAddressSecurity) GetProxyType() string {
+func (e *EmailValidateResponseAddressSecurity) GetProxyType() *string {
 	if e == nil {
-		return ""
+		return nil
 	}
 	return e.ProxyType
 }
 
-func (e *EmailValidateResponseAddressSecurity) GetProxyProvider() string {
+func (e *EmailValidateResponseAddressSecurity) GetProxyProvider() *string {
 	if e == nil {
-		return ""
+		return nil
 	}
 	return e.ProxyProvider
 }
@@ -83203,14 +83203,14 @@ func (e *EmailValidateResponseAddressSecurity) SetIsProxy(isProxy bool) {
 
 // SetProxyType sets the ProxyType field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EmailValidateResponseAddressSecurity) SetProxyType(proxyType string) {
+func (e *EmailValidateResponseAddressSecurity) SetProxyType(proxyType *string) {
 	e.ProxyType = proxyType
 	e.require(emailValidateResponseAddressSecurityFieldProxyType)
 }
 
 // SetProxyProvider sets the ProxyProvider field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EmailValidateResponseAddressSecurity) SetProxyProvider(proxyProvider string) {
+func (e *EmailValidateResponseAddressSecurity) SetProxyProvider(proxyProvider *string) {
 	e.ProxyProvider = proxyProvider
 	e.require(emailValidateResponseAddressSecurityFieldProxyProvider)
 }
@@ -83413,9 +83413,9 @@ var (
 
 type EmailValidateResponseDomain struct {
 	Name        string `json:"name" url:"name"`
-	Disposable  bool   `json:"disposable" url:"disposable"`
-	Spam        bool   `json:"spam" url:"spam"`
-	Free        bool   `json:"free" url:"free"`
+	Disposable  *bool  `json:"disposable,omitempty" url:"disposable,omitempty"`
+	Spam        *bool  `json:"spam,omitempty" url:"spam,omitempty"`
+	Free        *bool  `json:"free,omitempty" url:"free,omitempty"`
 	CatchAll    *bool  `json:"catchAll,omitempty" url:"catchAll,omitempty"`
 	ValidDomain bool   `json:"validDomain" url:"validDomain"`
 
@@ -83433,23 +83433,23 @@ func (e *EmailValidateResponseDomain) GetName() string {
 	return e.Name
 }
 
-func (e *EmailValidateResponseDomain) GetDisposable() bool {
+func (e *EmailValidateResponseDomain) GetDisposable() *bool {
 	if e == nil {
-		return false
+		return nil
 	}
 	return e.Disposable
 }
 
-func (e *EmailValidateResponseDomain) GetSpam() bool {
+func (e *EmailValidateResponseDomain) GetSpam() *bool {
 	if e == nil {
-		return false
+		return nil
 	}
 	return e.Spam
 }
 
-func (e *EmailValidateResponseDomain) GetFree() bool {
+func (e *EmailValidateResponseDomain) GetFree() *bool {
 	if e == nil {
-		return false
+		return nil
 	}
 	return e.Free
 }
@@ -83493,21 +83493,21 @@ func (e *EmailValidateResponseDomain) SetName(name string) {
 
 // SetDisposable sets the Disposable field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EmailValidateResponseDomain) SetDisposable(disposable bool) {
+func (e *EmailValidateResponseDomain) SetDisposable(disposable *bool) {
 	e.Disposable = disposable
 	e.require(emailValidateResponseDomainFieldDisposable)
 }
 
 // SetSpam sets the Spam field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EmailValidateResponseDomain) SetSpam(spam bool) {
+func (e *EmailValidateResponseDomain) SetSpam(spam *bool) {
 	e.Spam = spam
 	e.require(emailValidateResponseDomainFieldSpam)
 }
 
 // SetFree sets the Free field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EmailValidateResponseDomain) SetFree(free bool) {
+func (e *EmailValidateResponseDomain) SetFree(free *bool) {
 	e.Free = free
 	e.require(emailValidateResponseDomainFieldFree)
 }
@@ -98675,7 +98675,7 @@ type IbanValidateResponseBankData struct {
 	// Branch code extracted from IBAN for some countries.
 	BranchCode *string `json:"branch_code,omitempty" url:"branch_code,omitempty"`
 	// Country name extracted from IBAN.
-	Country string `json:"country" url:"country"`
+	Country *string `json:"country,omitempty" url:"country,omitempty"`
 	// Alpha-2 standard country code extracted from IBAN.
 	CountryIso2 string `json:"country_iso2" url:"country_iso2"`
 	// City / branch name for respective bank extracted from IBAN for some countries.
@@ -98685,7 +98685,7 @@ type IbanValidateResponseBankData struct {
 	// Account number extracted from IBAN
 	Account *string `json:"account,omitempty" url:"account,omitempty"`
 	// Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)
-	Sepa bool `json:"sepa" url:"sepa"`
+	Sepa *bool `json:"sepa,omitempty" url:"sepa,omitempty"`
 	// Name of the branch or office. Null when not resolvable.
 	BranchName *string `json:"branch_name,omitempty" url:"branch_name,omitempty"`
 	// Type of institution: "FIIN" (financial institution) or "NFIN" (non-financial institution). Null when not resolvable.
@@ -98728,9 +98728,9 @@ func (i *IbanValidateResponseBankData) GetBranchCode() *string {
 	return i.BranchCode
 }
 
-func (i *IbanValidateResponseBankData) GetCountry() string {
+func (i *IbanValidateResponseBankData) GetCountry() *string {
 	if i == nil {
-		return ""
+		return nil
 	}
 	return i.Country
 }
@@ -98763,9 +98763,9 @@ func (i *IbanValidateResponseBankData) GetAccount() *string {
 	return i.Account
 }
 
-func (i *IbanValidateResponseBankData) GetSepa() bool {
+func (i *IbanValidateResponseBankData) GetSepa() *bool {
 	if i == nil {
-		return false
+		return nil
 	}
 	return i.Sepa
 }
@@ -98837,7 +98837,7 @@ func (i *IbanValidateResponseBankData) SetBranchCode(branchCode *string) {
 
 // SetCountry sets the Country field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (i *IbanValidateResponseBankData) SetCountry(country string) {
+func (i *IbanValidateResponseBankData) SetCountry(country *string) {
 	i.Country = country
 	i.require(ibanValidateResponseBankDataFieldCountry)
 }
@@ -98872,7 +98872,7 @@ func (i *IbanValidateResponseBankData) SetAccount(account *string) {
 
 // SetSepa sets the Sepa field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (i *IbanValidateResponseBankData) SetSepa(sepa bool) {
+func (i *IbanValidateResponseBankData) SetSepa(sepa *bool) {
 	i.Sepa = sepa
 	i.require(ibanValidateResponseBankDataFieldSepa)
 }

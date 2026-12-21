@@ -36127,7 +36127,7 @@ func TestSettersAsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem(t *te
 
 	t.Run("SetName", func(t *testing.T) {
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem{}
-		var fernTestValueName string
+		var fernTestValueName *string
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
 		assert.NotNil(t, obj.explicitFields)
@@ -36187,11 +36187,21 @@ func TestGettersAsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem(t *te
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem{}
-		var expected string
+		var expected *string
 		obj.Name = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem{}
+		obj.Name = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetName(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetName_NilReceiver", func(t *testing.T) {
@@ -36343,7 +36353,7 @@ func TestSettersMarkExplicitAsnWhoisLookupResponseParsedWhoisResponseAbuseContac
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem{}
-		var fernTestValueName string
+		var fernTestValueName *string
 
 		// Act
 		obj.SetName(fernTestValueName)
@@ -36476,7 +36486,7 @@ func TestSettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 
 	t.Run("SetAsHandle", func(t *testing.T) {
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueAsHandle string
+		var fernTestValueAsHandle *string
 		obj.SetAsHandle(fernTestValueAsHandle)
 		assert.Equal(t, fernTestValueAsHandle, obj.AsHandle)
 		assert.NotNil(t, obj.explicitFields)
@@ -36484,7 +36494,7 @@ func TestSettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 
 	t.Run("SetAsName", func(t *testing.T) {
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueAsName string
+		var fernTestValueAsName *string
 		obj.SetAsName(fernTestValueAsName)
 		assert.Equal(t, fernTestValueAsName, obj.AsName)
 		assert.NotNil(t, obj.explicitFields)
@@ -36508,7 +36518,7 @@ func TestSettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 
 	t.Run("SetDateCreated", func(t *testing.T) {
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueDateCreated time.Time
+		var fernTestValueDateCreated *time.Time
 		obj.SetDateCreated(fernTestValueDateCreated)
 		assert.Equal(t, fernTestValueDateCreated, obj.DateCreated)
 		assert.NotNil(t, obj.explicitFields)
@@ -36516,7 +36526,7 @@ func TestSettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 
 	t.Run("SetDateUpdated", func(t *testing.T) {
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueDateUpdated time.Time
+		var fernTestValueDateUpdated *time.Time
 		obj.SetDateUpdated(fernTestValueDateUpdated)
 		assert.Equal(t, fernTestValueDateUpdated, obj.DateUpdated)
 		assert.NotNil(t, obj.explicitFields)
@@ -36532,7 +36542,7 @@ func TestSettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 
 	t.Run("SetDescription", func(t *testing.T) {
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueDescription *string
+		var fernTestValueDescription []string
 		obj.SetDescription(fernTestValueDescription)
 		assert.Equal(t, fernTestValueDescription, obj.Description)
 		assert.NotNil(t, obj.explicitFields)
@@ -36548,7 +36558,7 @@ func TestSettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 
 	t.Run("SetStatus", func(t *testing.T) {
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueStatus []string
+		var fernTestValueStatus *string
 		obj.SetStatus(fernTestValueStatus)
 		assert.Equal(t, fernTestValueStatus, obj.Status)
 		assert.NotNil(t, obj.explicitFields)
@@ -36680,11 +36690,21 @@ func TestGettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var expected string
+		var expected *string
 		obj.AsHandle = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetAsHandle(), "getter should return the property value")
+	})
+
+	t.Run("GetAsHandle_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
+		obj.AsHandle = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAsHandle(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetAsHandle_NilReceiver", func(t *testing.T) {
@@ -36703,11 +36723,21 @@ func TestGettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var expected string
+		var expected *string
 		obj.AsName = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetAsName(), "getter should return the property value")
+	})
+
+	t.Run("GetAsName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
+		obj.AsName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAsName(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetAsName_NilReceiver", func(t *testing.T) {
@@ -36792,11 +36822,21 @@ func TestGettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var expected time.Time
+		var expected *time.Time
 		obj.DateCreated = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetDateCreated(), "getter should return the property value")
+	})
+
+	t.Run("GetDateCreated_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
+		obj.DateCreated = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDateCreated(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetDateCreated_NilReceiver", func(t *testing.T) {
@@ -36815,11 +36855,21 @@ func TestGettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var expected time.Time
+		var expected *time.Time
 		obj.DateUpdated = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetDateUpdated(), "getter should return the property value")
+	})
+
+	t.Run("GetDateUpdated_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
+		obj.DateUpdated = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDateUpdated(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetDateUpdated_NilReceiver", func(t *testing.T) {
@@ -36861,7 +36911,7 @@ func TestGettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var expected *string
+		var expected []string
 		obj.Description = expected
 
 		// Act & Assert
@@ -36927,7 +36977,7 @@ func TestGettersAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(t *testing.
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var expected []string
+		var expected *string
 		obj.Status = expected
 
 		// Act & Assert
@@ -37390,7 +37440,7 @@ func TestSettersMarkExplicitAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueAsHandle string
+		var fernTestValueAsHandle *string
 
 		// Act
 		obj.SetAsHandle(fernTestValueAsHandle)
@@ -37421,7 +37471,7 @@ func TestSettersMarkExplicitAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueAsName string
+		var fernTestValueAsName *string
 
 		// Act
 		obj.SetAsName(fernTestValueAsName)
@@ -37514,7 +37564,7 @@ func TestSettersMarkExplicitAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueDateCreated time.Time
+		var fernTestValueDateCreated *time.Time
 
 		// Act
 		obj.SetDateCreated(fernTestValueDateCreated)
@@ -37545,7 +37595,7 @@ func TestSettersMarkExplicitAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueDateUpdated time.Time
+		var fernTestValueDateUpdated *time.Time
 
 		// Act
 		obj.SetDateUpdated(fernTestValueDateUpdated)
@@ -37607,7 +37657,7 @@ func TestSettersMarkExplicitAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueDescription *string
+		var fernTestValueDescription []string
 
 		// Act
 		obj.SetDescription(fernTestValueDescription)
@@ -37669,7 +37719,7 @@ func TestSettersMarkExplicitAsnWhoisLookupResponseParsedWhoisResponseAutNumsItem
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem{}
-		var fernTestValueStatus []string
+		var fernTestValueStatus *string
 
 		// Act
 		obj.SetStatus(fernTestValueStatus)
@@ -38954,7 +39004,7 @@ func TestSettersAsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem(t
 
 	t.Run("SetName", func(t *testing.T) {
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem{}
-		var fernTestValueName string
+		var fernTestValueName *string
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
 		assert.NotNil(t, obj.explicitFields)
@@ -39014,11 +39064,21 @@ func TestGettersAsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem(t
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem{}
-		var expected string
+		var expected *string
 		obj.Name = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetName(), "getter should return the property value")
+	})
+
+	t.Run("GetName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem{}
+		obj.Name = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetName(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetName_NilReceiver", func(t *testing.T) {
@@ -39170,7 +39230,7 @@ func TestSettersMarkExplicitAsnWhoisLookupResponseParsedWhoisResponseTechnicalCo
 		t.Parallel()
 		// Arrange
 		obj := &AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem{}
-		var fernTestValueName string
+		var fernTestValueName *string
 
 		// Act
 		obj.SetName(fernTestValueName)
@@ -83378,7 +83438,7 @@ func TestSettersBulkEmailValidateResponseEmailResponseItemAddressSecurity(t *tes
 
 	t.Run("SetProxyType", func(t *testing.T) {
 		obj := &BulkEmailValidateResponseEmailResponseItemAddressSecurity{}
-		var fernTestValueProxyType string
+		var fernTestValueProxyType *string
 		obj.SetProxyType(fernTestValueProxyType)
 		assert.Equal(t, fernTestValueProxyType, obj.ProxyType)
 		assert.NotNil(t, obj.explicitFields)
@@ -83386,7 +83446,7 @@ func TestSettersBulkEmailValidateResponseEmailResponseItemAddressSecurity(t *tes
 
 	t.Run("SetProxyProvider", func(t *testing.T) {
 		obj := &BulkEmailValidateResponseEmailResponseItemAddressSecurity{}
-		var fernTestValueProxyProvider string
+		var fernTestValueProxyProvider *string
 		obj.SetProxyProvider(fernTestValueProxyProvider)
 		assert.Equal(t, fernTestValueProxyProvider, obj.ProxyProvider)
 		assert.NotNil(t, obj.explicitFields)
@@ -83516,11 +83576,21 @@ func TestGettersBulkEmailValidateResponseEmailResponseItemAddressSecurity(t *tes
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemAddressSecurity{}
-		var expected string
+		var expected *string
 		obj.ProxyType = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetProxyType(), "getter should return the property value")
+	})
+
+	t.Run("GetProxyType_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkEmailValidateResponseEmailResponseItemAddressSecurity{}
+		obj.ProxyType = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetProxyType(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetProxyType_NilReceiver", func(t *testing.T) {
@@ -83539,11 +83609,21 @@ func TestGettersBulkEmailValidateResponseEmailResponseItemAddressSecurity(t *tes
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemAddressSecurity{}
-		var expected string
+		var expected *string
 		obj.ProxyProvider = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetProxyProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProxyProvider_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkEmailValidateResponseEmailResponseItemAddressSecurity{}
+		obj.ProxyProvider = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetProxyProvider(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetProxyProvider_NilReceiver", func(t *testing.T) {
@@ -83796,7 +83876,7 @@ func TestSettersMarkExplicitBulkEmailValidateResponseEmailResponseItemAddressSec
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemAddressSecurity{}
-		var fernTestValueProxyType string
+		var fernTestValueProxyType *string
 
 		// Act
 		obj.SetProxyType(fernTestValueProxyType)
@@ -83827,7 +83907,7 @@ func TestSettersMarkExplicitBulkEmailValidateResponseEmailResponseItemAddressSec
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemAddressSecurity{}
-		var fernTestValueProxyProvider string
+		var fernTestValueProxyProvider *string
 
 		// Act
 		obj.SetProxyProvider(fernTestValueProxyProvider)
@@ -84206,7 +84286,7 @@ func TestSettersBulkEmailValidateResponseEmailResponseItemDomain(t *testing.T) {
 
 	t.Run("SetDisposable", func(t *testing.T) {
 		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
-		var fernTestValueDisposable bool
+		var fernTestValueDisposable *bool
 		obj.SetDisposable(fernTestValueDisposable)
 		assert.Equal(t, fernTestValueDisposable, obj.Disposable)
 		assert.NotNil(t, obj.explicitFields)
@@ -84214,7 +84294,7 @@ func TestSettersBulkEmailValidateResponseEmailResponseItemDomain(t *testing.T) {
 
 	t.Run("SetSpam", func(t *testing.T) {
 		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
-		var fernTestValueSpam bool
+		var fernTestValueSpam *bool
 		obj.SetSpam(fernTestValueSpam)
 		assert.Equal(t, fernTestValueSpam, obj.Spam)
 		assert.NotNil(t, obj.explicitFields)
@@ -84222,7 +84302,7 @@ func TestSettersBulkEmailValidateResponseEmailResponseItemDomain(t *testing.T) {
 
 	t.Run("SetFree", func(t *testing.T) {
 		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
-		var fernTestValueFree bool
+		var fernTestValueFree *bool
 		obj.SetFree(fernTestValueFree)
 		assert.Equal(t, fernTestValueFree, obj.Free)
 		assert.NotNil(t, obj.explicitFields)
@@ -84274,11 +84354,21 @@ func TestGettersBulkEmailValidateResponseEmailResponseItemDomain(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
-		var expected bool
+		var expected *bool
 		obj.Disposable = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetDisposable(), "getter should return the property value")
+	})
+
+	t.Run("GetDisposable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
+		obj.Disposable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDisposable(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetDisposable_NilReceiver", func(t *testing.T) {
@@ -84297,11 +84387,21 @@ func TestGettersBulkEmailValidateResponseEmailResponseItemDomain(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
-		var expected bool
+		var expected *bool
 		obj.Spam = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetSpam(), "getter should return the property value")
+	})
+
+	t.Run("GetSpam_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
+		obj.Spam = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSpam(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetSpam_NilReceiver", func(t *testing.T) {
@@ -84320,11 +84420,21 @@ func TestGettersBulkEmailValidateResponseEmailResponseItemDomain(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
-		var expected bool
+		var expected *bool
 		obj.Free = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetFree(), "getter should return the property value")
+	})
+
+	t.Run("GetFree_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
+		obj.Free = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFree(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetFree_NilReceiver", func(t *testing.T) {
@@ -84433,7 +84543,7 @@ func TestSettersMarkExplicitBulkEmailValidateResponseEmailResponseItemDomain(t *
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
-		var fernTestValueDisposable bool
+		var fernTestValueDisposable *bool
 
 		// Act
 		obj.SetDisposable(fernTestValueDisposable)
@@ -84464,7 +84574,7 @@ func TestSettersMarkExplicitBulkEmailValidateResponseEmailResponseItemDomain(t *
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
-		var fernTestValueSpam bool
+		var fernTestValueSpam *bool
 
 		// Act
 		obj.SetSpam(fernTestValueSpam)
@@ -84495,7 +84605,7 @@ func TestSettersMarkExplicitBulkEmailValidateResponseEmailResponseItemDomain(t *
 		t.Parallel()
 		// Arrange
 		obj := &BulkEmailValidateResponseEmailResponseItemDomain{}
-		var fernTestValueFree bool
+		var fernTestValueFree *bool
 
 		// Act
 		obj.SetFree(fernTestValueFree)
@@ -169718,7 +169828,7 @@ func TestSettersMarkExplicitDomainSslChainLookupResponseSslCertificatesItem(t *t
 func TestSettersDomainSslChainLookupResponseSslCertificatesItemExtensions(t *testing.T) {
 	t.Run("SetAuthorityKeyIdentifier", func(t *testing.T) {
 		obj := &DomainSslChainLookupResponseSslCertificatesItemExtensions{}
-		var fernTestValueAuthorityKeyIdentifier string
+		var fernTestValueAuthorityKeyIdentifier *string
 		obj.SetAuthorityKeyIdentifier(fernTestValueAuthorityKeyIdentifier)
 		assert.Equal(t, fernTestValueAuthorityKeyIdentifier, obj.AuthorityKeyIdentifier)
 		assert.NotNil(t, obj.explicitFields)
@@ -169726,7 +169836,7 @@ func TestSettersDomainSslChainLookupResponseSslCertificatesItemExtensions(t *tes
 
 	t.Run("SetSubjectKeyIdentifier", func(t *testing.T) {
 		obj := &DomainSslChainLookupResponseSslCertificatesItemExtensions{}
-		var fernTestValueSubjectKeyIdentifier string
+		var fernTestValueSubjectKeyIdentifier *string
 		obj.SetSubjectKeyIdentifier(fernTestValueSubjectKeyIdentifier)
 		assert.Equal(t, fernTestValueSubjectKeyIdentifier, obj.SubjectKeyIdentifier)
 		assert.NotNil(t, obj.explicitFields)
@@ -169787,11 +169897,21 @@ func TestGettersDomainSslChainLookupResponseSslCertificatesItemExtensions(t *tes
 		t.Parallel()
 		// Arrange
 		obj := &DomainSslChainLookupResponseSslCertificatesItemExtensions{}
-		var expected string
+		var expected *string
 		obj.AuthorityKeyIdentifier = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetAuthorityKeyIdentifier(), "getter should return the property value")
+	})
+
+	t.Run("GetAuthorityKeyIdentifier_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainSslChainLookupResponseSslCertificatesItemExtensions{}
+		obj.AuthorityKeyIdentifier = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAuthorityKeyIdentifier(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetAuthorityKeyIdentifier_NilReceiver", func(t *testing.T) {
@@ -169810,11 +169930,21 @@ func TestGettersDomainSslChainLookupResponseSslCertificatesItemExtensions(t *tes
 		t.Parallel()
 		// Arrange
 		obj := &DomainSslChainLookupResponseSslCertificatesItemExtensions{}
-		var expected string
+		var expected *string
 		obj.SubjectKeyIdentifier = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetSubjectKeyIdentifier(), "getter should return the property value")
+	})
+
+	t.Run("GetSubjectKeyIdentifier_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainSslChainLookupResponseSslCertificatesItemExtensions{}
+		obj.SubjectKeyIdentifier = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSubjectKeyIdentifier(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetSubjectKeyIdentifier_NilReceiver", func(t *testing.T) {
@@ -170034,7 +170164,7 @@ func TestSettersMarkExplicitDomainSslChainLookupResponseSslCertificatesItemExten
 		t.Parallel()
 		// Arrange
 		obj := &DomainSslChainLookupResponseSslCertificatesItemExtensions{}
-		var fernTestValueAuthorityKeyIdentifier string
+		var fernTestValueAuthorityKeyIdentifier *string
 
 		// Act
 		obj.SetAuthorityKeyIdentifier(fernTestValueAuthorityKeyIdentifier)
@@ -170065,7 +170195,7 @@ func TestSettersMarkExplicitDomainSslChainLookupResponseSslCertificatesItemExten
 		t.Parallel()
 		// Arrange
 		obj := &DomainSslChainLookupResponseSslCertificatesItemExtensions{}
-		var fernTestValueSubjectKeyIdentifier string
+		var fernTestValueSubjectKeyIdentifier *string
 
 		// Act
 		obj.SetSubjectKeyIdentifier(fernTestValueSubjectKeyIdentifier)
@@ -174346,7 +174476,7 @@ func TestSettersMarkExplicitDomainSslLookupResponseSslCertificatesItem(t *testin
 func TestSettersDomainSslLookupResponseSslCertificatesItemExtensions(t *testing.T) {
 	t.Run("SetAuthorityKeyIdentifier", func(t *testing.T) {
 		obj := &DomainSslLookupResponseSslCertificatesItemExtensions{}
-		var fernTestValueAuthorityKeyIdentifier string
+		var fernTestValueAuthorityKeyIdentifier *string
 		obj.SetAuthorityKeyIdentifier(fernTestValueAuthorityKeyIdentifier)
 		assert.Equal(t, fernTestValueAuthorityKeyIdentifier, obj.AuthorityKeyIdentifier)
 		assert.NotNil(t, obj.explicitFields)
@@ -174354,7 +174484,7 @@ func TestSettersDomainSslLookupResponseSslCertificatesItemExtensions(t *testing.
 
 	t.Run("SetSubjectKeyIdentifier", func(t *testing.T) {
 		obj := &DomainSslLookupResponseSslCertificatesItemExtensions{}
-		var fernTestValueSubjectKeyIdentifier string
+		var fernTestValueSubjectKeyIdentifier *string
 		obj.SetSubjectKeyIdentifier(fernTestValueSubjectKeyIdentifier)
 		assert.Equal(t, fernTestValueSubjectKeyIdentifier, obj.SubjectKeyIdentifier)
 		assert.NotNil(t, obj.explicitFields)
@@ -174415,11 +174545,21 @@ func TestGettersDomainSslLookupResponseSslCertificatesItemExtensions(t *testing.
 		t.Parallel()
 		// Arrange
 		obj := &DomainSslLookupResponseSslCertificatesItemExtensions{}
-		var expected string
+		var expected *string
 		obj.AuthorityKeyIdentifier = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetAuthorityKeyIdentifier(), "getter should return the property value")
+	})
+
+	t.Run("GetAuthorityKeyIdentifier_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainSslLookupResponseSslCertificatesItemExtensions{}
+		obj.AuthorityKeyIdentifier = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAuthorityKeyIdentifier(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetAuthorityKeyIdentifier_NilReceiver", func(t *testing.T) {
@@ -174438,11 +174578,21 @@ func TestGettersDomainSslLookupResponseSslCertificatesItemExtensions(t *testing.
 		t.Parallel()
 		// Arrange
 		obj := &DomainSslLookupResponseSslCertificatesItemExtensions{}
-		var expected string
+		var expected *string
 		obj.SubjectKeyIdentifier = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetSubjectKeyIdentifier(), "getter should return the property value")
+	})
+
+	t.Run("GetSubjectKeyIdentifier_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DomainSslLookupResponseSslCertificatesItemExtensions{}
+		obj.SubjectKeyIdentifier = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSubjectKeyIdentifier(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetSubjectKeyIdentifier_NilReceiver", func(t *testing.T) {
@@ -174662,7 +174812,7 @@ func TestSettersMarkExplicitDomainSslLookupResponseSslCertificatesItemExtensions
 		t.Parallel()
 		// Arrange
 		obj := &DomainSslLookupResponseSslCertificatesItemExtensions{}
-		var fernTestValueAuthorityKeyIdentifier string
+		var fernTestValueAuthorityKeyIdentifier *string
 
 		// Act
 		obj.SetAuthorityKeyIdentifier(fernTestValueAuthorityKeyIdentifier)
@@ -174693,7 +174843,7 @@ func TestSettersMarkExplicitDomainSslLookupResponseSslCertificatesItemExtensions
 		t.Parallel()
 		// Arrange
 		obj := &DomainSslLookupResponseSslCertificatesItemExtensions{}
-		var fernTestValueSubjectKeyIdentifier string
+		var fernTestValueSubjectKeyIdentifier *string
 
 		// Act
 		obj.SetSubjectKeyIdentifier(fernTestValueSubjectKeyIdentifier)
@@ -215992,7 +216142,7 @@ func TestSettersEmailValidateResponseAddressSecurity(t *testing.T) {
 
 	t.Run("SetProxyType", func(t *testing.T) {
 		obj := &EmailValidateResponseAddressSecurity{}
-		var fernTestValueProxyType string
+		var fernTestValueProxyType *string
 		obj.SetProxyType(fernTestValueProxyType)
 		assert.Equal(t, fernTestValueProxyType, obj.ProxyType)
 		assert.NotNil(t, obj.explicitFields)
@@ -216000,7 +216150,7 @@ func TestSettersEmailValidateResponseAddressSecurity(t *testing.T) {
 
 	t.Run("SetProxyProvider", func(t *testing.T) {
 		obj := &EmailValidateResponseAddressSecurity{}
-		var fernTestValueProxyProvider string
+		var fernTestValueProxyProvider *string
 		obj.SetProxyProvider(fernTestValueProxyProvider)
 		assert.Equal(t, fernTestValueProxyProvider, obj.ProxyProvider)
 		assert.NotNil(t, obj.explicitFields)
@@ -216130,11 +216280,21 @@ func TestGettersEmailValidateResponseAddressSecurity(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseAddressSecurity{}
-		var expected string
+		var expected *string
 		obj.ProxyType = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetProxyType(), "getter should return the property value")
+	})
+
+	t.Run("GetProxyType_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailValidateResponseAddressSecurity{}
+		obj.ProxyType = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetProxyType(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetProxyType_NilReceiver", func(t *testing.T) {
@@ -216153,11 +216313,21 @@ func TestGettersEmailValidateResponseAddressSecurity(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseAddressSecurity{}
-		var expected string
+		var expected *string
 		obj.ProxyProvider = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetProxyProvider(), "getter should return the property value")
+	})
+
+	t.Run("GetProxyProvider_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailValidateResponseAddressSecurity{}
+		obj.ProxyProvider = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetProxyProvider(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetProxyProvider_NilReceiver", func(t *testing.T) {
@@ -216410,7 +216580,7 @@ func TestSettersMarkExplicitEmailValidateResponseAddressSecurity(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseAddressSecurity{}
-		var fernTestValueProxyType string
+		var fernTestValueProxyType *string
 
 		// Act
 		obj.SetProxyType(fernTestValueProxyType)
@@ -216441,7 +216611,7 @@ func TestSettersMarkExplicitEmailValidateResponseAddressSecurity(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseAddressSecurity{}
-		var fernTestValueProxyProvider string
+		var fernTestValueProxyProvider *string
 
 		// Act
 		obj.SetProxyProvider(fernTestValueProxyProvider)
@@ -216820,7 +216990,7 @@ func TestSettersEmailValidateResponseDomain(t *testing.T) {
 
 	t.Run("SetDisposable", func(t *testing.T) {
 		obj := &EmailValidateResponseDomain{}
-		var fernTestValueDisposable bool
+		var fernTestValueDisposable *bool
 		obj.SetDisposable(fernTestValueDisposable)
 		assert.Equal(t, fernTestValueDisposable, obj.Disposable)
 		assert.NotNil(t, obj.explicitFields)
@@ -216828,7 +216998,7 @@ func TestSettersEmailValidateResponseDomain(t *testing.T) {
 
 	t.Run("SetSpam", func(t *testing.T) {
 		obj := &EmailValidateResponseDomain{}
-		var fernTestValueSpam bool
+		var fernTestValueSpam *bool
 		obj.SetSpam(fernTestValueSpam)
 		assert.Equal(t, fernTestValueSpam, obj.Spam)
 		assert.NotNil(t, obj.explicitFields)
@@ -216836,7 +217006,7 @@ func TestSettersEmailValidateResponseDomain(t *testing.T) {
 
 	t.Run("SetFree", func(t *testing.T) {
 		obj := &EmailValidateResponseDomain{}
-		var fernTestValueFree bool
+		var fernTestValueFree *bool
 		obj.SetFree(fernTestValueFree)
 		assert.Equal(t, fernTestValueFree, obj.Free)
 		assert.NotNil(t, obj.explicitFields)
@@ -216888,11 +217058,21 @@ func TestGettersEmailValidateResponseDomain(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseDomain{}
-		var expected bool
+		var expected *bool
 		obj.Disposable = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetDisposable(), "getter should return the property value")
+	})
+
+	t.Run("GetDisposable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailValidateResponseDomain{}
+		obj.Disposable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDisposable(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetDisposable_NilReceiver", func(t *testing.T) {
@@ -216911,11 +217091,21 @@ func TestGettersEmailValidateResponseDomain(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseDomain{}
-		var expected bool
+		var expected *bool
 		obj.Spam = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetSpam(), "getter should return the property value")
+	})
+
+	t.Run("GetSpam_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailValidateResponseDomain{}
+		obj.Spam = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSpam(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetSpam_NilReceiver", func(t *testing.T) {
@@ -216934,11 +217124,21 @@ func TestGettersEmailValidateResponseDomain(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseDomain{}
-		var expected bool
+		var expected *bool
 		obj.Free = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetFree(), "getter should return the property value")
+	})
+
+	t.Run("GetFree_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailValidateResponseDomain{}
+		obj.Free = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFree(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetFree_NilReceiver", func(t *testing.T) {
@@ -217047,7 +217247,7 @@ func TestSettersMarkExplicitEmailValidateResponseDomain(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseDomain{}
-		var fernTestValueDisposable bool
+		var fernTestValueDisposable *bool
 
 		// Act
 		obj.SetDisposable(fernTestValueDisposable)
@@ -217078,7 +217278,7 @@ func TestSettersMarkExplicitEmailValidateResponseDomain(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseDomain{}
-		var fernTestValueSpam bool
+		var fernTestValueSpam *bool
 
 		// Act
 		obj.SetSpam(fernTestValueSpam)
@@ -217109,7 +217309,7 @@ func TestSettersMarkExplicitEmailValidateResponseDomain(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &EmailValidateResponseDomain{}
-		var fernTestValueFree bool
+		var fernTestValueFree *bool
 
 		// Act
 		obj.SetFree(fernTestValueFree)
@@ -255554,7 +255754,7 @@ func TestSettersIbanValidateResponseBankData(t *testing.T) {
 
 	t.Run("SetCountry", func(t *testing.T) {
 		obj := &IbanValidateResponseBankData{}
-		var fernTestValueCountry string
+		var fernTestValueCountry *string
 		obj.SetCountry(fernTestValueCountry)
 		assert.Equal(t, fernTestValueCountry, obj.Country)
 		assert.NotNil(t, obj.explicitFields)
@@ -255594,7 +255794,7 @@ func TestSettersIbanValidateResponseBankData(t *testing.T) {
 
 	t.Run("SetSepa", func(t *testing.T) {
 		obj := &IbanValidateResponseBankData{}
-		var fernTestValueSepa bool
+		var fernTestValueSepa *bool
 		obj.SetSepa(fernTestValueSepa)
 		assert.Equal(t, fernTestValueSepa, obj.Sepa)
 		assert.NotNil(t, obj.explicitFields)
@@ -255763,11 +255963,21 @@ func TestGettersIbanValidateResponseBankData(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &IbanValidateResponseBankData{}
-		var expected string
+		var expected *string
 		obj.Country = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetCountry(), "getter should return the property value")
+	})
+
+	t.Run("GetCountry_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IbanValidateResponseBankData{}
+		obj.Country = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCountry(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetCountry_NilReceiver", func(t *testing.T) {
@@ -255908,11 +256118,21 @@ func TestGettersIbanValidateResponseBankData(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &IbanValidateResponseBankData{}
-		var expected bool
+		var expected *bool
 		obj.Sepa = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetSepa(), "getter should return the property value")
+	})
+
+	t.Run("GetSepa_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IbanValidateResponseBankData{}
+		obj.Sepa = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSepa(), "getter should return nil when property is nil")
 	})
 
 	t.Run("GetSepa_NilReceiver", func(t *testing.T) {
@@ -256157,7 +256377,7 @@ func TestSettersMarkExplicitIbanValidateResponseBankData(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &IbanValidateResponseBankData{}
-		var fernTestValueCountry string
+		var fernTestValueCountry *string
 
 		// Act
 		obj.SetCountry(fernTestValueCountry)
@@ -256312,7 +256532,7 @@ func TestSettersMarkExplicitIbanValidateResponseBankData(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &IbanValidateResponseBankData{}
-		var fernTestValueSepa bool
+		var fernTestValueSepa *bool
 
 		// Act
 		obj.SetSepa(fernTestValueSepa)
