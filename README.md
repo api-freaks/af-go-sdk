@@ -27,7 +27,7 @@ The Apifreaks Go library provides convenient access to the Apifreaks APIs from G
 Install the SDK with:
 
 ```sh
-go get github.com/api-freaks/af-go-sdk/v2
+go get github.com/api-freaks/af-go-sdk/v2@v2.0.2
 ```
 
 Then import the SDK in your Go code:
