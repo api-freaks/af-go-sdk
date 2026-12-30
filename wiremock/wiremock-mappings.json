@@ -718,6 +718,68 @@
       }
     },
     {
+      "id": "a7bfa74b-c70a-4d08-a7df-f9af0f053a62",
+      "name": "Validate a single email - default",
+      "request": {
+        "urlPathTemplate": "/v2.0/email-validation/single",
+        "method": "POST",
+        "queryParameters": {
+          "apiKey": {
+            "equalTo": "apiKey"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"email\": \"email\",\n  \"name\": \"name\",\n  \"status\": \"valid\",\n  \"validSyntax\": true,\n  \"reason\": \"accepted_email\",\n  \"message\": \"message\",\n  \"riskScore\": 1,\n  \"riskLevel\": \"low\",\n  \"domain\": {\n    \"name\": \"name\",\n    \"validDomain\": true,\n    \"disposable\": true,\n    \"spam\": true,\n    \"free\": true,\n    \"alias\": true,\n    \"aliasType\": \"free\"\n  },\n  \"account\": {\n    \"role\": true,\n    \"fullMailBox\": true\n  },\n  \"dns\": {\n    \"mxRecord\": [\n      \"mxRecord\"\n    ],\n    \"aRecord\": [\n      \"aRecord\"\n    ]\n  },\n  \"ip\": \"ip\",\n  \"address\": {\n    \"validIpAddress\": true,\n    \"location\": {\n      \"city\": \"city\",\n      \"district\": \"district\",\n      \"zipcode\": \"zipcode\",\n      \"state_prov\": \"state_prov\",\n      \"country_name\": \"country_name\",\n      \"country_name_official\": \"country_name_official\",\n      \"country_code2\": \"country_code2\",\n      \"country_code3\": \"country_code3\",\n      \"continent_name\": \"continent_name\",\n      \"continent_code\": \"continent_code\",\n      \"accuracy_radius\": \"accuracy_radius\",\n      \"confidence\": \"confidence\",\n      \"is_eu\": true\n    },\n    \"security\": {\n      \"threat_score\": 1,\n      \"is_tor\": true,\n      \"is_proxy\": true,\n      \"proxy_type\": \"proxy_type\",\n      \"proxy_provider\": \"proxy_provider\",\n      \"is_anonymous\": true,\n      \"is_known_attacker\": true,\n      \"is_spam\": true,\n      \"is_bot\": true,\n      \"is_cloud_provider\": true,\n      \"cloud_provider\": \"cloud_provider\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a7bfa74b-c70a-4d08-a7df-f9af0f053a62",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f8471de9-1af9-40c1-b9cc-3bf3a98a8be8",
+      "name": "Validate multiple email addresses - default",
+      "request": {
+        "urlPathTemplate": "/v2.0/email-validation/bulk",
+        "method": "POST",
+        "queryParameters": {
+          "apiKey": {
+            "equalTo": "apiKey"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"emailResponse\": [\n    {\n      \"success\": true,\n      \"email\": \"email\",\n      \"name\": \"name\",\n      \"status\": \"valid\",\n      \"validSyntax\": true,\n      \"reason\": \"accepted_email\",\n      \"message\": \"message\",\n      \"riskScore\": 1,\n      \"riskLevel\": \"low\",\n      \"domain\": {\n        \"name\": \"name\",\n        \"validDomain\": true,\n        \"alias\": true\n      },\n      \"account\": {\n        \"role\": true\n      },\n      \"ip\": \"ip\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f8471de9-1af9-40c1-b9cc-3bf3a98a8be8",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "bb1b2389-7562-4dc1-a777-e734c885cdb1",
       "name": "Validate a single phone number - International format (+ prefix) — no region needed",
       "request": {
@@ -1244,6 +1306,107 @@
           }
         }
       }
+    },
+    {
+      "id": "f20ffa58-06c5-4743-84b1-a2e9207f07b4",
+      "name": "Check whether a domain is available for registration or not. - default",
+      "request": {
+        "urlPathTemplate": "/v2.0/domain/availability",
+        "method": "GET",
+        "queryParameters": {
+          "apiKey": {
+            "equalTo": "apiKey"
+          },
+          "domain": {
+            "equalTo": "domain"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"domain\": \"domain\",\n  \"availability\": \"AVAILABLE\",\n  \"lifecycle_stage\": \"registered\",\n  \"expiry_date\": \"2023-01-15\",\n  \"domain_status\": [\n    \"domain_status\"\n  ],\n  \"message\": \"message\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f20ffa58-06c5-4743-84b1-a2e9207f07b4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "cfad656f-235d-48a5-9621-a0f99b5960ed",
+      "name": "Check the availability of multiple domains in a single request. - default",
+      "request": {
+        "urlPathTemplate": "/v2.0/domain/availability",
+        "method": "POST",
+        "queryParameters": {
+          "apiKey": {
+            "equalTo": "apiKey"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"bulk_domain_availability_response\": [\n    {\n      \"domain\": \"domain\",\n      \"availability\": \"AVAILABLE\",\n      \"lifecycle_stage\": \"registered\",\n      \"expiry_date\": \"2023-01-15\",\n      \"domain_status\": [\n        \"domain_status\"\n      ],\n      \"status\": true,\n      \"message\": \"message\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "cfad656f-235d-48a5-9621-a0f99b5960ed",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "3c286edc-9376-4b09-b14c-b22609b95d13",
+      "name": "Check domain availability and receive suggestions for related domains. - default",
+      "request": {
+        "urlPathTemplate": "/v2.0/domain/availability/suggestions",
+        "method": "GET",
+        "queryParameters": {
+          "apiKey": {
+            "equalTo": "apiKey"
+          },
+          "domain": {
+            "equalTo": "domain"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"domain\": \"domain\",\n  \"availability\": \"AVAILABLE\",\n  \"lifecycle_stage\": \"registered\",\n  \"expiry_date\": \"2023-01-15\",\n  \"domain_status\": [\n    \"domain_status\"\n  ],\n  \"message\": \"message\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "3c286edc-9376-4b09-b14c-b22609b95d13",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
     },
     {
       "id": "19ce47e0-c779-4a64-946c-01acb02dd752",
@@ -4348,6 +4511,6 @@
     }
   ],
   "meta": {
-    "total": 127
+    "total": 132
   }
 }

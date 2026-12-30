@@ -83,7 +83,7 @@ func (c *Caller) Call(ctx context.Context, params *CallParams) (*CallResponse, e
 		params.BodyProperties,
 	)
 	if err != nil {
-		return nil, err
+		return nil, redactURLError(err)
 	}
 
 	// If the call has been cancelled, don't issue the request.
@@ -104,7 +104,7 @@ func (c *Caller) Call(ctx context.Context, params *CallParams) (*CallResponse, e
 		buildRetryOptions(params.MaxAttempts, params.DisableRetries)...,
 	)
 	if err != nil {
-		return nil, err
+		return nil, redactURLError(err)
 	}
 
 	// Close the response body after we're done.
@@ -213,6 +213,19 @@ func buildURL(
 
 // newRequest returns a new *http.Request with all of the fields
 // required to issue the call.
+// Patched (fix_go_redact_url_errors.py, GO-KEYLEAK): net/http quotes the full request URL in
+// its errors, and this API's key travels in the query string. redactURLError drops the query
+// from the URL held by a *url.Error. The error's type and wrapped cause are unchanged.
+func redactURLError(err error) error {
+	var urlErr *url.Error
+	if errors.As(err, &urlErr) {
+		if i := strings.IndexByte(urlErr.URL, '?'); i >= 0 {
+			urlErr.URL = urlErr.URL[:i]
+		}
+	}
+	return err
+}
+
 func newRequest(
 	ctx context.Context,
 	url string,

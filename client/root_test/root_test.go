@@ -683,6 +683,62 @@ func TestBulkDisposableEmailCheckV2WithWireMock(
 	VerifyRequestCount(t, "TestBulkDisposableEmailCheckV2WithWireMock", "POST", "/v2.0/email/disposable-check/bulk", map[string]interface{}{"apiKey": "apiKey"}, 1)
 }
 
+func TestEmailValidateV2WithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.EmailValidateV2Request{
+		APIKey: "apiKey",
+		Email:  "email",
+	}
+	_, invocationErr := client.EmailValidateV2(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestEmailValidateV2WithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestEmailValidateV2WithWireMock", "POST", "/v2.0/email-validation/single", map[string]interface{}{"apiKey": "apiKey"}, 1)
+}
+
+func TestBulkEmailValidateV2WithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.BulkEmailValidateV2Request{
+		APIKey: "apiKey",
+		EmailData: []*v2.BulkEmailValidateV2RequestEmailDataItem{
+			&v2.BulkEmailValidateV2RequestEmailDataItem{
+				Email: "email",
+			},
+		},
+	}
+	_, invocationErr := client.BulkEmailValidateV2(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestBulkEmailValidateV2WithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestBulkEmailValidateV2WithWireMock", "POST", "/v2.0/email-validation/bulk", map[string]interface{}{"apiKey": "apiKey"}, 1)
+}
+
 func TestPhoneValidateWithWireMock(
 	t *testing.T,
 ) {
@@ -1109,6 +1165,86 @@ func TestBulkDomainWhoisLookupV2WithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestBulkDomainWhoisLookupV2WithWireMock", "POST", "/v2.0/domain/whois/live", map[string]interface{}{"apiKey": "apiKey"}, 1)
+}
+
+func TestDomainAvailabilityCheckV2WithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.DomainAvailabilityCheckV2Request{
+		APIKey: "apiKey",
+		Domain: "domain",
+	}
+	_, invocationErr := client.DomainAvailabilityCheckV2(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestDomainAvailabilityCheckV2WithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestDomainAvailabilityCheckV2WithWireMock", "GET", "/v2.0/domain/availability", map[string]interface{}{"apiKey": "apiKey", "domain": "domain"}, 1)
+}
+
+func TestBulkDomainAvailabilityCheckV2WithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.BulkDomainAvailabilityCheckV2Request{
+		APIKey: "apiKey",
+		DomainNames: []string{
+			"domainNames",
+		},
+	}
+	_, invocationErr := client.BulkDomainAvailabilityCheckV2(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestBulkDomainAvailabilityCheckV2WithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestBulkDomainAvailabilityCheckV2WithWireMock", "POST", "/v2.0/domain/availability", map[string]interface{}{"apiKey": "apiKey"}, 1)
+}
+
+func TestDomainAvailabilitySuggestionsV2WithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.DomainAvailabilitySuggestionsV2Request{
+		APIKey: "apiKey",
+		Domain: "domain",
+	}
+	_, invocationErr := client.DomainAvailabilitySuggestionsV2(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestDomainAvailabilitySuggestionsV2WithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestDomainAvailabilitySuggestionsV2WithWireMock", "GET", "/v2.0/domain/availability/suggestions", map[string]interface{}{"apiKey": "apiKey", "domain": "domain"}, 1)
 }
 
 func TestCommodityLatestRatesV2WithWireMock(

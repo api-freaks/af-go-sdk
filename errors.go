@@ -7,6 +7,37 @@ import (
 	core "github.com/api-freaks/af-go-sdk/v2/core"
 )
 
+// Bad Gateway: an upstream service could not be reached. Retry in a moment.
+type BadGatewayError struct {
+	*core.APIError
+	Body *BadGatewayErrorBody
+}
+
+func (b *BadGatewayError) UnmarshalJSON(data []byte) error {
+	var body *BadGatewayErrorBody
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	b.StatusCode = 502
+	b.Body = body
+	return nil
+}
+
+func (b *BadGatewayError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(b.Body)
+}
+
+func (b *BadGatewayError) Unwrap() error {
+	return b.APIError
+}
+
+func (b *BadGatewayError) GetBody() *BadGatewayErrorBody {
+	if b == nil {
+		return nil
+	}
+	return b.Body
+}
+
 // Bad Request
 type BadRequestError struct {
 	*core.APIError
