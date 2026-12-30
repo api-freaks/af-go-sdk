@@ -2519,6 +2519,40 @@
       }
     },
     {
+      "id": "65748860-9d13-400f-86b2-80086f463d83",
+      "name": "Extract text from a file - One image, ocr-v1",
+      "request": {
+        "urlPathTemplate": "/v1.0/ocr/predict",
+        "method": "POST",
+        "queryParameters": {
+          "apiKey": {
+            "equalTo": "apiKey"
+          },
+          "model": {
+            "equalTo": "ocr-v1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"OCRText\": [\n    \"SANTA MONICA PIER\\nNORTH ENTRANCE\"\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "65748860-9d13-400f-86b2-80086f463d83",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "e11607ca-959d-4ad7-bcee-49b239f42a1f",
       "name": "Retrieve currency exchange rates with USD as the default base currency. - default",
       "request": {
@@ -4511,6 +4545,6 @@
     }
   ],
   "meta": {
-    "total": 132
+    "total": 133
   }
 }

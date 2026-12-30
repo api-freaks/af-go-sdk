@@ -2208,6 +2208,35 @@ func TestBulkScreenshotCaptureWithWireMock(
 	VerifyRequestCount(t, "TestBulkScreenshotCaptureWithWireMock", "POST", "/v1.0/screenshot", map[string]interface{}{"apiKey": "apiKey"}, 1)
 }
 
+func TestOcrPredictWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.OcrPredictRequest{
+		APIKey: "apiKey",
+		Model:  v2.OcrPredictRequestModelOcrV1,
+		File: strings.NewReader(
+			"",
+		),
+	}
+	_, invocationErr := client.OcrPredict(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestOcrPredictWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestOcrPredictWithWireMock", "POST", "/v1.0/ocr/predict", map[string]interface{}{"apiKey": "apiKey", "model": "ocr-v1"}, 1)
+}
+
 func TestCurrencyLatestRatesWithWireMock(
 	t *testing.T,
 ) {

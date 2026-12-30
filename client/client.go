@@ -2335,6 +2335,37 @@ func (c *Client) BulkScreenshotCapture(
 	return response.Body, nil
 }
 
+// Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+//
+// Example:
+//
+//	request := &v2.OcrPredictRequest{
+//	    APIKey: "apiKey",
+//	    Model: v2.OcrPredictRequestModelOcrV1,
+//	    File: strings.NewReader(
+//	        "",
+//	    ),
+//	}
+//	_, err := client.OcrPredict(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) OcrPredict(
+	ctx context.Context,
+	request *v2.OcrPredictRequest,
+	opts ...option.RequestOption,
+) (*v2.OcrPredictResponse, error) {
+	response, err := c.WithRawResponse.OcrPredict(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Get live forex rates for all world currencies with customizable update frequency
 //
 // Example:

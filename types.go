@@ -5979,6 +5979,106 @@ func (m *MarineWeatherRequest) SetTimezone(timezone *string) {
 }
 
 var (
+	ocrPredictRequestFieldAPIKey    = big.NewInt(1 << 0)
+	ocrPredictRequestFieldModel     = big.NewInt(1 << 1)
+	ocrPredictRequestFieldURL       = big.NewInt(1 << 2)
+	ocrPredictRequestFieldPageRange = big.NewInt(1 << 3)
+	ocrPredictRequestFieldZone      = big.NewInt(1 << 4)
+	ocrPredictRequestFieldNewLine   = big.NewInt(1 << 5)
+)
+
+type OcrPredictRequest struct {
+	// Your API key
+	APIKey string `json:"-" url:"apiKey"`
+	// `ocr-v1` is the general model for documents and photos (250 credits per request). `mini-ocr-v1` reads text CAPTCHAs (150 credits per request) and does not take PDFs, `page_range` or `zone`.
+	Model OcrPredictRequestModel `json:"-" url:"model"`
+	// URL of the image or PDF to read. Required when no `file` is sent.
+	URL *string `json:"-" url:"url,omitempty"`
+	// The pages of a PDF to read, as single pages, ranges or both separated by commas, such as `1,3,5-10`, or `allpages`. Only for PDFs sent to `ocr-v1`.
+	PageRange *string `json:"-" url:"page_range,omitempty"`
+	// The areas of a single image to read, in pixels, as `top:left:height:width` from the top-left corner. Separate several zones with commas. Only for single images sent to `ocr-v1`.
+	Zone *string `json:"-" url:"zone,omitempty"`
+	// Set to 1 to split the text of each file into one string per line.
+	NewLine *int      `json:"-" url:"new_line,omitempty"`
+	File    io.Reader `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (o *OcrPredictRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
+	}
+	next.Or(next, field)
+	o.explicitFields = next
+}
+
+// SetAPIKey sets the APIKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetAPIKey(apiKey string) {
+	o.APIKey = apiKey
+	o.require(ocrPredictRequestFieldAPIKey)
+}
+
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetModel(model OcrPredictRequestModel) {
+	o.Model = model
+	o.require(ocrPredictRequestFieldModel)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetURL(url *string) {
+	o.URL = url
+	o.require(ocrPredictRequestFieldURL)
+}
+
+// SetPageRange sets the PageRange field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetPageRange(pageRange *string) {
+	o.PageRange = pageRange
+	o.require(ocrPredictRequestFieldPageRange)
+}
+
+// SetZone sets the Zone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetZone(zone *string) {
+	o.Zone = zone
+	o.require(ocrPredictRequestFieldZone)
+}
+
+// SetNewLine sets the NewLine field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetNewLine(newLine *int) {
+	o.NewLine = newLine
+	o.require(ocrPredictRequestFieldNewLine)
+}
+
+func (o *OcrPredictRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler OcrPredictRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*o = OcrPredictRequest(body)
+	return nil
+}
+
+func (o *OcrPredictRequest) MarshalJSON() ([]byte, error) {
+	type embed OcrPredictRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*o),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, o.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	pdfCompressRequestFieldWebhookAuthorization       = big.NewInt(1 << 0)
 	pdfCompressRequestFieldAPIKey                     = big.NewInt(1 << 1)
 	pdfCompressRequestFieldFormat                     = big.NewInt(1 << 2)
@@ -114430,6 +114530,180 @@ func (n *NotFoundErrorBodyUnresolvedValue) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", n)
+}
+
+type OcrPredictRequestModel string
+
+const (
+	OcrPredictRequestModelOcrV1     OcrPredictRequestModel = "ocr-v1"
+	OcrPredictRequestModelMiniOcrV1 OcrPredictRequestModel = "mini-ocr-v1"
+)
+
+func NewOcrPredictRequestModelFromString(s string) (OcrPredictRequestModel, error) {
+	switch s {
+	case "ocr-v1":
+		return OcrPredictRequestModelOcrV1, nil
+	case "mini-ocr-v1":
+		return OcrPredictRequestModelMiniOcrV1, nil
+	}
+	var t OcrPredictRequestModel
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (o OcrPredictRequestModel) Ptr() *OcrPredictRequestModel {
+	return &o
+}
+
+var (
+	ocrPredictResponseFieldOcrText = big.NewInt(1 << 0)
+)
+
+// The text read from the files sent.
+type OcrPredictResponse struct {
+	// One entry for each image, page, file or zone sent, in the order sent. By default each entry is a string, with line breaks as \n and tables as HTML. With new_line=1 each entry is an array of strings, one for each line. For a text CAPTCHA the string is the code.
+	OcrText []*OcrPredictResponseOcrTextItem `json:"OCRText" url:"OCRText"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (o *OcrPredictResponse) GetOcrText() []*OcrPredictResponseOcrTextItem {
+	if o == nil {
+		return nil
+	}
+	return o.OcrText
+}
+
+func (o *OcrPredictResponse) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
+	return o.extraProperties
+}
+
+func (o *OcrPredictResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
+	}
+	next.Or(next, field)
+	o.explicitFields = next
+}
+
+// SetOcrText sets the OcrText field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictResponse) SetOcrText(ocrText []*OcrPredictResponseOcrTextItem) {
+	o.OcrText = ocrText
+	o.require(ocrPredictResponseFieldOcrText)
+}
+
+func (o *OcrPredictResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler OcrPredictResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*o = OcrPredictResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *o)
+	if err != nil {
+		return err
+	}
+	o.extraProperties = extraProperties
+	o.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (o *OcrPredictResponse) MarshalJSON() ([]byte, error) {
+	type embed OcrPredictResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*o),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, o.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (o *OcrPredictResponse) String() string {
+	if o == nil {
+		return "<nil>"
+	}
+	if len(o.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(o); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", o)
+}
+
+type OcrPredictResponseOcrTextItem struct {
+	// The text of one image, page, file or zone. Line breaks are \n and tables are HTML.
+	String string
+	// The text of one image, page, file or zone split into lines. Returned when new_line=1.
+	StringList []string
+
+	typ string
+}
+
+func (o *OcrPredictResponseOcrTextItem) GetString() string {
+	if o == nil {
+		return ""
+	}
+	return o.String
+}
+
+func (o *OcrPredictResponseOcrTextItem) GetStringList() []string {
+	if o == nil {
+		return nil
+	}
+	return o.StringList
+}
+
+func (o *OcrPredictResponseOcrTextItem) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		o.typ = "String"
+		o.String = valueString
+		return nil
+	}
+	var valueStringList []string
+	if err := json.Unmarshal(data, &valueStringList); err == nil {
+		o.typ = "StringList"
+		o.StringList = valueStringList
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, o)
+}
+
+func (o OcrPredictResponseOcrTextItem) MarshalJSON() ([]byte, error) {
+	if o.typ == "String" || o.String != "" {
+		return json.Marshal(o.String)
+	}
+	if o.typ == "StringList" || o.StringList != nil {
+		return json.Marshal(o.StringList)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", o)
+}
+
+type OcrPredictResponseOcrTextItemVisitor interface {
+	VisitString(string) error
+	VisitStringList([]string) error
+}
+
+func (o *OcrPredictResponseOcrTextItem) Accept(visitor OcrPredictResponseOcrTextItemVisitor) error {
+	if o.typ == "String" || o.String != "" {
+		return visitor.VisitString(o.String)
+	}
+	if o.typ == "StringList" || o.StringList != nil {
+		return visitor.VisitStringList(o.StringList)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", o)
 }
 
 var (
