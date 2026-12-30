@@ -640,6 +640,85 @@ func (b *BulkDomainAvailabilityCheckRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	bulkDomainAvailabilityCheckV2RequestFieldAPIKey      = big.NewInt(1 << 0)
+	bulkDomainAvailabilityCheckV2RequestFieldFormat      = big.NewInt(1 << 1)
+	bulkDomainAvailabilityCheckV2RequestFieldSource      = big.NewInt(1 << 2)
+	bulkDomainAvailabilityCheckV2RequestFieldDomainNames = big.NewInt(1 << 3)
+)
+
+type BulkDomainAvailabilityCheckV2Request struct {
+	// Your API key
+	APIKey string `json:"-" url:"apiKey"`
+	// Format of the response: json or xml.
+	Format *BulkDomainAvailabilityCheckV2RequestFormat `json:"-" url:"format,omitempty"`
+	// Data source: dns (default) or whois. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+	Source *BulkDomainAvailabilityCheckV2RequestSource `json:"-" url:"source,omitempty"`
+	// List of domain names to check. Maximum 100 domains per request.
+	DomainNames []string `json:"domainNames" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (b *BulkDomainAvailabilityCheckV2Request) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetAPIKey sets the APIKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2Request) SetAPIKey(apiKey string) {
+	b.APIKey = apiKey
+	b.require(bulkDomainAvailabilityCheckV2RequestFieldAPIKey)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2Request) SetFormat(format *BulkDomainAvailabilityCheckV2RequestFormat) {
+	b.Format = format
+	b.require(bulkDomainAvailabilityCheckV2RequestFieldFormat)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2Request) SetSource(source *BulkDomainAvailabilityCheckV2RequestSource) {
+	b.Source = source
+	b.require(bulkDomainAvailabilityCheckV2RequestFieldSource)
+}
+
+// SetDomainNames sets the DomainNames field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2Request) SetDomainNames(domainNames []string) {
+	b.DomainNames = domainNames
+	b.require(bulkDomainAvailabilityCheckV2RequestFieldDomainNames)
+}
+
+func (b *BulkDomainAvailabilityCheckV2Request) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkDomainAvailabilityCheckV2Request
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*b = BulkDomainAvailabilityCheckV2Request(body)
+	return nil
+}
+
+func (b *BulkDomainAvailabilityCheckV2Request) MarshalJSON() ([]byte, error) {
+	type embed BulkDomainAvailabilityCheckV2Request
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	bulkDomainDNSLookupRequestFieldAPIKey      = big.NewInt(1 << 0)
 	bulkDomainDNSLookupRequestFieldFormat      = big.NewInt(1 << 1)
 	bulkDomainDNSLookupRequestFieldType        = big.NewInt(1 << 2)
@@ -926,6 +1005,75 @@ func (b *BulkEmailValidateRequest) UnmarshalJSON(data []byte) error {
 
 func (b *BulkEmailValidateRequest) MarshalJSON() ([]byte, error) {
 	type embed BulkEmailValidateRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	bulkEmailValidateV2RequestFieldAPIKey    = big.NewInt(1 << 0)
+	bulkEmailValidateV2RequestFieldFormat    = big.NewInt(1 << 1)
+	bulkEmailValidateV2RequestFieldEmailData = big.NewInt(1 << 2)
+)
+
+type BulkEmailValidateV2Request struct {
+	// Your API key
+	APIKey string `json:"-" url:"apiKey"`
+	// Response format: json or xml. Any other value returns a 406.
+	Format *BulkEmailValidateV2RequestFormat `json:"-" url:"format,omitempty"`
+	// Entries to check, from 1 to 100 per request. A null entry, or an entry with a missing or blank `email`, rejects the whole request with a 400.
+	EmailData []*BulkEmailValidateV2RequestEmailDataItem `json:"emailData" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (b *BulkEmailValidateV2Request) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetAPIKey sets the APIKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2Request) SetAPIKey(apiKey string) {
+	b.APIKey = apiKey
+	b.require(bulkEmailValidateV2RequestFieldAPIKey)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2Request) SetFormat(format *BulkEmailValidateV2RequestFormat) {
+	b.Format = format
+	b.require(bulkEmailValidateV2RequestFieldFormat)
+}
+
+// SetEmailData sets the EmailData field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2Request) SetEmailData(emailData []*BulkEmailValidateV2RequestEmailDataItem) {
+	b.EmailData = emailData
+	b.require(bulkEmailValidateV2RequestFieldEmailData)
+}
+
+func (b *BulkEmailValidateV2Request) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2Request
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2Request(body)
+	return nil
+}
+
+func (b *BulkEmailValidateV2Request) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2Request
 	var marshaler = struct {
 		embed
 	}{
@@ -3199,6 +3347,64 @@ func (d *DomainAvailabilityCheckRequest) SetSource(source *DomainAvailabilityChe
 }
 
 var (
+	domainAvailabilityCheckV2RequestFieldAPIKey = big.NewInt(1 << 0)
+	domainAvailabilityCheckV2RequestFieldFormat = big.NewInt(1 << 1)
+	domainAvailabilityCheckV2RequestFieldDomain = big.NewInt(1 << 2)
+	domainAvailabilityCheckV2RequestFieldSource = big.NewInt(1 << 3)
+)
+
+type DomainAvailabilityCheckV2Request struct {
+	// Your API key
+	APIKey string `json:"-" url:"apiKey"`
+	// Format of the response: json or xml.
+	Format *DomainAvailabilityCheckV2RequestFormat `json:"-" url:"format,omitempty"`
+	// Domain name to check. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+	Domain string `json:"-" url:"domain"`
+	// Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+	Source *DomainAvailabilityCheckV2RequestSource `json:"-" url:"source,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DomainAvailabilityCheckV2Request) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetAPIKey sets the APIKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Request) SetAPIKey(apiKey string) {
+	d.APIKey = apiKey
+	d.require(domainAvailabilityCheckV2RequestFieldAPIKey)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Request) SetFormat(format *DomainAvailabilityCheckV2RequestFormat) {
+	d.Format = format
+	d.require(domainAvailabilityCheckV2RequestFieldFormat)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Request) SetDomain(domain string) {
+	d.Domain = domain
+	d.require(domainAvailabilityCheckV2RequestFieldDomain)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Request) SetSource(source *DomainAvailabilityCheckV2RequestSource) {
+	d.Source = source
+	d.require(domainAvailabilityCheckV2RequestFieldSource)
+}
+
+var (
 	domainAvailabilitySuggestionsRequestFieldAPIKey = big.NewInt(1 << 0)
 	domainAvailabilitySuggestionsRequestFieldFormat = big.NewInt(1 << 1)
 	domainAvailabilitySuggestionsRequestFieldDomain = big.NewInt(1 << 2)
@@ -3274,6 +3480,84 @@ func (d *DomainAvailabilitySuggestionsRequest) SetCount(count *int) {
 func (d *DomainAvailabilitySuggestionsRequest) SetSug(sug *bool) {
 	d.Sug = sug
 	d.require(domainAvailabilitySuggestionsRequestFieldSug)
+}
+
+var (
+	domainAvailabilitySuggestionsV2RequestFieldAPIKey = big.NewInt(1 << 0)
+	domainAvailabilitySuggestionsV2RequestFieldFormat = big.NewInt(1 << 1)
+	domainAvailabilitySuggestionsV2RequestFieldDomain = big.NewInt(1 << 2)
+	domainAvailabilitySuggestionsV2RequestFieldSource = big.NewInt(1 << 3)
+	domainAvailabilitySuggestionsV2RequestFieldSug    = big.NewInt(1 << 4)
+	domainAvailabilitySuggestionsV2RequestFieldCount  = big.NewInt(1 << 5)
+)
+
+type DomainAvailabilitySuggestionsV2Request struct {
+	// Your API key
+	APIKey string `json:"-" url:"apiKey"`
+	// Format of the response: json or xml.
+	Format *DomainAvailabilitySuggestionsV2RequestFormat `json:"-" url:"format,omitempty"`
+	// Domain name to check and build suggestions from. Uppercase letters and surrounding spaces are accepted. A full URL or subdomain is reduced to the registrable domain, and internationalised names are returned in Punycode.
+	Domain string `json:"-" url:"domain"`
+	// Data source: dns (default) or whois. The value must be lowercase. whois can also return expiry_date and domain_status, and the two sources can disagree on availability itself: a name dns reports as AVAILABLE can be UNAVAILABLE in whois.
+	Source *DomainAvailabilitySuggestionsV2RequestSource `json:"-" url:"source,omitempty"`
+	// Omit it, or send true, to get an array of suggested domains. Any other value (false, 0, an empty string) returns a single result for exactly the given domain.
+	Sug *bool `json:"-" url:"sug,omitempty"`
+	// Number of suggestions, a whole number from 1 to 100. At least 5 are returned for lower values. 0, negative, decimal or non-numeric values and values over 100 return 400.
+	Count *int `json:"-" url:"count,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DomainAvailabilitySuggestionsV2Request) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetAPIKey sets the APIKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2Request) SetAPIKey(apiKey string) {
+	d.APIKey = apiKey
+	d.require(domainAvailabilitySuggestionsV2RequestFieldAPIKey)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2Request) SetFormat(format *DomainAvailabilitySuggestionsV2RequestFormat) {
+	d.Format = format
+	d.require(domainAvailabilitySuggestionsV2RequestFieldFormat)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2Request) SetDomain(domain string) {
+	d.Domain = domain
+	d.require(domainAvailabilitySuggestionsV2RequestFieldDomain)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2Request) SetSource(source *DomainAvailabilitySuggestionsV2RequestSource) {
+	d.Source = source
+	d.require(domainAvailabilitySuggestionsV2RequestFieldSource)
+}
+
+// SetSug sets the Sug field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2Request) SetSug(sug *bool) {
+	d.Sug = sug
+	d.require(domainAvailabilitySuggestionsV2RequestFieldSug)
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2Request) SetCount(count *int) {
+	d.Count = count
+	d.require(domainAvailabilitySuggestionsV2RequestFieldCount)
 }
 
 var (
@@ -4060,6 +4344,95 @@ func (e *EmailValidateRequest) UnmarshalJSON(data []byte) error {
 
 func (e *EmailValidateRequest) MarshalJSON() ([]byte, error) {
 	type embed EmailValidateRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	emailValidateV2RequestFieldAPIKey = big.NewInt(1 << 0)
+	emailValidateV2RequestFieldFormat = big.NewInt(1 << 1)
+	emailValidateV2RequestFieldEmail  = big.NewInt(1 << 2)
+	emailValidateV2RequestFieldName   = big.NewInt(1 << 3)
+	emailValidateV2RequestFieldIP     = big.NewInt(1 << 4)
+)
+
+type EmailValidateV2Request struct {
+	// Your API key
+	APIKey string `json:"-" url:"apiKey"`
+	// Response format: json or xml. Any other value returns a 406.
+	Format *EmailValidateV2RequestFormat `json:"-" url:"format,omitempty"`
+	// The email address to check. A malformed address is not an error: it returns a 200 with `validSyntax` set to `false`.
+	Email string `json:"email" url:"-"`
+	// Optional label for record tracking, returned with the result.
+	Name *string `json:"name,omitempty" url:"-"`
+	// Optional IP address, IPv4 or IPv6, for geolocation and security data. Recommended: without it the risk score has no IP reputation in it.
+	IP *string `json:"ip,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (e *EmailValidateV2Request) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetAPIKey sets the APIKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Request) SetAPIKey(apiKey string) {
+	e.APIKey = apiKey
+	e.require(emailValidateV2RequestFieldAPIKey)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Request) SetFormat(format *EmailValidateV2RequestFormat) {
+	e.Format = format
+	e.require(emailValidateV2RequestFieldFormat)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Request) SetEmail(email string) {
+	e.Email = email
+	e.require(emailValidateV2RequestFieldEmail)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Request) SetName(name *string) {
+	e.Name = name
+	e.require(emailValidateV2RequestFieldName)
+}
+
+// SetIP sets the IP field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Request) SetIP(ip *string) {
+	e.IP = ip
+	e.require(emailValidateV2RequestFieldIP)
+}
+
+func (e *EmailValidateV2Request) UnmarshalJSON(data []byte) error {
+	type unmarshaler EmailValidateV2Request
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*e = EmailValidateV2Request(body)
+	return nil
+}
+
+func (e *EmailValidateV2Request) MarshalJSON() ([]byte, error) {
+	type embed EmailValidateV2Request
 	var marshaler = struct {
 		embed
 	}{
@@ -5603,6 +5976,106 @@ func (m *MarineWeatherRequest) SetPrecision(precision *MarineWeatherRequestPreci
 func (m *MarineWeatherRequest) SetTimezone(timezone *string) {
 	m.Timezone = timezone
 	m.require(marineWeatherRequestFieldTimezone)
+}
+
+var (
+	ocrPredictRequestFieldAPIKey    = big.NewInt(1 << 0)
+	ocrPredictRequestFieldModel     = big.NewInt(1 << 1)
+	ocrPredictRequestFieldURL       = big.NewInt(1 << 2)
+	ocrPredictRequestFieldPageRange = big.NewInt(1 << 3)
+	ocrPredictRequestFieldZone      = big.NewInt(1 << 4)
+	ocrPredictRequestFieldNewLine   = big.NewInt(1 << 5)
+)
+
+type OcrPredictRequest struct {
+	// Your API key
+	APIKey string `json:"-" url:"apiKey"`
+	// `ocr-v1` is the general model for documents and photos (250 credits per request). `mini-ocr-v1` reads text CAPTCHAs (150 credits per request) and does not take PDFs, `page_range` or `zone`.
+	Model OcrPredictRequestModel `json:"-" url:"model"`
+	// URL of the image or PDF to read. Required when no `file` is sent.
+	URL *string `json:"-" url:"url,omitempty"`
+	// The pages of a PDF to read, as single pages, ranges or both separated by commas, such as `1,3,5-10`, or `allpages`. Only for PDFs sent to `ocr-v1`.
+	PageRange *string `json:"-" url:"page_range,omitempty"`
+	// The areas of a single image to read, in pixels, as `top:left:height:width` from the top-left corner. Separate several zones with commas. Only for single images sent to `ocr-v1`.
+	Zone *string `json:"-" url:"zone,omitempty"`
+	// Set to 1 to split the text of each file into one string per line.
+	NewLine *int      `json:"-" url:"new_line,omitempty"`
+	File    io.Reader `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (o *OcrPredictRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
+	}
+	next.Or(next, field)
+	o.explicitFields = next
+}
+
+// SetAPIKey sets the APIKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetAPIKey(apiKey string) {
+	o.APIKey = apiKey
+	o.require(ocrPredictRequestFieldAPIKey)
+}
+
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetModel(model OcrPredictRequestModel) {
+	o.Model = model
+	o.require(ocrPredictRequestFieldModel)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetURL(url *string) {
+	o.URL = url
+	o.require(ocrPredictRequestFieldURL)
+}
+
+// SetPageRange sets the PageRange field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetPageRange(pageRange *string) {
+	o.PageRange = pageRange
+	o.require(ocrPredictRequestFieldPageRange)
+}
+
+// SetZone sets the Zone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetZone(zone *string) {
+	o.Zone = zone
+	o.require(ocrPredictRequestFieldZone)
+}
+
+// SetNewLine sets the NewLine field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictRequest) SetNewLine(newLine *int) {
+	o.NewLine = newLine
+	o.require(ocrPredictRequestFieldNewLine)
+}
+
+func (o *OcrPredictRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler OcrPredictRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*o = OcrPredictRequest(body)
+	return nil
+}
+
+func (o *OcrPredictRequest) MarshalJSON() ([]byte, error) {
+	type embed OcrPredictRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*o),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, o.explicitFields)
+	return json.Marshal(explicitMarshaler)
 }
 
 var (
@@ -17311,6 +17784,156 @@ func (a *AstronomyLookupV2ResponseLocation) String() string {
 }
 
 var (
+	badGatewayErrorBodyFieldTimestamp = big.NewInt(1 << 0)
+	badGatewayErrorBodyFieldStatus    = big.NewInt(1 << 1)
+	badGatewayErrorBodyFieldError     = big.NewInt(1 << 2)
+	badGatewayErrorBodyFieldMessage   = big.NewInt(1 << 3)
+	badGatewayErrorBodyFieldPath      = big.NewInt(1 << 4)
+)
+
+type BadGatewayErrorBody struct {
+	Timestamp *string `json:"timestamp,omitempty" url:"timestamp,omitempty"`
+	Status    *int    `json:"status,omitempty" url:"status,omitempty"`
+	Error     *string `json:"error,omitempty" url:"error,omitempty"`
+	Message   *string `json:"message,omitempty" url:"message,omitempty"`
+	Path      *string `json:"path,omitempty" url:"path,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BadGatewayErrorBody) GetTimestamp() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Timestamp
+}
+
+func (b *BadGatewayErrorBody) GetStatus() *int {
+	if b == nil {
+		return nil
+	}
+	return b.Status
+}
+
+func (b *BadGatewayErrorBody) GetError() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Error
+}
+
+func (b *BadGatewayErrorBody) GetMessage() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Message
+}
+
+func (b *BadGatewayErrorBody) GetPath() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Path
+}
+
+func (b *BadGatewayErrorBody) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BadGatewayErrorBody) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetTimestamp sets the Timestamp field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BadGatewayErrorBody) SetTimestamp(timestamp *string) {
+	b.Timestamp = timestamp
+	b.require(badGatewayErrorBodyFieldTimestamp)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BadGatewayErrorBody) SetStatus(status *int) {
+	b.Status = status
+	b.require(badGatewayErrorBodyFieldStatus)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BadGatewayErrorBody) SetError(error_ *string) {
+	b.Error = error_
+	b.require(badGatewayErrorBodyFieldError)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BadGatewayErrorBody) SetMessage(message *string) {
+	b.Message = message
+	b.require(badGatewayErrorBodyFieldMessage)
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BadGatewayErrorBody) SetPath(path *string) {
+	b.Path = path
+	b.require(badGatewayErrorBodyFieldPath)
+}
+
+func (b *BadGatewayErrorBody) UnmarshalJSON(data []byte) error {
+	type unmarshaler BadGatewayErrorBody
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BadGatewayErrorBody(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BadGatewayErrorBody) MarshalJSON() ([]byte, error) {
+	type embed BadGatewayErrorBody
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BadGatewayErrorBody) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
 	badRequestErrorBodyFieldTimestamp = big.NewInt(1 << 0)
 	badRequestErrorBodyFieldStatus    = big.NewInt(1 << 1)
 	badRequestErrorBodyFieldError     = big.NewInt(1 << 2)
@@ -21537,6 +22160,392 @@ func (b *BulkDomainAvailabilityCheckResponseBulkDomainAvailableResponseItem) Str
 		return value
 	}
 	return fmt.Sprintf("%#v", b)
+}
+
+type BulkDomainAvailabilityCheckV2RequestFormat string
+
+const (
+	BulkDomainAvailabilityCheckV2RequestFormatJSON BulkDomainAvailabilityCheckV2RequestFormat = "json"
+	BulkDomainAvailabilityCheckV2RequestFormatXML  BulkDomainAvailabilityCheckV2RequestFormat = "xml"
+)
+
+func NewBulkDomainAvailabilityCheckV2RequestFormatFromString(s string) (BulkDomainAvailabilityCheckV2RequestFormat, error) {
+	switch s {
+	case "json":
+		return BulkDomainAvailabilityCheckV2RequestFormatJSON, nil
+	case "xml":
+		return BulkDomainAvailabilityCheckV2RequestFormatXML, nil
+	}
+	var t BulkDomainAvailabilityCheckV2RequestFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkDomainAvailabilityCheckV2RequestFormat) Ptr() *BulkDomainAvailabilityCheckV2RequestFormat {
+	return &b
+}
+
+type BulkDomainAvailabilityCheckV2RequestSource string
+
+const (
+	BulkDomainAvailabilityCheckV2RequestSourceDNS   BulkDomainAvailabilityCheckV2RequestSource = "dns"
+	BulkDomainAvailabilityCheckV2RequestSourceWhois BulkDomainAvailabilityCheckV2RequestSource = "whois"
+)
+
+func NewBulkDomainAvailabilityCheckV2RequestSourceFromString(s string) (BulkDomainAvailabilityCheckV2RequestSource, error) {
+	switch s {
+	case "dns":
+		return BulkDomainAvailabilityCheckV2RequestSourceDNS, nil
+	case "whois":
+		return BulkDomainAvailabilityCheckV2RequestSourceWhois, nil
+	}
+	var t BulkDomainAvailabilityCheckV2RequestSource
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkDomainAvailabilityCheckV2RequestSource) Ptr() *BulkDomainAvailabilityCheckV2RequestSource {
+	return &b
+}
+
+var (
+	bulkDomainAvailabilityCheckV2ResponseFieldBulkDomainAvailabilityResponse = big.NewInt(1 << 0)
+)
+
+type BulkDomainAvailabilityCheckV2Response struct {
+	// One result per distinct entry, in no guaranteed order.
+	BulkDomainAvailabilityResponse []*BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem `json:"bulk_domain_availability_response" url:"bulk_domain_availability_response"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkDomainAvailabilityCheckV2Response) GetBulkDomainAvailabilityResponse() []*BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem {
+	if b == nil {
+		return nil
+	}
+	return b.BulkDomainAvailabilityResponse
+}
+
+func (b *BulkDomainAvailabilityCheckV2Response) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkDomainAvailabilityCheckV2Response) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetBulkDomainAvailabilityResponse sets the BulkDomainAvailabilityResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2Response) SetBulkDomainAvailabilityResponse(bulkDomainAvailabilityResponse []*BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) {
+	b.BulkDomainAvailabilityResponse = bulkDomainAvailabilityResponse
+	b.require(bulkDomainAvailabilityCheckV2ResponseFieldBulkDomainAvailabilityResponse)
+}
+
+func (b *BulkDomainAvailabilityCheckV2Response) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkDomainAvailabilityCheckV2Response
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkDomainAvailabilityCheckV2Response(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkDomainAvailabilityCheckV2Response) MarshalJSON() ([]byte, error) {
+	type embed BulkDomainAvailabilityCheckV2Response
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkDomainAvailabilityCheckV2Response) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
+	bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldDomain         = big.NewInt(1 << 0)
+	bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldAvailability   = big.NewInt(1 << 1)
+	bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldLifecycleStage = big.NewInt(1 << 2)
+	bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldExpiryDate     = big.NewInt(1 << 3)
+	bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldDomainStatus   = big.NewInt(1 << 4)
+	bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldStatus         = big.NewInt(1 << 5)
+	bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldMessage        = big.NewInt(1 << 6)
+)
+
+type BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem struct {
+	// The registrable domain that was checked, in lowercase, which can differ from the text sent. Internationalised names are returned in Punycode.
+	Domain string `json:"domain" url:"domain"`
+	// AVAILABLE: the domain can be registered. UNAVAILABLE: it cannot. UNKNOWN: availability could not be determined.
+	Availability BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability `json:"availability" url:"availability"`
+	// Where an UNAVAILABLE domain is in its lifecycle. Absent when availability is AVAILABLE or UNKNOWN. `expired`, `redemption` and `pending_delete` are reported only with `source=whois`.
+	LifecycleStage *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage `json:"lifecycle_stage,omitempty" url:"lifecycle_stage,omitempty"`
+	// Expiry date (YYYY-MM-DD) from the live WHOIS record, or the registry date when the registrar gives none. Left out when the record has none. Only with `source=whois`.
+	ExpiryDate *time.Time `json:"expiry_date,omitempty" url:"expiry_date,omitempty" format:"date"`
+	// Status codes from the registrar and the registry together, in lowercase, for example clienttransferprohibited, redemptionperiod or pendingdelete. Left out when the record has none. Only with `source=whois`.
+	DomainStatus []string `json:"domain_status,omitempty" url:"domain_status,omitempty"`
+	// Whether this domain was processed. false goes with availability UNKNOWN.
+	Status bool `json:"status" url:"status"`
+	// Why the domain could not be checked, or Restricted for a restricted domain. Left out otherwise.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) GetDomain() string {
+	if b == nil {
+		return ""
+	}
+	return b.Domain
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) GetAvailability() BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability {
+	if b == nil {
+		return ""
+	}
+	return b.Availability
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) GetLifecycleStage() *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage {
+	if b == nil {
+		return nil
+	}
+	return b.LifecycleStage
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) GetExpiryDate() *time.Time {
+	if b == nil {
+		return nil
+	}
+	return b.ExpiryDate
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) GetDomainStatus() []string {
+	if b == nil {
+		return nil
+	}
+	return b.DomainStatus
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) GetStatus() bool {
+	if b == nil {
+		return false
+	}
+	return b.Status
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) GetMessage() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Message
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) SetDomain(domain string) {
+	b.Domain = domain
+	b.require(bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldDomain)
+}
+
+// SetAvailability sets the Availability field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) SetAvailability(availability BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability) {
+	b.Availability = availability
+	b.require(bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldAvailability)
+}
+
+// SetLifecycleStage sets the LifecycleStage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) SetLifecycleStage(lifecycleStage *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage) {
+	b.LifecycleStage = lifecycleStage
+	b.require(bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldLifecycleStage)
+}
+
+// SetExpiryDate sets the ExpiryDate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) SetExpiryDate(expiryDate *time.Time) {
+	b.ExpiryDate = expiryDate
+	b.require(bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldExpiryDate)
+}
+
+// SetDomainStatus sets the DomainStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) SetDomainStatus(domainStatus []string) {
+	b.DomainStatus = domainStatus
+	b.require(bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldDomainStatus)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) SetStatus(status bool) {
+	b.Status = status
+	b.require(bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldStatus)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) SetMessage(message *string) {
+	b.Message = message
+	b.require(bulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemFieldMessage)
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) UnmarshalJSON(data []byte) error {
+	type embed BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem
+	var unmarshaler = struct {
+		embed
+		ExpiryDate *internal.Date `json:"expiry_date,omitempty"`
+	}{
+		embed: embed(*b),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*b = BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem(unmarshaler.embed)
+	b.ExpiryDate = unmarshaler.ExpiryDate.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) MarshalJSON() ([]byte, error) {
+	type embed BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem
+	var marshaler = struct {
+		embed
+		ExpiryDate *internal.Date `json:"expiry_date,omitempty"`
+	}{
+		embed:      embed(*b),
+		ExpiryDate: internal.NewOptionalDate(b.ExpiryDate),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItem) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+// AVAILABLE: the domain can be registered. UNAVAILABLE: it cannot. UNKNOWN: availability could not be determined.
+type BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability string
+
+const (
+	BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailabilityAvailable   BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability = "AVAILABLE"
+	BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailabilityUnavailable BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability = "UNAVAILABLE"
+	BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailabilityUnknown     BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability = "UNKNOWN"
+)
+
+func NewBulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailabilityFromString(s string) (BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability, error) {
+	switch s {
+	case "AVAILABLE":
+		return BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailabilityAvailable, nil
+	case "UNAVAILABLE":
+		return BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailabilityUnavailable, nil
+	case "UNKNOWN":
+		return BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailabilityUnknown, nil
+	}
+	var t BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability) Ptr() *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemAvailability {
+	return &b
+}
+
+// Where an UNAVAILABLE domain is in its lifecycle. Absent when availability is AVAILABLE or UNKNOWN. `expired`, `redemption` and `pending_delete` are reported only with `source=whois`.
+type BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage string
+
+const (
+	BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStageRegistered    BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage = "registered"
+	BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStageExpired       BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage = "expired"
+	BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStageRedemption    BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage = "redemption"
+	BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStagePendingDelete BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage = "pending_delete"
+	BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStageRestricted    BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage = "restricted"
+)
+
+func NewBulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStageFromString(s string) (BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage, error) {
+	switch s {
+	case "registered":
+		return BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStageRegistered, nil
+	case "expired":
+		return BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStageExpired, nil
+	case "redemption":
+		return BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStageRedemption, nil
+	case "pending_delete":
+		return BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStagePendingDelete, nil
+	case "restricted":
+		return BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStageRestricted, nil
+	}
+	var t BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage) Ptr() *BulkDomainAvailabilityCheckV2ResponseBulkDomainAvailabilityResponseItemLifecycleStage {
+	return &b
 }
 
 type BulkDomainDNSLookupRequestFormat string
@@ -31105,6 +32114,1744 @@ func NewBulkEmailValidateResponseEmailResponseItemValidEmailFromString(s string)
 }
 
 func (b BulkEmailValidateResponseEmailResponseItemValidEmail) Ptr() *BulkEmailValidateResponseEmailResponseItemValidEmail {
+	return &b
+}
+
+var (
+	bulkEmailValidateV2RequestEmailDataItemFieldEmail = big.NewInt(1 << 0)
+	bulkEmailValidateV2RequestEmailDataItemFieldName  = big.NewInt(1 << 1)
+	bulkEmailValidateV2RequestEmailDataItemFieldIP    = big.NewInt(1 << 2)
+)
+
+// One email entry in the bulk request.
+type BulkEmailValidateV2RequestEmailDataItem struct {
+	// The email address to check. A malformed address is not an error: it returns a 200 with `validSyntax` set to `false`.
+	Email string `json:"email" url:"email"`
+	// Optional label for record tracking, returned with the result.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Optional IP address, IPv4 or IPv6, for geolocation and security data. Recommended: without it the risk score has no IP reputation in it.
+	IP *string `json:"ip,omitempty" url:"ip,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkEmailValidateV2RequestEmailDataItem) GetEmail() string {
+	if b == nil {
+		return ""
+	}
+	return b.Email
+}
+
+func (b *BulkEmailValidateV2RequestEmailDataItem) GetName() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Name
+}
+
+func (b *BulkEmailValidateV2RequestEmailDataItem) GetIP() *string {
+	if b == nil {
+		return nil
+	}
+	return b.IP
+}
+
+func (b *BulkEmailValidateV2RequestEmailDataItem) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkEmailValidateV2RequestEmailDataItem) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2RequestEmailDataItem) SetEmail(email string) {
+	b.Email = email
+	b.require(bulkEmailValidateV2RequestEmailDataItemFieldEmail)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2RequestEmailDataItem) SetName(name *string) {
+	b.Name = name
+	b.require(bulkEmailValidateV2RequestEmailDataItemFieldName)
+}
+
+// SetIP sets the IP field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2RequestEmailDataItem) SetIP(ip *string) {
+	b.IP = ip
+	b.require(bulkEmailValidateV2RequestEmailDataItemFieldIP)
+}
+
+func (b *BulkEmailValidateV2RequestEmailDataItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2RequestEmailDataItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2RequestEmailDataItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkEmailValidateV2RequestEmailDataItem) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2RequestEmailDataItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkEmailValidateV2RequestEmailDataItem) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+type BulkEmailValidateV2RequestFormat string
+
+const (
+	BulkEmailValidateV2RequestFormatJSON BulkEmailValidateV2RequestFormat = "json"
+	BulkEmailValidateV2RequestFormatXML  BulkEmailValidateV2RequestFormat = "xml"
+)
+
+func NewBulkEmailValidateV2RequestFormatFromString(s string) (BulkEmailValidateV2RequestFormat, error) {
+	switch s {
+	case "json":
+		return BulkEmailValidateV2RequestFormatJSON, nil
+	case "xml":
+		return BulkEmailValidateV2RequestFormatXML, nil
+	}
+	var t BulkEmailValidateV2RequestFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkEmailValidateV2RequestFormat) Ptr() *BulkEmailValidateV2RequestFormat {
+	return &b
+}
+
+var (
+	bulkEmailValidateV2ResponseFieldEmailResponse = big.NewInt(1 << 0)
+)
+
+// Wrapper with one result per entry.
+type BulkEmailValidateV2Response struct {
+	// Array of results, one per entry, in the same order as the request. Each has the same fields as the Email Checker API response.
+	EmailResponse []*BulkEmailValidateV2ResponseEmailResponseItem `json:"emailResponse" url:"emailResponse"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkEmailValidateV2Response) GetEmailResponse() []*BulkEmailValidateV2ResponseEmailResponseItem {
+	if b == nil {
+		return nil
+	}
+	return b.EmailResponse
+}
+
+func (b *BulkEmailValidateV2Response) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkEmailValidateV2Response) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetEmailResponse sets the EmailResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2Response) SetEmailResponse(emailResponse []*BulkEmailValidateV2ResponseEmailResponseItem) {
+	b.EmailResponse = emailResponse
+	b.require(bulkEmailValidateV2ResponseFieldEmailResponse)
+}
+
+func (b *BulkEmailValidateV2Response) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2Response
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2Response(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkEmailValidateV2Response) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2Response
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkEmailValidateV2Response) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
+	bulkEmailValidateV2ResponseEmailResponseItemFieldSuccess     = big.NewInt(1 << 0)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldEmail       = big.NewInt(1 << 1)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldName        = big.NewInt(1 << 2)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldStatus      = big.NewInt(1 << 3)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldValidSyntax = big.NewInt(1 << 4)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldReason      = big.NewInt(1 << 5)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldMessage     = big.NewInt(1 << 6)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldRiskScore   = big.NewInt(1 << 7)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldRiskLevel   = big.NewInt(1 << 8)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldDomain      = big.NewInt(1 << 9)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldAccount     = big.NewInt(1 << 10)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldDNS         = big.NewInt(1 << 11)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldIP          = big.NewInt(1 << 12)
+	bulkEmailValidateV2ResponseEmailResponseItemFieldAddress     = big.NewInt(1 << 13)
+)
+
+// Validation result for one email address.
+type BulkEmailValidateV2ResponseEmailResponseItem struct {
+	// Whether the validation finished. `false` when it could not be completed, for example on a timeout. The response is then still a 200, without `riskScore` and `riskLevel`.
+	Success bool `json:"success" url:"success"`
+	// The email address submitted for validation, as sent.
+	Email string `json:"email" url:"email"`
+	// The label sent in the request. Returned only when a `name` was sent.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Deliverability assessment, always one of five values. `valid`: the mail server accepted the mailbox. `accept_all`: the server accepted the address, but the domain accepts every address, so the mailbox itself is unconfirmed. `invalid`: the address cannot receive mail. `risky`: the mailbox exists but delivery is likely to fail. `unknown`: no definite answer could be obtained, for example when the server asked to try again later or would not talk to the verifier.
+	Status BulkEmailValidateV2ResponseEmailResponseItemStatus `json:"status" url:"status"`
+	// Whether the address is well-formed (RFC 5322). When `false`, `status` is always `invalid` and `reason` is `invalid_email` or `invalid_domain`.
+	ValidSyntax bool `json:"validSyntax" url:"validSyntax"`
+	// A fixed code for the outcome, always present. Branch on it rather than showing it to people. `accepted_email`: the mailbox was accepted, with status `valid`, or `accept_all` when the domain is catch-all. `rejected_email`: the mail server rejected the mailbox, status `invalid`. `invalid_email`: the address is malformed, for example a doubled @ sign, a space or a trailing dot, status `invalid`. `invalid_domain`: the domain is not a real domain name, has no MX record or accepts no mail, status `invalid`. `mailbox_full`: the mailbox is full, status `risky`. `greylisted`: the server asked the verifier to try again later, status `unknown`, and a later check often succeeds. `unavailable_smtp`: the mail server would not talk to the verifier, status `unknown`. `timeout`: the check could not finish in time. With status `unknown`, try the address again. With status `accept_all`, the domain accepts mail but the mailbox could not be confirmed in time, for example at a catch-all free provider such as Yahoo, and checking again shortly after usually gives `valid` or `invalid`. `unknown`: the outcome could not be determined, status `unknown`.
+	Reason BulkEmailValidateV2ResponseEmailResponseItemReason `json:"reason" url:"reason"`
+	// A sentence for the outcome, meant for display. Left out when `status` is `valid`. The wording may change, so base logic on `status` and `reason`, not on this text.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	// How risky it is to accept this address, from 0 (lowest risk) to 100 (highest). It combines the verification result, the domain's reputation (disposable, spam, alias service, free provider), whether it is a role account and, if `ip` is sent, the reputation of that IP address. Left out when `success` is `false`: treat a missing score as unknown, not as low risk.
+	RiskScore *int `json:"riskScore,omitempty" url:"riskScore,omitempty"`
+	// Band for `riskScore`, sent exactly when `riskScore` is. Branch on this rather than on fixed score numbers, since the cut-offs may be tuned. `low`: 0 to 29. `medium`: 30 to 69. `high`: 70 to 100.
+	RiskLevel *BulkEmailValidateV2ResponseEmailResponseItemRiskLevel `json:"riskLevel,omitempty" url:"riskLevel,omitempty"`
+	// Domain of the email address, with its reputation flags.
+	Domain *BulkEmailValidateV2ResponseEmailResponseItemDomain `json:"domain,omitempty" url:"domain,omitempty"`
+	// Mailbox-level signals. Left out for a malformed address.
+	Account *BulkEmailValidateV2ResponseEmailResponseItemAccount `json:"account,omitempty" url:"account,omitempty"`
+	// DNS records of the email domain. Left out when the domain publishes neither an MX nor an A record, and for a malformed address.
+	DNS *BulkEmailValidateV2ResponseEmailResponseItemDNS `json:"dns,omitempty" url:"dns,omitempty"`
+	// The IP address sent in the request. Returned only when an `ip` was sent.
+	IP *string `json:"ip,omitempty" url:"ip,omitempty"`
+	// Geolocation and security data for the IP address. Returned only when an `ip` was sent. An invalid or reserved IP returns only `validIpAddress`, set to `false`.
+	Address *BulkEmailValidateV2ResponseEmailResponseItemAddress `json:"address,omitempty" url:"address,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetSuccess() bool {
+	if b == nil {
+		return false
+	}
+	return b.Success
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetEmail() string {
+	if b == nil {
+		return ""
+	}
+	return b.Email
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetName() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Name
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetStatus() BulkEmailValidateV2ResponseEmailResponseItemStatus {
+	if b == nil {
+		return ""
+	}
+	return b.Status
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetValidSyntax() bool {
+	if b == nil {
+		return false
+	}
+	return b.ValidSyntax
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetReason() BulkEmailValidateV2ResponseEmailResponseItemReason {
+	if b == nil {
+		return ""
+	}
+	return b.Reason
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetMessage() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Message
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetRiskScore() *int {
+	if b == nil {
+		return nil
+	}
+	return b.RiskScore
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetRiskLevel() *BulkEmailValidateV2ResponseEmailResponseItemRiskLevel {
+	if b == nil {
+		return nil
+	}
+	return b.RiskLevel
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetDomain() *BulkEmailValidateV2ResponseEmailResponseItemDomain {
+	if b == nil {
+		return nil
+	}
+	return b.Domain
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetAccount() *BulkEmailValidateV2ResponseEmailResponseItemAccount {
+	if b == nil {
+		return nil
+	}
+	return b.Account
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetDNS() *BulkEmailValidateV2ResponseEmailResponseItemDNS {
+	if b == nil {
+		return nil
+	}
+	return b.DNS
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetIP() *string {
+	if b == nil {
+		return nil
+	}
+	return b.IP
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetAddress() *BulkEmailValidateV2ResponseEmailResponseItemAddress {
+	if b == nil {
+		return nil
+	}
+	return b.Address
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetSuccess(success bool) {
+	b.Success = success
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldSuccess)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetEmail(email string) {
+	b.Email = email
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldEmail)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetName(name *string) {
+	b.Name = name
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldName)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetStatus(status BulkEmailValidateV2ResponseEmailResponseItemStatus) {
+	b.Status = status
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldStatus)
+}
+
+// SetValidSyntax sets the ValidSyntax field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetValidSyntax(validSyntax bool) {
+	b.ValidSyntax = validSyntax
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldValidSyntax)
+}
+
+// SetReason sets the Reason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetReason(reason BulkEmailValidateV2ResponseEmailResponseItemReason) {
+	b.Reason = reason
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldReason)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetMessage(message *string) {
+	b.Message = message
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldMessage)
+}
+
+// SetRiskScore sets the RiskScore field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetRiskScore(riskScore *int) {
+	b.RiskScore = riskScore
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldRiskScore)
+}
+
+// SetRiskLevel sets the RiskLevel field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetRiskLevel(riskLevel *BulkEmailValidateV2ResponseEmailResponseItemRiskLevel) {
+	b.RiskLevel = riskLevel
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldRiskLevel)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetDomain(domain *BulkEmailValidateV2ResponseEmailResponseItemDomain) {
+	b.Domain = domain
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldDomain)
+}
+
+// SetAccount sets the Account field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetAccount(account *BulkEmailValidateV2ResponseEmailResponseItemAccount) {
+	b.Account = account
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldAccount)
+}
+
+// SetDNS sets the DNS field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetDNS(dns *BulkEmailValidateV2ResponseEmailResponseItemDNS) {
+	b.DNS = dns
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldDNS)
+}
+
+// SetIP sets the IP field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetIP(ip *string) {
+	b.IP = ip
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldIP)
+}
+
+// SetAddress sets the Address field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) SetAddress(address *BulkEmailValidateV2ResponseEmailResponseItemAddress) {
+	b.Address = address
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemFieldAddress)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2ResponseEmailResponseItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2ResponseEmailResponseItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2ResponseEmailResponseItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItem) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
+	bulkEmailValidateV2ResponseEmailResponseItemAccountFieldRole        = big.NewInt(1 << 0)
+	bulkEmailValidateV2ResponseEmailResponseItemAccountFieldFullMailBox = big.NewInt(1 << 1)
+)
+
+// Mailbox-level signals. Left out for a malformed address.
+type BulkEmailValidateV2ResponseEmailResponseItemAccount struct {
+	// Whether the address is role-based, for example `admin@`, `support@`, `sales@`, `info@` or `contact@`.
+	Role bool `json:"role" url:"role"`
+	// Whether the mailbox is full. Returned only when the mail server response makes it clear.
+	FullMailBox *bool `json:"fullMailBox,omitempty" url:"fullMailBox,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAccount) GetRole() bool {
+	if b == nil {
+		return false
+	}
+	return b.Role
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAccount) GetFullMailBox() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.FullMailBox
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAccount) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAccount) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetRole sets the Role field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAccount) SetRole(role bool) {
+	b.Role = role
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAccountFieldRole)
+}
+
+// SetFullMailBox sets the FullMailBox field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAccount) SetFullMailBox(fullMailBox *bool) {
+	b.FullMailBox = fullMailBox
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAccountFieldFullMailBox)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAccount) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2ResponseEmailResponseItemAccount
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2ResponseEmailResponseItemAccount(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAccount) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2ResponseEmailResponseItemAccount
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAccount) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
+	bulkEmailValidateV2ResponseEmailResponseItemAddressFieldValidIPAddress = big.NewInt(1 << 0)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressFieldLocation       = big.NewInt(1 << 1)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressFieldSecurity       = big.NewInt(1 << 2)
+)
+
+// Geolocation and security data for the IP address. Returned only when an `ip` was sent. An invalid or reserved IP returns only `validIpAddress`, set to `false`.
+type BulkEmailValidateV2ResponseEmailResponseItemAddress struct {
+	// Whether the IP address was recognized by the geolocation provider. `false` for an invalid or reserved IP, which is still a 200 response.
+	ValidIPAddress *bool `json:"validIpAddress,omitempty" url:"validIpAddress,omitempty"`
+	// Geolocation data for the IP address.
+	Location *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation `json:"location,omitempty" url:"location,omitempty"`
+	// Threat and anonymity profile of the IP address.
+	Security *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity `json:"security,omitempty" url:"security,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) GetValidIPAddress() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.ValidIPAddress
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) GetLocation() *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation {
+	if b == nil {
+		return nil
+	}
+	return b.Location
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) GetSecurity() *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity {
+	if b == nil {
+		return nil
+	}
+	return b.Security
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetValidIPAddress sets the ValidIPAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) SetValidIPAddress(validIPAddress *bool) {
+	b.ValidIPAddress = validIPAddress
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressFieldValidIPAddress)
+}
+
+// SetLocation sets the Location field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) SetLocation(location *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) {
+	b.Location = location
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressFieldLocation)
+}
+
+// SetSecurity sets the Security field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) SetSecurity(security *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) {
+	b.Security = security
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressFieldSecurity)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2ResponseEmailResponseItemAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2ResponseEmailResponseItemAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2ResponseEmailResponseItemAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddress) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCity                = big.NewInt(1 << 0)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldDistrict            = big.NewInt(1 << 1)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldZipcode             = big.NewInt(1 << 2)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldStateProv           = big.NewInt(1 << 3)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCountryName         = big.NewInt(1 << 4)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCountryNameOfficial = big.NewInt(1 << 5)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCountryCode2        = big.NewInt(1 << 6)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCountryCode3        = big.NewInt(1 << 7)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldContinentName       = big.NewInt(1 << 8)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldContinentCode       = big.NewInt(1 << 9)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldAccuracyRadius      = big.NewInt(1 << 10)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldConfidence          = big.NewInt(1 << 11)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldIsEu                = big.NewInt(1 << 12)
+)
+
+// Geolocation data for the IP address.
+type BulkEmailValidateV2ResponseEmailResponseItemAddressLocation struct {
+	// City or municipality of the IP address.
+	City *string `json:"city,omitempty" url:"city,omitempty"`
+	// District, neighborhood or sub-municipal division. Not included for every IP.
+	District *string `json:"district,omitempty" url:"district,omitempty"`
+	// Postal or ZIP code of the location.
+	Zipcode *string `json:"zipcode,omitempty" url:"zipcode,omitempty"`
+	// State, province or first-level administrative division.
+	StateProv *string `json:"state_prov,omitempty" url:"state_prov,omitempty"`
+	// Common country name in English.
+	CountryName *string `json:"country_name,omitempty" url:"country_name,omitempty"`
+	// Official country name.
+	CountryNameOfficial *string `json:"country_name_official,omitempty" url:"country_name_official,omitempty"`
+	// Two-letter country code (ISO 3166-1 alpha-2).
+	CountryCode2 *string `json:"country_code2,omitempty" url:"country_code2,omitempty"`
+	// Three-letter country code (ISO 3166-1 alpha-3).
+	CountryCode3 *string `json:"country_code3,omitempty" url:"country_code3,omitempty"`
+	// Continent name.
+	ContinentName *string `json:"continent_name,omitempty" url:"continent_name,omitempty"`
+	// Two-letter continent code.
+	ContinentCode *string `json:"continent_code,omitempty" url:"continent_code,omitempty"`
+	// Precision radius of the geolocation. Not included for every IP.
+	AccuracyRadius *string `json:"accuracy_radius,omitempty" url:"accuracy_radius,omitempty"`
+	// Confidence in the geolocation accuracy. Not included for every IP.
+	Confidence *string `json:"confidence,omitempty" url:"confidence,omitempty"`
+	// Whether the country is a member of the European Union.
+	IsEu *bool `json:"is_eu,omitempty" url:"is_eu,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetCity() *string {
+	if b == nil {
+		return nil
+	}
+	return b.City
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetDistrict() *string {
+	if b == nil {
+		return nil
+	}
+	return b.District
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetZipcode() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Zipcode
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetStateProv() *string {
+	if b == nil {
+		return nil
+	}
+	return b.StateProv
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetCountryName() *string {
+	if b == nil {
+		return nil
+	}
+	return b.CountryName
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetCountryNameOfficial() *string {
+	if b == nil {
+		return nil
+	}
+	return b.CountryNameOfficial
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetCountryCode2() *string {
+	if b == nil {
+		return nil
+	}
+	return b.CountryCode2
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetCountryCode3() *string {
+	if b == nil {
+		return nil
+	}
+	return b.CountryCode3
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetContinentName() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ContinentName
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetContinentCode() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ContinentCode
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetAccuracyRadius() *string {
+	if b == nil {
+		return nil
+	}
+	return b.AccuracyRadius
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetConfidence() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Confidence
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetIsEu() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsEu
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetCity(city *string) {
+	b.City = city
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCity)
+}
+
+// SetDistrict sets the District field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetDistrict(district *string) {
+	b.District = district
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldDistrict)
+}
+
+// SetZipcode sets the Zipcode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetZipcode(zipcode *string) {
+	b.Zipcode = zipcode
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldZipcode)
+}
+
+// SetStateProv sets the StateProv field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetStateProv(stateProv *string) {
+	b.StateProv = stateProv
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldStateProv)
+}
+
+// SetCountryName sets the CountryName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetCountryName(countryName *string) {
+	b.CountryName = countryName
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCountryName)
+}
+
+// SetCountryNameOfficial sets the CountryNameOfficial field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetCountryNameOfficial(countryNameOfficial *string) {
+	b.CountryNameOfficial = countryNameOfficial
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCountryNameOfficial)
+}
+
+// SetCountryCode2 sets the CountryCode2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetCountryCode2(countryCode2 *string) {
+	b.CountryCode2 = countryCode2
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCountryCode2)
+}
+
+// SetCountryCode3 sets the CountryCode3 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetCountryCode3(countryCode3 *string) {
+	b.CountryCode3 = countryCode3
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldCountryCode3)
+}
+
+// SetContinentName sets the ContinentName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetContinentName(continentName *string) {
+	b.ContinentName = continentName
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldContinentName)
+}
+
+// SetContinentCode sets the ContinentCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetContinentCode(continentCode *string) {
+	b.ContinentCode = continentCode
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldContinentCode)
+}
+
+// SetAccuracyRadius sets the AccuracyRadius field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetAccuracyRadius(accuracyRadius *string) {
+	b.AccuracyRadius = accuracyRadius
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldAccuracyRadius)
+}
+
+// SetConfidence sets the Confidence field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetConfidence(confidence *string) {
+	b.Confidence = confidence
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldConfidence)
+}
+
+// SetIsEu sets the IsEu field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) SetIsEu(isEu *bool) {
+	b.IsEu = isEu
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressLocationFieldIsEu)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2ResponseEmailResponseItemAddressLocation
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2ResponseEmailResponseItemAddressLocation(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2ResponseEmailResponseItemAddressLocation
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressLocation) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldThreatScore     = big.NewInt(1 << 0)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsTor           = big.NewInt(1 << 1)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsProxy         = big.NewInt(1 << 2)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldProxyType       = big.NewInt(1 << 3)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldProxyProvider   = big.NewInt(1 << 4)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsAnonymous     = big.NewInt(1 << 5)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsKnownAttacker = big.NewInt(1 << 6)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsSpam          = big.NewInt(1 << 7)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsBot           = big.NewInt(1 << 8)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsCloudProvider = big.NewInt(1 << 9)
+	bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldCloudProvider   = big.NewInt(1 << 10)
+)
+
+// Threat and anonymity profile of the IP address.
+type BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity struct {
+	// Risk score of the IP address. Higher values mean higher security risk.
+	ThreatScore *int `json:"threat_score,omitempty" url:"threat_score,omitempty"`
+	// Whether the IP address is routed through the Tor network.
+	IsTor *bool `json:"is_tor,omitempty" url:"is_tor,omitempty"`
+	// Whether the IP address operates as a proxy server.
+	IsProxy *bool `json:"is_proxy,omitempty" url:"is_proxy,omitempty"`
+	// Type of proxy, for example `VPN`, `HTTP` or `SOCKS`. Included only when `is_proxy` is `true`, and not for every proxy.
+	ProxyType *string `json:"proxy_type,omitempty" url:"proxy_type,omitempty"`
+	// Service operating the proxy. Included only when `is_proxy` is `true`.
+	ProxyProvider *string `json:"proxy_provider,omitempty" url:"proxy_provider,omitempty"`
+	// Whether the IP address hides the identity of its user.
+	IsAnonymous *bool `json:"is_anonymous,omitempty" url:"is_anonymous,omitempty"`
+	// Whether the IP address is a confirmed malicious source.
+	IsKnownAttacker *bool `json:"is_known_attacker,omitempty" url:"is_known_attacker,omitempty"`
+	// Whether the IP address is associated with sending spam.
+	IsSpam *bool `json:"is_spam,omitempty" url:"is_spam,omitempty"`
+	// Whether the IP address belongs to a bot network.
+	IsBot *bool `json:"is_bot,omitempty" url:"is_bot,omitempty"`
+	// Whether the IP address belongs to a cloud provider.
+	IsCloudProvider *bool `json:"is_cloud_provider,omitempty" url:"is_cloud_provider,omitempty"`
+	// Name of the cloud or hosting provider. An empty string when there is none.
+	CloudProvider *string `json:"cloud_provider,omitempty" url:"cloud_provider,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetThreatScore() *int {
+	if b == nil {
+		return nil
+	}
+	return b.ThreatScore
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetIsTor() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsTor
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetIsProxy() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsProxy
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetProxyType() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ProxyType
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetProxyProvider() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ProxyProvider
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetIsAnonymous() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsAnonymous
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetIsKnownAttacker() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsKnownAttacker
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetIsSpam() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsSpam
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetIsBot() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsBot
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetIsCloudProvider() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsCloudProvider
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetCloudProvider() *string {
+	if b == nil {
+		return nil
+	}
+	return b.CloudProvider
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetThreatScore sets the ThreatScore field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetThreatScore(threatScore *int) {
+	b.ThreatScore = threatScore
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldThreatScore)
+}
+
+// SetIsTor sets the IsTor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetIsTor(isTor *bool) {
+	b.IsTor = isTor
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsTor)
+}
+
+// SetIsProxy sets the IsProxy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetIsProxy(isProxy *bool) {
+	b.IsProxy = isProxy
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsProxy)
+}
+
+// SetProxyType sets the ProxyType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetProxyType(proxyType *string) {
+	b.ProxyType = proxyType
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldProxyType)
+}
+
+// SetProxyProvider sets the ProxyProvider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetProxyProvider(proxyProvider *string) {
+	b.ProxyProvider = proxyProvider
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldProxyProvider)
+}
+
+// SetIsAnonymous sets the IsAnonymous field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetIsAnonymous(isAnonymous *bool) {
+	b.IsAnonymous = isAnonymous
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsAnonymous)
+}
+
+// SetIsKnownAttacker sets the IsKnownAttacker field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetIsKnownAttacker(isKnownAttacker *bool) {
+	b.IsKnownAttacker = isKnownAttacker
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsKnownAttacker)
+}
+
+// SetIsSpam sets the IsSpam field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetIsSpam(isSpam *bool) {
+	b.IsSpam = isSpam
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsSpam)
+}
+
+// SetIsBot sets the IsBot field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetIsBot(isBot *bool) {
+	b.IsBot = isBot
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsBot)
+}
+
+// SetIsCloudProvider sets the IsCloudProvider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetIsCloudProvider(isCloudProvider *bool) {
+	b.IsCloudProvider = isCloudProvider
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldIsCloudProvider)
+}
+
+// SetCloudProvider sets the CloudProvider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) SetCloudProvider(cloudProvider *string) {
+	b.CloudProvider = cloudProvider
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemAddressSecurityFieldCloudProvider)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemAddressSecurity) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
+	bulkEmailValidateV2ResponseEmailResponseItemDNSFieldMxRecord = big.NewInt(1 << 0)
+	bulkEmailValidateV2ResponseEmailResponseItemDNSFieldARecord  = big.NewInt(1 << 1)
+)
+
+// DNS records of the email domain. Left out when the domain publishes neither an MX nor an A record, and for a malformed address.
+type BulkEmailValidateV2ResponseEmailResponseItemDNS struct {
+	// Every mail host at the domain's lowest MX preference, not just one. Hostnames keep their trailing dot. `["."]` means the domain publishes a null MX and accepts no mail at all. Left out when the domain has no MX record: check `aRecord` in that case.
+	MxRecord []string `json:"mxRecord,omitempty" url:"mxRecord,omitempty"`
+	// IPv4 addresses from the A records of the domain. Returned when the domain has no MX record but does resolve.
+	ARecord []string `json:"aRecord,omitempty" url:"aRecord,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDNS) GetMxRecord() []string {
+	if b == nil {
+		return nil
+	}
+	return b.MxRecord
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDNS) GetARecord() []string {
+	if b == nil {
+		return nil
+	}
+	return b.ARecord
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDNS) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDNS) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetMxRecord sets the MxRecord field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDNS) SetMxRecord(mxRecord []string) {
+	b.MxRecord = mxRecord
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemDNSFieldMxRecord)
+}
+
+// SetARecord sets the ARecord field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDNS) SetARecord(aRecord []string) {
+	b.ARecord = aRecord
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemDNSFieldARecord)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDNS) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2ResponseEmailResponseItemDNS
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2ResponseEmailResponseItemDNS(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDNS) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2ResponseEmailResponseItemDNS
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDNS) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
+	bulkEmailValidateV2ResponseEmailResponseItemDomainFieldName        = big.NewInt(1 << 0)
+	bulkEmailValidateV2ResponseEmailResponseItemDomainFieldValidDomain = big.NewInt(1 << 1)
+	bulkEmailValidateV2ResponseEmailResponseItemDomainFieldDisposable  = big.NewInt(1 << 2)
+	bulkEmailValidateV2ResponseEmailResponseItemDomainFieldSpam        = big.NewInt(1 << 3)
+	bulkEmailValidateV2ResponseEmailResponseItemDomainFieldFree        = big.NewInt(1 << 4)
+	bulkEmailValidateV2ResponseEmailResponseItemDomainFieldAlias       = big.NewInt(1 << 5)
+	bulkEmailValidateV2ResponseEmailResponseItemDomainFieldAliasType   = big.NewInt(1 << 6)
+)
+
+// Domain of the email address, with its reputation flags.
+type BulkEmailValidateV2ResponseEmailResponseItemDomain struct {
+	// Domain part of the email address.
+	Name string `json:"name" url:"name"`
+	// Whether the domain resolves and is set up for mail.
+	ValidDomain bool `json:"validDomain" url:"validDomain"`
+	// Whether the domain belongs to a known temporary or disposable email provider. Left out when no domain can be read from the address.
+	Disposable *bool `json:"disposable,omitempty" url:"disposable,omitempty"`
+	// Whether the domain is listed in spam databases. Left out when no domain can be read from the address.
+	Spam *bool `json:"spam,omitempty" url:"spam,omitempty"`
+	// Whether the domain is a free or consumer email provider. Left out when no domain can be read from the address.
+	Free *bool `json:"free,omitempty" url:"free,omitempty"`
+	// Whether the domain is an alias service, for example duck.com, SimpleLogin or addy.io, that forwards mail to a real, lasting inbox under a different address. An alias domain is not reported as `disposable`.
+	Alias bool `json:"alias" url:"alias"`
+	// Returned only when `alias` is `true`. `free`: anyone can create aliases at this service for free. `premium`: the service needs a paid plan for aliases, or offers both free and paid plans.
+	AliasType *BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType `json:"aliasType,omitempty" url:"aliasType,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) GetName() string {
+	if b == nil {
+		return ""
+	}
+	return b.Name
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) GetValidDomain() bool {
+	if b == nil {
+		return false
+	}
+	return b.ValidDomain
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) GetDisposable() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.Disposable
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) GetSpam() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.Spam
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) GetFree() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.Free
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) GetAlias() bool {
+	if b == nil {
+		return false
+	}
+	return b.Alias
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) GetAliasType() *BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType {
+	if b == nil {
+		return nil
+	}
+	return b.AliasType
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) require(field *big.Int) {
+	next := new(big.Int)
+	if b.explicitFields != nil {
+		next.Set(b.explicitFields)
+	}
+	next.Or(next, field)
+	b.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) SetName(name string) {
+	b.Name = name
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemDomainFieldName)
+}
+
+// SetValidDomain sets the ValidDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) SetValidDomain(validDomain bool) {
+	b.ValidDomain = validDomain
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemDomainFieldValidDomain)
+}
+
+// SetDisposable sets the Disposable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) SetDisposable(disposable *bool) {
+	b.Disposable = disposable
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemDomainFieldDisposable)
+}
+
+// SetSpam sets the Spam field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) SetSpam(spam *bool) {
+	b.Spam = spam
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemDomainFieldSpam)
+}
+
+// SetFree sets the Free field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) SetFree(free *bool) {
+	b.Free = free
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemDomainFieldFree)
+}
+
+// SetAlias sets the Alias field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) SetAlias(alias bool) {
+	b.Alias = alias
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemDomainFieldAlias)
+}
+
+// SetAliasType sets the AliasType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) SetAliasType(aliasType *BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType) {
+	b.AliasType = aliasType
+	b.require(bulkEmailValidateV2ResponseEmailResponseItemDomainFieldAliasType)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkEmailValidateV2ResponseEmailResponseItemDomain
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkEmailValidateV2ResponseEmailResponseItemDomain(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) MarshalJSON() ([]byte, error) {
+	type embed BulkEmailValidateV2ResponseEmailResponseItemDomain
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkEmailValidateV2ResponseEmailResponseItemDomain) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+// Returned only when `alias` is `true`. `free`: anyone can create aliases at this service for free. `premium`: the service needs a paid plan for aliases, or offers both free and paid plans.
+type BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType string
+
+const (
+	BulkEmailValidateV2ResponseEmailResponseItemDomainAliasTypeFree    BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType = "free"
+	BulkEmailValidateV2ResponseEmailResponseItemDomainAliasTypePremium BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType = "premium"
+)
+
+func NewBulkEmailValidateV2ResponseEmailResponseItemDomainAliasTypeFromString(s string) (BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType, error) {
+	switch s {
+	case "free":
+		return BulkEmailValidateV2ResponseEmailResponseItemDomainAliasTypeFree, nil
+	case "premium":
+		return BulkEmailValidateV2ResponseEmailResponseItemDomainAliasTypePremium, nil
+	}
+	var t BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType) Ptr() *BulkEmailValidateV2ResponseEmailResponseItemDomainAliasType {
+	return &b
+}
+
+// A fixed code for the outcome, always present. Branch on it rather than showing it to people. `accepted_email`: the mailbox was accepted, with status `valid`, or `accept_all` when the domain is catch-all. `rejected_email`: the mail server rejected the mailbox, status `invalid`. `invalid_email`: the address is malformed, for example a doubled @ sign, a space or a trailing dot, status `invalid`. `invalid_domain`: the domain is not a real domain name, has no MX record or accepts no mail, status `invalid`. `mailbox_full`: the mailbox is full, status `risky`. `greylisted`: the server asked the verifier to try again later, status `unknown`, and a later check often succeeds. `unavailable_smtp`: the mail server would not talk to the verifier, status `unknown`. `timeout`: the check could not finish in time. With status `unknown`, try the address again. With status `accept_all`, the domain accepts mail but the mailbox could not be confirmed in time, for example at a catch-all free provider such as Yahoo, and checking again shortly after usually gives `valid` or `invalid`. `unknown`: the outcome could not be determined, status `unknown`.
+type BulkEmailValidateV2ResponseEmailResponseItemReason string
+
+const (
+	BulkEmailValidateV2ResponseEmailResponseItemReasonAcceptedEmail   BulkEmailValidateV2ResponseEmailResponseItemReason = "accepted_email"
+	BulkEmailValidateV2ResponseEmailResponseItemReasonRejectedEmail   BulkEmailValidateV2ResponseEmailResponseItemReason = "rejected_email"
+	BulkEmailValidateV2ResponseEmailResponseItemReasonInvalidEmail    BulkEmailValidateV2ResponseEmailResponseItemReason = "invalid_email"
+	BulkEmailValidateV2ResponseEmailResponseItemReasonInvalidDomain   BulkEmailValidateV2ResponseEmailResponseItemReason = "invalid_domain"
+	BulkEmailValidateV2ResponseEmailResponseItemReasonMailboxFull     BulkEmailValidateV2ResponseEmailResponseItemReason = "mailbox_full"
+	BulkEmailValidateV2ResponseEmailResponseItemReasonGreylisted      BulkEmailValidateV2ResponseEmailResponseItemReason = "greylisted"
+	BulkEmailValidateV2ResponseEmailResponseItemReasonUnavailableSMTP BulkEmailValidateV2ResponseEmailResponseItemReason = "unavailable_smtp"
+	BulkEmailValidateV2ResponseEmailResponseItemReasonTimeout         BulkEmailValidateV2ResponseEmailResponseItemReason = "timeout"
+	BulkEmailValidateV2ResponseEmailResponseItemReasonUnknown         BulkEmailValidateV2ResponseEmailResponseItemReason = "unknown"
+)
+
+func NewBulkEmailValidateV2ResponseEmailResponseItemReasonFromString(s string) (BulkEmailValidateV2ResponseEmailResponseItemReason, error) {
+	switch s {
+	case "accepted_email":
+		return BulkEmailValidateV2ResponseEmailResponseItemReasonAcceptedEmail, nil
+	case "rejected_email":
+		return BulkEmailValidateV2ResponseEmailResponseItemReasonRejectedEmail, nil
+	case "invalid_email":
+		return BulkEmailValidateV2ResponseEmailResponseItemReasonInvalidEmail, nil
+	case "invalid_domain":
+		return BulkEmailValidateV2ResponseEmailResponseItemReasonInvalidDomain, nil
+	case "mailbox_full":
+		return BulkEmailValidateV2ResponseEmailResponseItemReasonMailboxFull, nil
+	case "greylisted":
+		return BulkEmailValidateV2ResponseEmailResponseItemReasonGreylisted, nil
+	case "unavailable_smtp":
+		return BulkEmailValidateV2ResponseEmailResponseItemReasonUnavailableSMTP, nil
+	case "timeout":
+		return BulkEmailValidateV2ResponseEmailResponseItemReasonTimeout, nil
+	case "unknown":
+		return BulkEmailValidateV2ResponseEmailResponseItemReasonUnknown, nil
+	}
+	var t BulkEmailValidateV2ResponseEmailResponseItemReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkEmailValidateV2ResponseEmailResponseItemReason) Ptr() *BulkEmailValidateV2ResponseEmailResponseItemReason {
+	return &b
+}
+
+// Band for `riskScore`, sent exactly when `riskScore` is. Branch on this rather than on fixed score numbers, since the cut-offs may be tuned. `low`: 0 to 29. `medium`: 30 to 69. `high`: 70 to 100.
+type BulkEmailValidateV2ResponseEmailResponseItemRiskLevel string
+
+const (
+	BulkEmailValidateV2ResponseEmailResponseItemRiskLevelLow    BulkEmailValidateV2ResponseEmailResponseItemRiskLevel = "low"
+	BulkEmailValidateV2ResponseEmailResponseItemRiskLevelMedium BulkEmailValidateV2ResponseEmailResponseItemRiskLevel = "medium"
+	BulkEmailValidateV2ResponseEmailResponseItemRiskLevelHigh   BulkEmailValidateV2ResponseEmailResponseItemRiskLevel = "high"
+)
+
+func NewBulkEmailValidateV2ResponseEmailResponseItemRiskLevelFromString(s string) (BulkEmailValidateV2ResponseEmailResponseItemRiskLevel, error) {
+	switch s {
+	case "low":
+		return BulkEmailValidateV2ResponseEmailResponseItemRiskLevelLow, nil
+	case "medium":
+		return BulkEmailValidateV2ResponseEmailResponseItemRiskLevelMedium, nil
+	case "high":
+		return BulkEmailValidateV2ResponseEmailResponseItemRiskLevelHigh, nil
+	}
+	var t BulkEmailValidateV2ResponseEmailResponseItemRiskLevel
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkEmailValidateV2ResponseEmailResponseItemRiskLevel) Ptr() *BulkEmailValidateV2ResponseEmailResponseItemRiskLevel {
+	return &b
+}
+
+// Deliverability assessment, always one of five values. `valid`: the mail server accepted the mailbox. `accept_all`: the server accepted the address, but the domain accepts every address, so the mailbox itself is unconfirmed. `invalid`: the address cannot receive mail. `risky`: the mailbox exists but delivery is likely to fail. `unknown`: no definite answer could be obtained, for example when the server asked to try again later or would not talk to the verifier.
+type BulkEmailValidateV2ResponseEmailResponseItemStatus string
+
+const (
+	BulkEmailValidateV2ResponseEmailResponseItemStatusValid     BulkEmailValidateV2ResponseEmailResponseItemStatus = "valid"
+	BulkEmailValidateV2ResponseEmailResponseItemStatusAcceptAll BulkEmailValidateV2ResponseEmailResponseItemStatus = "accept_all"
+	BulkEmailValidateV2ResponseEmailResponseItemStatusInvalid   BulkEmailValidateV2ResponseEmailResponseItemStatus = "invalid"
+	BulkEmailValidateV2ResponseEmailResponseItemStatusRisky     BulkEmailValidateV2ResponseEmailResponseItemStatus = "risky"
+	BulkEmailValidateV2ResponseEmailResponseItemStatusUnknown   BulkEmailValidateV2ResponseEmailResponseItemStatus = "unknown"
+)
+
+func NewBulkEmailValidateV2ResponseEmailResponseItemStatusFromString(s string) (BulkEmailValidateV2ResponseEmailResponseItemStatus, error) {
+	switch s {
+	case "valid":
+		return BulkEmailValidateV2ResponseEmailResponseItemStatusValid, nil
+	case "accept_all":
+		return BulkEmailValidateV2ResponseEmailResponseItemStatusAcceptAll, nil
+	case "invalid":
+		return BulkEmailValidateV2ResponseEmailResponseItemStatusInvalid, nil
+	case "risky":
+		return BulkEmailValidateV2ResponseEmailResponseItemStatusRisky, nil
+	case "unknown":
+		return BulkEmailValidateV2ResponseEmailResponseItemStatusUnknown, nil
+	}
+	var t BulkEmailValidateV2ResponseEmailResponseItemStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkEmailValidateV2ResponseEmailResponseItemStatus) Ptr() *BulkEmailValidateV2ResponseEmailResponseItemStatus {
 	return &b
 }
 
@@ -55637,6 +58384,288 @@ func (d *DomainAvailabilityCheckResponse) String() string {
 	return fmt.Sprintf("%#v", d)
 }
 
+type DomainAvailabilityCheckV2RequestFormat string
+
+const (
+	DomainAvailabilityCheckV2RequestFormatJSON DomainAvailabilityCheckV2RequestFormat = "json"
+	DomainAvailabilityCheckV2RequestFormatXML  DomainAvailabilityCheckV2RequestFormat = "xml"
+)
+
+func NewDomainAvailabilityCheckV2RequestFormatFromString(s string) (DomainAvailabilityCheckV2RequestFormat, error) {
+	switch s {
+	case "json":
+		return DomainAvailabilityCheckV2RequestFormatJSON, nil
+	case "xml":
+		return DomainAvailabilityCheckV2RequestFormatXML, nil
+	}
+	var t DomainAvailabilityCheckV2RequestFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilityCheckV2RequestFormat) Ptr() *DomainAvailabilityCheckV2RequestFormat {
+	return &d
+}
+
+type DomainAvailabilityCheckV2RequestSource string
+
+const (
+	DomainAvailabilityCheckV2RequestSourceDNS   DomainAvailabilityCheckV2RequestSource = "dns"
+	DomainAvailabilityCheckV2RequestSourceWhois DomainAvailabilityCheckV2RequestSource = "whois"
+)
+
+func NewDomainAvailabilityCheckV2RequestSourceFromString(s string) (DomainAvailabilityCheckV2RequestSource, error) {
+	switch s {
+	case "dns":
+		return DomainAvailabilityCheckV2RequestSourceDNS, nil
+	case "whois":
+		return DomainAvailabilityCheckV2RequestSourceWhois, nil
+	}
+	var t DomainAvailabilityCheckV2RequestSource
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilityCheckV2RequestSource) Ptr() *DomainAvailabilityCheckV2RequestSource {
+	return &d
+}
+
+var (
+	domainAvailabilityCheckV2ResponseFieldDomain         = big.NewInt(1 << 0)
+	domainAvailabilityCheckV2ResponseFieldAvailability   = big.NewInt(1 << 1)
+	domainAvailabilityCheckV2ResponseFieldLifecycleStage = big.NewInt(1 << 2)
+	domainAvailabilityCheckV2ResponseFieldExpiryDate     = big.NewInt(1 << 3)
+	domainAvailabilityCheckV2ResponseFieldDomainStatus   = big.NewInt(1 << 4)
+	domainAvailabilityCheckV2ResponseFieldMessage        = big.NewInt(1 << 5)
+)
+
+type DomainAvailabilityCheckV2Response struct {
+	// The domain that was checked. Internationalised names are returned in Punycode.
+	Domain string `json:"domain" url:"domain"`
+	// AVAILABLE: the domain can be registered. UNAVAILABLE: it cannot. UNKNOWN: availability could not be determined.
+	Availability DomainAvailabilityCheckV2ResponseAvailability `json:"availability" url:"availability"`
+	// Where an UNAVAILABLE domain is in its lifecycle. Absent when availability is AVAILABLE or UNKNOWN. `expired`, `redemption` and `pending_delete` are reported only with `source=whois`.
+	LifecycleStage *DomainAvailabilityCheckV2ResponseLifecycleStage `json:"lifecycle_stage,omitempty" url:"lifecycle_stage,omitempty"`
+	// Expiry date (YYYY-MM-DD) from the live WHOIS record, or the registry date when the registrar gives none. Left out when the record has none. Only with `source=whois`.
+	ExpiryDate *time.Time `json:"expiry_date,omitempty" url:"expiry_date,omitempty" format:"date"`
+	// Status codes from the registrar and the registry together, in lowercase, for example clienttransferprohibited, redemptionperiod or pendingdelete. Left out when the record has none. Only with `source=whois`.
+	DomainStatus []string `json:"domain_status,omitempty" url:"domain_status,omitempty"`
+	// Restricted is returned when the registry WHOIS reports the name as reserved or blocked.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DomainAvailabilityCheckV2Response) GetDomain() string {
+	if d == nil {
+		return ""
+	}
+	return d.Domain
+}
+
+func (d *DomainAvailabilityCheckV2Response) GetAvailability() DomainAvailabilityCheckV2ResponseAvailability {
+	if d == nil {
+		return ""
+	}
+	return d.Availability
+}
+
+func (d *DomainAvailabilityCheckV2Response) GetLifecycleStage() *DomainAvailabilityCheckV2ResponseLifecycleStage {
+	if d == nil {
+		return nil
+	}
+	return d.LifecycleStage
+}
+
+func (d *DomainAvailabilityCheckV2Response) GetExpiryDate() *time.Time {
+	if d == nil {
+		return nil
+	}
+	return d.ExpiryDate
+}
+
+func (d *DomainAvailabilityCheckV2Response) GetDomainStatus() []string {
+	if d == nil {
+		return nil
+	}
+	return d.DomainStatus
+}
+
+func (d *DomainAvailabilityCheckV2Response) GetMessage() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Message
+}
+
+func (d *DomainAvailabilityCheckV2Response) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DomainAvailabilityCheckV2Response) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Response) SetDomain(domain string) {
+	d.Domain = domain
+	d.require(domainAvailabilityCheckV2ResponseFieldDomain)
+}
+
+// SetAvailability sets the Availability field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Response) SetAvailability(availability DomainAvailabilityCheckV2ResponseAvailability) {
+	d.Availability = availability
+	d.require(domainAvailabilityCheckV2ResponseFieldAvailability)
+}
+
+// SetLifecycleStage sets the LifecycleStage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Response) SetLifecycleStage(lifecycleStage *DomainAvailabilityCheckV2ResponseLifecycleStage) {
+	d.LifecycleStage = lifecycleStage
+	d.require(domainAvailabilityCheckV2ResponseFieldLifecycleStage)
+}
+
+// SetExpiryDate sets the ExpiryDate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Response) SetExpiryDate(expiryDate *time.Time) {
+	d.ExpiryDate = expiryDate
+	d.require(domainAvailabilityCheckV2ResponseFieldExpiryDate)
+}
+
+// SetDomainStatus sets the DomainStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Response) SetDomainStatus(domainStatus []string) {
+	d.DomainStatus = domainStatus
+	d.require(domainAvailabilityCheckV2ResponseFieldDomainStatus)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilityCheckV2Response) SetMessage(message *string) {
+	d.Message = message
+	d.require(domainAvailabilityCheckV2ResponseFieldMessage)
+}
+
+func (d *DomainAvailabilityCheckV2Response) UnmarshalJSON(data []byte) error {
+	type embed DomainAvailabilityCheckV2Response
+	var unmarshaler = struct {
+		embed
+		ExpiryDate *internal.Date `json:"expiry_date,omitempty"`
+	}{
+		embed: embed(*d),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*d = DomainAvailabilityCheckV2Response(unmarshaler.embed)
+	d.ExpiryDate = unmarshaler.ExpiryDate.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DomainAvailabilityCheckV2Response) MarshalJSON() ([]byte, error) {
+	type embed DomainAvailabilityCheckV2Response
+	var marshaler = struct {
+		embed
+		ExpiryDate *internal.Date `json:"expiry_date,omitempty"`
+	}{
+		embed:      embed(*d),
+		ExpiryDate: internal.NewOptionalDate(d.ExpiryDate),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DomainAvailabilityCheckV2Response) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+// AVAILABLE: the domain can be registered. UNAVAILABLE: it cannot. UNKNOWN: availability could not be determined.
+type DomainAvailabilityCheckV2ResponseAvailability string
+
+const (
+	DomainAvailabilityCheckV2ResponseAvailabilityAvailable   DomainAvailabilityCheckV2ResponseAvailability = "AVAILABLE"
+	DomainAvailabilityCheckV2ResponseAvailabilityUnavailable DomainAvailabilityCheckV2ResponseAvailability = "UNAVAILABLE"
+	DomainAvailabilityCheckV2ResponseAvailabilityUnknown     DomainAvailabilityCheckV2ResponseAvailability = "UNKNOWN"
+)
+
+func NewDomainAvailabilityCheckV2ResponseAvailabilityFromString(s string) (DomainAvailabilityCheckV2ResponseAvailability, error) {
+	switch s {
+	case "AVAILABLE":
+		return DomainAvailabilityCheckV2ResponseAvailabilityAvailable, nil
+	case "UNAVAILABLE":
+		return DomainAvailabilityCheckV2ResponseAvailabilityUnavailable, nil
+	case "UNKNOWN":
+		return DomainAvailabilityCheckV2ResponseAvailabilityUnknown, nil
+	}
+	var t DomainAvailabilityCheckV2ResponseAvailability
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilityCheckV2ResponseAvailability) Ptr() *DomainAvailabilityCheckV2ResponseAvailability {
+	return &d
+}
+
+// Where an UNAVAILABLE domain is in its lifecycle. Absent when availability is AVAILABLE or UNKNOWN. `expired`, `redemption` and `pending_delete` are reported only with `source=whois`.
+type DomainAvailabilityCheckV2ResponseLifecycleStage string
+
+const (
+	DomainAvailabilityCheckV2ResponseLifecycleStageRegistered    DomainAvailabilityCheckV2ResponseLifecycleStage = "registered"
+	DomainAvailabilityCheckV2ResponseLifecycleStageExpired       DomainAvailabilityCheckV2ResponseLifecycleStage = "expired"
+	DomainAvailabilityCheckV2ResponseLifecycleStageRedemption    DomainAvailabilityCheckV2ResponseLifecycleStage = "redemption"
+	DomainAvailabilityCheckV2ResponseLifecycleStagePendingDelete DomainAvailabilityCheckV2ResponseLifecycleStage = "pending_delete"
+	DomainAvailabilityCheckV2ResponseLifecycleStageRestricted    DomainAvailabilityCheckV2ResponseLifecycleStage = "restricted"
+)
+
+func NewDomainAvailabilityCheckV2ResponseLifecycleStageFromString(s string) (DomainAvailabilityCheckV2ResponseLifecycleStage, error) {
+	switch s {
+	case "registered":
+		return DomainAvailabilityCheckV2ResponseLifecycleStageRegistered, nil
+	case "expired":
+		return DomainAvailabilityCheckV2ResponseLifecycleStageExpired, nil
+	case "redemption":
+		return DomainAvailabilityCheckV2ResponseLifecycleStageRedemption, nil
+	case "pending_delete":
+		return DomainAvailabilityCheckV2ResponseLifecycleStagePendingDelete, nil
+	case "restricted":
+		return DomainAvailabilityCheckV2ResponseLifecycleStageRestricted, nil
+	}
+	var t DomainAvailabilityCheckV2ResponseLifecycleStage
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilityCheckV2ResponseLifecycleStage) Ptr() *DomainAvailabilityCheckV2ResponseLifecycleStage {
+	return &d
+}
+
 type DomainAvailabilitySuggestionsRequestFormat string
 
 const (
@@ -56084,6 +59113,710 @@ func (d *DomainAvailabilitySuggestionsResponseDomainAvailableResponseDomainAvail
 		return value
 	}
 	return fmt.Sprintf("%#v", d)
+}
+
+type DomainAvailabilitySuggestionsV2RequestFormat string
+
+const (
+	DomainAvailabilitySuggestionsV2RequestFormatJSON DomainAvailabilitySuggestionsV2RequestFormat = "json"
+	DomainAvailabilitySuggestionsV2RequestFormatXML  DomainAvailabilitySuggestionsV2RequestFormat = "xml"
+)
+
+func NewDomainAvailabilitySuggestionsV2RequestFormatFromString(s string) (DomainAvailabilitySuggestionsV2RequestFormat, error) {
+	switch s {
+	case "json":
+		return DomainAvailabilitySuggestionsV2RequestFormatJSON, nil
+	case "xml":
+		return DomainAvailabilitySuggestionsV2RequestFormatXML, nil
+	}
+	var t DomainAvailabilitySuggestionsV2RequestFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilitySuggestionsV2RequestFormat) Ptr() *DomainAvailabilitySuggestionsV2RequestFormat {
+	return &d
+}
+
+type DomainAvailabilitySuggestionsV2RequestSource string
+
+const (
+	DomainAvailabilitySuggestionsV2RequestSourceDNS   DomainAvailabilitySuggestionsV2RequestSource = "dns"
+	DomainAvailabilitySuggestionsV2RequestSourceWhois DomainAvailabilitySuggestionsV2RequestSource = "whois"
+)
+
+func NewDomainAvailabilitySuggestionsV2RequestSourceFromString(s string) (DomainAvailabilitySuggestionsV2RequestSource, error) {
+	switch s {
+	case "dns":
+		return DomainAvailabilitySuggestionsV2RequestSourceDNS, nil
+	case "whois":
+		return DomainAvailabilitySuggestionsV2RequestSourceWhois, nil
+	}
+	var t DomainAvailabilitySuggestionsV2RequestSource
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilitySuggestionsV2RequestSource) Ptr() *DomainAvailabilitySuggestionsV2RequestSource {
+	return &d
+}
+
+type DomainAvailabilitySuggestionsV2Response struct {
+	// Returned when `sug` is anything but `true`: availability for the queried domain only, no suggestions.
+	DomainAvailabilitySuggestionsV2ResponseAvailability *DomainAvailabilitySuggestionsV2ResponseAvailability
+	// Returned when `sug` is omitted or `true`: the suggested domains.
+	DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse
+
+	typ string
+}
+
+func (d *DomainAvailabilitySuggestionsV2Response) GetDomainAvailabilitySuggestionsV2ResponseAvailability() *DomainAvailabilitySuggestionsV2ResponseAvailability {
+	if d == nil {
+		return nil
+	}
+	return d.DomainAvailabilitySuggestionsV2ResponseAvailability
+}
+
+func (d *DomainAvailabilitySuggestionsV2Response) GetDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse() *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse {
+	if d == nil {
+		return nil
+	}
+	return d.DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse
+}
+
+func (d *DomainAvailabilitySuggestionsV2Response) UnmarshalJSON(data []byte) error {
+	if internal.MatchesObjectKeys(data, []string{"domain", "availability", "lifecycle_stage", "expiry_date", "domain_status", "message"}, []string{"domain", "availability"}) {
+		valueDomainAvailabilitySuggestionsV2ResponseAvailability := new(DomainAvailabilitySuggestionsV2ResponseAvailability)
+		if err := json.Unmarshal(data, &valueDomainAvailabilitySuggestionsV2ResponseAvailability); err == nil {
+			d.typ = "DomainAvailabilitySuggestionsV2ResponseAvailability"
+			d.DomainAvailabilitySuggestionsV2ResponseAvailability = valueDomainAvailabilitySuggestionsV2ResponseAvailability
+			return nil
+		}
+	}
+	if internal.MatchesObjectKeys(data, []string{"domain_available_response"}, []string{"domain_available_response"}) {
+		valueDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse := new(DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse)
+		if err := json.Unmarshal(data, &valueDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse); err == nil {
+			d.typ = "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse"
+			d.DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse = valueDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"domain", "availability"}) {
+		valueDomainAvailabilitySuggestionsV2ResponseAvailability := new(DomainAvailabilitySuggestionsV2ResponseAvailability)
+		if err := json.Unmarshal(data, &valueDomainAvailabilitySuggestionsV2ResponseAvailability); err == nil {
+			d.typ = "DomainAvailabilitySuggestionsV2ResponseAvailability"
+			d.DomainAvailabilitySuggestionsV2ResponseAvailability = valueDomainAvailabilitySuggestionsV2ResponseAvailability
+			return nil
+		}
+	}
+	if internal.HasObjectKeys(data, []string{"domain_available_response"}) {
+		valueDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse := new(DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse)
+		if err := json.Unmarshal(data, &valueDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse); err == nil {
+			d.typ = "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse"
+			d.DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse = valueDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse
+			return nil
+		}
+	}
+	valueDomainAvailabilitySuggestionsV2ResponseAvailability := new(DomainAvailabilitySuggestionsV2ResponseAvailability)
+	if err := json.Unmarshal(data, &valueDomainAvailabilitySuggestionsV2ResponseAvailability); err == nil {
+		d.typ = "DomainAvailabilitySuggestionsV2ResponseAvailability"
+		d.DomainAvailabilitySuggestionsV2ResponseAvailability = valueDomainAvailabilitySuggestionsV2ResponseAvailability
+		return nil
+	}
+	valueDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse := new(DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse)
+	if err := json.Unmarshal(data, &valueDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse); err == nil {
+		d.typ = "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse"
+		d.DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse = valueDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, d)
+}
+
+func (d DomainAvailabilitySuggestionsV2Response) MarshalJSON() ([]byte, error) {
+	if d.typ == "DomainAvailabilitySuggestionsV2ResponseAvailability" || d.DomainAvailabilitySuggestionsV2ResponseAvailability != nil {
+		return json.Marshal(d.DomainAvailabilitySuggestionsV2ResponseAvailability)
+	}
+	if d.typ == "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse" || d.DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse != nil {
+		return json.Marshal(d.DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", d)
+}
+
+type DomainAvailabilitySuggestionsV2ResponseVisitor interface {
+	VisitDomainAvailabilitySuggestionsV2ResponseAvailability(*DomainAvailabilitySuggestionsV2ResponseAvailability) error
+	VisitDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse(*DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse) error
+}
+
+func (d *DomainAvailabilitySuggestionsV2Response) Accept(visitor DomainAvailabilitySuggestionsV2ResponseVisitor) error {
+	if d.typ == "DomainAvailabilitySuggestionsV2ResponseAvailability" || d.DomainAvailabilitySuggestionsV2ResponseAvailability != nil {
+		return visitor.VisitDomainAvailabilitySuggestionsV2ResponseAvailability(d.DomainAvailabilitySuggestionsV2ResponseAvailability)
+	}
+	if d.typ == "DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse" || d.DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse != nil {
+		return visitor.VisitDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse(d.DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", d)
+}
+
+var (
+	domainAvailabilitySuggestionsV2ResponseAvailabilityFieldDomain         = big.NewInt(1 << 0)
+	domainAvailabilitySuggestionsV2ResponseAvailabilityFieldAvailability   = big.NewInt(1 << 1)
+	domainAvailabilitySuggestionsV2ResponseAvailabilityFieldLifecycleStage = big.NewInt(1 << 2)
+	domainAvailabilitySuggestionsV2ResponseAvailabilityFieldExpiryDate     = big.NewInt(1 << 3)
+	domainAvailabilitySuggestionsV2ResponseAvailabilityFieldDomainStatus   = big.NewInt(1 << 4)
+	domainAvailabilitySuggestionsV2ResponseAvailabilityFieldMessage        = big.NewInt(1 << 5)
+)
+
+// Returned when `sug` is anything but `true`: availability for the queried domain only, no suggestions.
+type DomainAvailabilitySuggestionsV2ResponseAvailability struct {
+	// The domain that was checked. Internationalised names are returned in Punycode.
+	Domain string `json:"domain" url:"domain"`
+	// AVAILABLE: the domain can be registered. UNAVAILABLE: it cannot. UNKNOWN: availability could not be determined.
+	Availability DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability `json:"availability" url:"availability"`
+	// Where an UNAVAILABLE domain is in its lifecycle. Absent when availability is AVAILABLE or UNKNOWN. `expired`, `redemption` and `pending_delete` are reported only with `source=whois`.
+	LifecycleStage *DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage `json:"lifecycle_stage,omitempty" url:"lifecycle_stage,omitempty"`
+	// Expiry date (YYYY-MM-DD) from the live WHOIS record, or the registry date when the registrar gives none. Left out when the record has none. Only with `source=whois`.
+	ExpiryDate *time.Time `json:"expiry_date,omitempty" url:"expiry_date,omitempty" format:"date"`
+	// Status codes from the registrar and the registry together, in lowercase, for example clienttransferprohibited, redemptionperiod or pendingdelete. Left out when the record has none. Only with `source=whois`.
+	DomainStatus []string `json:"domain_status,omitempty" url:"domain_status,omitempty"`
+	// Restricted is returned when the registry WHOIS reports the name as reserved or blocked.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) GetDomain() string {
+	if d == nil {
+		return ""
+	}
+	return d.Domain
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) GetAvailability() DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability {
+	if d == nil {
+		return ""
+	}
+	return d.Availability
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) GetLifecycleStage() *DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage {
+	if d == nil {
+		return nil
+	}
+	return d.LifecycleStage
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) GetExpiryDate() *time.Time {
+	if d == nil {
+		return nil
+	}
+	return d.ExpiryDate
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) GetDomainStatus() []string {
+	if d == nil {
+		return nil
+	}
+	return d.DomainStatus
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) GetMessage() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Message
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) SetDomain(domain string) {
+	d.Domain = domain
+	d.require(domainAvailabilitySuggestionsV2ResponseAvailabilityFieldDomain)
+}
+
+// SetAvailability sets the Availability field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) SetAvailability(availability DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability) {
+	d.Availability = availability
+	d.require(domainAvailabilitySuggestionsV2ResponseAvailabilityFieldAvailability)
+}
+
+// SetLifecycleStage sets the LifecycleStage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) SetLifecycleStage(lifecycleStage *DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage) {
+	d.LifecycleStage = lifecycleStage
+	d.require(domainAvailabilitySuggestionsV2ResponseAvailabilityFieldLifecycleStage)
+}
+
+// SetExpiryDate sets the ExpiryDate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) SetExpiryDate(expiryDate *time.Time) {
+	d.ExpiryDate = expiryDate
+	d.require(domainAvailabilitySuggestionsV2ResponseAvailabilityFieldExpiryDate)
+}
+
+// SetDomainStatus sets the DomainStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) SetDomainStatus(domainStatus []string) {
+	d.DomainStatus = domainStatus
+	d.require(domainAvailabilitySuggestionsV2ResponseAvailabilityFieldDomainStatus)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) SetMessage(message *string) {
+	d.Message = message
+	d.require(domainAvailabilitySuggestionsV2ResponseAvailabilityFieldMessage)
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) UnmarshalJSON(data []byte) error {
+	type embed DomainAvailabilitySuggestionsV2ResponseAvailability
+	var unmarshaler = struct {
+		embed
+		ExpiryDate *internal.Date `json:"expiry_date,omitempty"`
+	}{
+		embed: embed(*d),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*d = DomainAvailabilitySuggestionsV2ResponseAvailability(unmarshaler.embed)
+	d.ExpiryDate = unmarshaler.ExpiryDate.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) MarshalJSON() ([]byte, error) {
+	type embed DomainAvailabilitySuggestionsV2ResponseAvailability
+	var marshaler = struct {
+		embed
+		ExpiryDate *internal.Date `json:"expiry_date,omitempty"`
+	}{
+		embed:      embed(*d),
+		ExpiryDate: internal.NewOptionalDate(d.ExpiryDate),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseAvailability) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+// AVAILABLE: the domain can be registered. UNAVAILABLE: it cannot. UNKNOWN: availability could not be determined.
+type DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability string
+
+const (
+	DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailabilityAvailable   DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability = "AVAILABLE"
+	DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailabilityUnavailable DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability = "UNAVAILABLE"
+	DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailabilityUnknown     DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability = "UNKNOWN"
+)
+
+func NewDomainAvailabilitySuggestionsV2ResponseAvailabilityAvailabilityFromString(s string) (DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability, error) {
+	switch s {
+	case "AVAILABLE":
+		return DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailabilityAvailable, nil
+	case "UNAVAILABLE":
+		return DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailabilityUnavailable, nil
+	case "UNKNOWN":
+		return DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailabilityUnknown, nil
+	}
+	var t DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability) Ptr() *DomainAvailabilitySuggestionsV2ResponseAvailabilityAvailability {
+	return &d
+}
+
+// Where an UNAVAILABLE domain is in its lifecycle. Absent when availability is AVAILABLE or UNKNOWN. `expired`, `redemption` and `pending_delete` are reported only with `source=whois`.
+type DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage string
+
+const (
+	DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStageRegistered    DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage = "registered"
+	DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStageExpired       DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage = "expired"
+	DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStageRedemption    DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage = "redemption"
+	DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStagePendingDelete DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage = "pending_delete"
+	DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStageRestricted    DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage = "restricted"
+)
+
+func NewDomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStageFromString(s string) (DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage, error) {
+	switch s {
+	case "registered":
+		return DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStageRegistered, nil
+	case "expired":
+		return DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStageExpired, nil
+	case "redemption":
+		return DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStageRedemption, nil
+	case "pending_delete":
+		return DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStagePendingDelete, nil
+	case "restricted":
+		return DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStageRestricted, nil
+	}
+	var t DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage) Ptr() *DomainAvailabilitySuggestionsV2ResponseAvailabilityLifecycleStage {
+	return &d
+}
+
+var (
+	domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseFieldDomainAvailableResponse = big.NewInt(1 << 0)
+)
+
+// Returned when `sug` is omitted or `true`: the suggested domains.
+type DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse struct {
+	DomainAvailableResponse []*DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem `json:"domain_available_response" url:"domain_available_response"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse) GetDomainAvailableResponse() []*DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem {
+	if d == nil {
+		return nil
+	}
+	return d.DomainAvailableResponse
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetDomainAvailableResponse sets the DomainAvailableResponse field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse) SetDomainAvailableResponse(domainAvailableResponse []*DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) {
+	d.DomainAvailableResponse = domainAvailableResponse
+	d.require(domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseFieldDomainAvailableResponse)
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse) MarshalJSON() ([]byte, error) {
+	type embed DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldDomain         = big.NewInt(1 << 0)
+	domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldAvailability   = big.NewInt(1 << 1)
+	domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldLifecycleStage = big.NewInt(1 << 2)
+	domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldExpiryDate     = big.NewInt(1 << 3)
+	domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldDomainStatus   = big.NewInt(1 << 4)
+	domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldMessage        = big.NewInt(1 << 5)
+)
+
+type DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem struct {
+	// The domain that was checked. Internationalised names are returned in Punycode.
+	Domain string `json:"domain" url:"domain"`
+	// AVAILABLE: the domain can be registered. UNAVAILABLE: it cannot. UNKNOWN: availability could not be determined.
+	Availability DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability `json:"availability" url:"availability"`
+	// Where an UNAVAILABLE domain is in its lifecycle. Absent when availability is AVAILABLE or UNKNOWN. `expired`, `redemption` and `pending_delete` are reported only with `source=whois`.
+	LifecycleStage *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage `json:"lifecycle_stage,omitempty" url:"lifecycle_stage,omitempty"`
+	// Expiry date (YYYY-MM-DD) from the live WHOIS record, or the registry date when the registrar gives none. Left out when the record has none. Only with `source=whois`.
+	ExpiryDate *time.Time `json:"expiry_date,omitempty" url:"expiry_date,omitempty" format:"date"`
+	// Status codes from the registrar and the registry together, in lowercase, for example clienttransferprohibited, redemptionperiod or pendingdelete. Left out when the record has none. Only with `source=whois`.
+	DomainStatus []string `json:"domain_status,omitempty" url:"domain_status,omitempty"`
+	// `Restricted` is returned when the registry WHOIS reports the name as reserved or blocked.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) GetDomain() string {
+	if d == nil {
+		return ""
+	}
+	return d.Domain
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) GetAvailability() DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability {
+	if d == nil {
+		return ""
+	}
+	return d.Availability
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) GetLifecycleStage() *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage {
+	if d == nil {
+		return nil
+	}
+	return d.LifecycleStage
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) GetExpiryDate() *time.Time {
+	if d == nil {
+		return nil
+	}
+	return d.ExpiryDate
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) GetDomainStatus() []string {
+	if d == nil {
+		return nil
+	}
+	return d.DomainStatus
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) GetMessage() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Message
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) require(field *big.Int) {
+	next := new(big.Int)
+	if d.explicitFields != nil {
+		next.Set(d.explicitFields)
+	}
+	next.Or(next, field)
+	d.explicitFields = next
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) SetDomain(domain string) {
+	d.Domain = domain
+	d.require(domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldDomain)
+}
+
+// SetAvailability sets the Availability field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) SetAvailability(availability DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability) {
+	d.Availability = availability
+	d.require(domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldAvailability)
+}
+
+// SetLifecycleStage sets the LifecycleStage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) SetLifecycleStage(lifecycleStage *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage) {
+	d.LifecycleStage = lifecycleStage
+	d.require(domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldLifecycleStage)
+}
+
+// SetExpiryDate sets the ExpiryDate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) SetExpiryDate(expiryDate *time.Time) {
+	d.ExpiryDate = expiryDate
+	d.require(domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldExpiryDate)
+}
+
+// SetDomainStatus sets the DomainStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) SetDomainStatus(domainStatus []string) {
+	d.DomainStatus = domainStatus
+	d.require(domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldDomainStatus)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) SetMessage(message *string) {
+	d.Message = message
+	d.require(domainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemFieldMessage)
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) UnmarshalJSON(data []byte) error {
+	type embed DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem
+	var unmarshaler = struct {
+		embed
+		ExpiryDate *internal.Date `json:"expiry_date,omitempty"`
+	}{
+		embed: embed(*d),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*d = DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem(unmarshaler.embed)
+	d.ExpiryDate = unmarshaler.ExpiryDate.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) MarshalJSON() ([]byte, error) {
+	type embed DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem
+	var marshaler = struct {
+		embed
+		ExpiryDate *internal.Date `json:"expiry_date,omitempty"`
+	}{
+		embed:      embed(*d),
+		ExpiryDate: internal.NewOptionalDate(d.ExpiryDate),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItem) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+// AVAILABLE: the domain can be registered. UNAVAILABLE: it cannot. UNKNOWN: availability could not be determined.
+type DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability string
+
+const (
+	DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailabilityAvailable   DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability = "AVAILABLE"
+	DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailabilityUnavailable DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability = "UNAVAILABLE"
+	DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailabilityUnknown     DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability = "UNKNOWN"
+)
+
+func NewDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailabilityFromString(s string) (DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability, error) {
+	switch s {
+	case "AVAILABLE":
+		return DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailabilityAvailable, nil
+	case "UNAVAILABLE":
+		return DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailabilityUnavailable, nil
+	case "UNKNOWN":
+		return DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailabilityUnknown, nil
+	}
+	var t DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability) Ptr() *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemAvailability {
+	return &d
+}
+
+// Where an UNAVAILABLE domain is in its lifecycle. Absent when availability is AVAILABLE or UNKNOWN. `expired`, `redemption` and `pending_delete` are reported only with `source=whois`.
+type DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage string
+
+const (
+	DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStageRegistered    DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage = "registered"
+	DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStageExpired       DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage = "expired"
+	DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStageRedemption    DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage = "redemption"
+	DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStagePendingDelete DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage = "pending_delete"
+	DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStageRestricted    DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage = "restricted"
+)
+
+func NewDomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStageFromString(s string) (DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage, error) {
+	switch s {
+	case "registered":
+		return DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStageRegistered, nil
+	case "expired":
+		return DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStageExpired, nil
+	case "redemption":
+		return DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStageRedemption, nil
+	case "pending_delete":
+		return DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStagePendingDelete, nil
+	case "restricted":
+		return DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStageRestricted, nil
+	}
+	var t DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage) Ptr() *DomainAvailabilitySuggestionsV2ResponseDomainAvailableResponseDomainAvailableResponseItemLifecycleStage {
+	return &d
 }
 
 type DomainDNSHistoryRequestFormat string
@@ -83605,6 +87338,1534 @@ func (e EmailValidateResponseValidEmail) Ptr() *EmailValidateResponseValidEmail 
 	return &e
 }
 
+type EmailValidateV2RequestFormat string
+
+const (
+	EmailValidateV2RequestFormatJSON EmailValidateV2RequestFormat = "json"
+	EmailValidateV2RequestFormatXML  EmailValidateV2RequestFormat = "xml"
+)
+
+func NewEmailValidateV2RequestFormatFromString(s string) (EmailValidateV2RequestFormat, error) {
+	switch s {
+	case "json":
+		return EmailValidateV2RequestFormatJSON, nil
+	case "xml":
+		return EmailValidateV2RequestFormatXML, nil
+	}
+	var t EmailValidateV2RequestFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EmailValidateV2RequestFormat) Ptr() *EmailValidateV2RequestFormat {
+	return &e
+}
+
+var (
+	emailValidateV2ResponseFieldSuccess     = big.NewInt(1 << 0)
+	emailValidateV2ResponseFieldEmail       = big.NewInt(1 << 1)
+	emailValidateV2ResponseFieldName        = big.NewInt(1 << 2)
+	emailValidateV2ResponseFieldStatus      = big.NewInt(1 << 3)
+	emailValidateV2ResponseFieldValidSyntax = big.NewInt(1 << 4)
+	emailValidateV2ResponseFieldReason      = big.NewInt(1 << 5)
+	emailValidateV2ResponseFieldMessage     = big.NewInt(1 << 6)
+	emailValidateV2ResponseFieldRiskScore   = big.NewInt(1 << 7)
+	emailValidateV2ResponseFieldRiskLevel   = big.NewInt(1 << 8)
+	emailValidateV2ResponseFieldDomain      = big.NewInt(1 << 9)
+	emailValidateV2ResponseFieldAccount     = big.NewInt(1 << 10)
+	emailValidateV2ResponseFieldDNS         = big.NewInt(1 << 11)
+	emailValidateV2ResponseFieldIP          = big.NewInt(1 << 12)
+	emailValidateV2ResponseFieldAddress     = big.NewInt(1 << 13)
+)
+
+// Validation result for one email address.
+type EmailValidateV2Response struct {
+	// Whether the validation finished. `false` when it could not be completed, for example on a timeout. The response is then still a 200, without `riskScore` and `riskLevel`.
+	Success bool `json:"success" url:"success"`
+	// The email address submitted for validation, as sent.
+	Email string `json:"email" url:"email"`
+	// The label sent in the request. Returned only when a `name` was sent.
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Deliverability assessment, always one of five values. `valid`: the mail server accepted the mailbox. `accept_all`: the server accepted the address, but the domain accepts every address, so the mailbox itself is unconfirmed. `invalid`: the address cannot receive mail. `risky`: the mailbox exists but delivery is likely to fail. `unknown`: no definite answer could be obtained, for example when the server asked to try again later or would not talk to the verifier.
+	Status EmailValidateV2ResponseStatus `json:"status" url:"status"`
+	// Whether the address is well-formed (RFC 5322). When `false`, `status` is always `invalid` and `reason` is `invalid_email` or `invalid_domain`.
+	ValidSyntax bool `json:"validSyntax" url:"validSyntax"`
+	// A fixed code for the outcome, always present. Branch on it rather than showing it to people. `accepted_email`: the mailbox was accepted, with status `valid`, or `accept_all` when the domain is catch-all. `rejected_email`: the mail server rejected the mailbox, status `invalid`. `invalid_email`: the address is malformed, for example a doubled @ sign, a space or a trailing dot, status `invalid`. `invalid_domain`: the domain is not a real domain name, has no MX record or accepts no mail, status `invalid`. `mailbox_full`: the mailbox is full, status `risky`. `greylisted`: the server asked the verifier to try again later, status `unknown`, and a later check often succeeds. `unavailable_smtp`: the mail server would not talk to the verifier, status `unknown`. `timeout`: the check could not finish in time. With status `unknown`, try the address again. With status `accept_all`, the domain accepts mail but the mailbox could not be confirmed in time, for example at a catch-all free provider such as Yahoo, and checking again shortly after usually gives `valid` or `invalid`. `unknown`: the outcome could not be determined, status `unknown`.
+	Reason EmailValidateV2ResponseReason `json:"reason" url:"reason"`
+	// A sentence for the outcome, meant for display. Left out when `status` is `valid`. The wording may change, so base logic on `status` and `reason`, not on this text.
+	Message *string `json:"message,omitempty" url:"message,omitempty"`
+	// How risky it is to accept this address, from 0 (lowest risk) to 100 (highest). It combines the verification result, the domain's reputation (disposable, spam, alias service, free provider), whether it is a role account and, if `ip` is sent, the reputation of that IP address. Left out when `success` is `false`: treat a missing score as unknown, not as low risk.
+	RiskScore *int `json:"riskScore,omitempty" url:"riskScore,omitempty"`
+	// Band for `riskScore`, sent exactly when `riskScore` is. Branch on this rather than on fixed score numbers, since the cut-offs may be tuned. `low`: 0 to 29. `medium`: 30 to 69. `high`: 70 to 100.
+	RiskLevel *EmailValidateV2ResponseRiskLevel `json:"riskLevel,omitempty" url:"riskLevel,omitempty"`
+	// Domain of the email address, with its reputation flags.
+	Domain *EmailValidateV2ResponseDomain `json:"domain,omitempty" url:"domain,omitempty"`
+	// Mailbox-level signals. Left out for a malformed address.
+	Account *EmailValidateV2ResponseAccount `json:"account,omitempty" url:"account,omitempty"`
+	// DNS records of the email domain. Left out when the domain publishes neither an MX nor an A record, and for a malformed address.
+	DNS *EmailValidateV2ResponseDNS `json:"dns,omitempty" url:"dns,omitempty"`
+	// The IP address sent in the request. Returned only when an `ip` was sent.
+	IP *string `json:"ip,omitempty" url:"ip,omitempty"`
+	// Geolocation and security data for the IP address. Returned only when an `ip` was sent. An invalid or reserved IP returns only `validIpAddress`, set to `false`.
+	Address *EmailValidateV2ResponseAddress `json:"address,omitempty" url:"address,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EmailValidateV2Response) GetSuccess() bool {
+	if e == nil {
+		return false
+	}
+	return e.Success
+}
+
+func (e *EmailValidateV2Response) GetEmail() string {
+	if e == nil {
+		return ""
+	}
+	return e.Email
+}
+
+func (e *EmailValidateV2Response) GetName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Name
+}
+
+func (e *EmailValidateV2Response) GetStatus() EmailValidateV2ResponseStatus {
+	if e == nil {
+		return ""
+	}
+	return e.Status
+}
+
+func (e *EmailValidateV2Response) GetValidSyntax() bool {
+	if e == nil {
+		return false
+	}
+	return e.ValidSyntax
+}
+
+func (e *EmailValidateV2Response) GetReason() EmailValidateV2ResponseReason {
+	if e == nil {
+		return ""
+	}
+	return e.Reason
+}
+
+func (e *EmailValidateV2Response) GetMessage() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Message
+}
+
+func (e *EmailValidateV2Response) GetRiskScore() *int {
+	if e == nil {
+		return nil
+	}
+	return e.RiskScore
+}
+
+func (e *EmailValidateV2Response) GetRiskLevel() *EmailValidateV2ResponseRiskLevel {
+	if e == nil {
+		return nil
+	}
+	return e.RiskLevel
+}
+
+func (e *EmailValidateV2Response) GetDomain() *EmailValidateV2ResponseDomain {
+	if e == nil {
+		return nil
+	}
+	return e.Domain
+}
+
+func (e *EmailValidateV2Response) GetAccount() *EmailValidateV2ResponseAccount {
+	if e == nil {
+		return nil
+	}
+	return e.Account
+}
+
+func (e *EmailValidateV2Response) GetDNS() *EmailValidateV2ResponseDNS {
+	if e == nil {
+		return nil
+	}
+	return e.DNS
+}
+
+func (e *EmailValidateV2Response) GetIP() *string {
+	if e == nil {
+		return nil
+	}
+	return e.IP
+}
+
+func (e *EmailValidateV2Response) GetAddress() *EmailValidateV2ResponseAddress {
+	if e == nil {
+		return nil
+	}
+	return e.Address
+}
+
+func (e *EmailValidateV2Response) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EmailValidateV2Response) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetSuccess(success bool) {
+	e.Success = success
+	e.require(emailValidateV2ResponseFieldSuccess)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetEmail(email string) {
+	e.Email = email
+	e.require(emailValidateV2ResponseFieldEmail)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetName(name *string) {
+	e.Name = name
+	e.require(emailValidateV2ResponseFieldName)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetStatus(status EmailValidateV2ResponseStatus) {
+	e.Status = status
+	e.require(emailValidateV2ResponseFieldStatus)
+}
+
+// SetValidSyntax sets the ValidSyntax field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetValidSyntax(validSyntax bool) {
+	e.ValidSyntax = validSyntax
+	e.require(emailValidateV2ResponseFieldValidSyntax)
+}
+
+// SetReason sets the Reason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetReason(reason EmailValidateV2ResponseReason) {
+	e.Reason = reason
+	e.require(emailValidateV2ResponseFieldReason)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetMessage(message *string) {
+	e.Message = message
+	e.require(emailValidateV2ResponseFieldMessage)
+}
+
+// SetRiskScore sets the RiskScore field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetRiskScore(riskScore *int) {
+	e.RiskScore = riskScore
+	e.require(emailValidateV2ResponseFieldRiskScore)
+}
+
+// SetRiskLevel sets the RiskLevel field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetRiskLevel(riskLevel *EmailValidateV2ResponseRiskLevel) {
+	e.RiskLevel = riskLevel
+	e.require(emailValidateV2ResponseFieldRiskLevel)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetDomain(domain *EmailValidateV2ResponseDomain) {
+	e.Domain = domain
+	e.require(emailValidateV2ResponseFieldDomain)
+}
+
+// SetAccount sets the Account field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetAccount(account *EmailValidateV2ResponseAccount) {
+	e.Account = account
+	e.require(emailValidateV2ResponseFieldAccount)
+}
+
+// SetDNS sets the DNS field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetDNS(dns *EmailValidateV2ResponseDNS) {
+	e.DNS = dns
+	e.require(emailValidateV2ResponseFieldDNS)
+}
+
+// SetIP sets the IP field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetIP(ip *string) {
+	e.IP = ip
+	e.require(emailValidateV2ResponseFieldIP)
+}
+
+// SetAddress sets the Address field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2Response) SetAddress(address *EmailValidateV2ResponseAddress) {
+	e.Address = address
+	e.require(emailValidateV2ResponseFieldAddress)
+}
+
+func (e *EmailValidateV2Response) UnmarshalJSON(data []byte) error {
+	type unmarshaler EmailValidateV2Response
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EmailValidateV2Response(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EmailValidateV2Response) MarshalJSON() ([]byte, error) {
+	type embed EmailValidateV2Response
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EmailValidateV2Response) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	emailValidateV2ResponseAccountFieldRole        = big.NewInt(1 << 0)
+	emailValidateV2ResponseAccountFieldFullMailBox = big.NewInt(1 << 1)
+)
+
+// Mailbox-level signals. Left out for a malformed address.
+type EmailValidateV2ResponseAccount struct {
+	// Whether the address is role-based, for example `admin@`, `support@`, `sales@`, `info@` or `contact@`.
+	Role bool `json:"role" url:"role"`
+	// Whether the mailbox is full. Returned only when the mail server response makes it clear.
+	FullMailBox *bool `json:"fullMailBox,omitempty" url:"fullMailBox,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EmailValidateV2ResponseAccount) GetRole() bool {
+	if e == nil {
+		return false
+	}
+	return e.Role
+}
+
+func (e *EmailValidateV2ResponseAccount) GetFullMailBox() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.FullMailBox
+}
+
+func (e *EmailValidateV2ResponseAccount) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EmailValidateV2ResponseAccount) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetRole sets the Role field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAccount) SetRole(role bool) {
+	e.Role = role
+	e.require(emailValidateV2ResponseAccountFieldRole)
+}
+
+// SetFullMailBox sets the FullMailBox field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAccount) SetFullMailBox(fullMailBox *bool) {
+	e.FullMailBox = fullMailBox
+	e.require(emailValidateV2ResponseAccountFieldFullMailBox)
+}
+
+func (e *EmailValidateV2ResponseAccount) UnmarshalJSON(data []byte) error {
+	type unmarshaler EmailValidateV2ResponseAccount
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EmailValidateV2ResponseAccount(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EmailValidateV2ResponseAccount) MarshalJSON() ([]byte, error) {
+	type embed EmailValidateV2ResponseAccount
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EmailValidateV2ResponseAccount) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	emailValidateV2ResponseAddressFieldValidIPAddress = big.NewInt(1 << 0)
+	emailValidateV2ResponseAddressFieldLocation       = big.NewInt(1 << 1)
+	emailValidateV2ResponseAddressFieldSecurity       = big.NewInt(1 << 2)
+)
+
+// Geolocation and security data for the IP address. Returned only when an `ip` was sent. An invalid or reserved IP returns only `validIpAddress`, set to `false`.
+type EmailValidateV2ResponseAddress struct {
+	// Whether the IP address was recognized by the geolocation provider. `false` for an invalid or reserved IP, which is still a 200 response.
+	ValidIPAddress *bool `json:"validIpAddress,omitempty" url:"validIpAddress,omitempty"`
+	// Geolocation data for the IP address.
+	Location *EmailValidateV2ResponseAddressLocation `json:"location,omitempty" url:"location,omitempty"`
+	// Threat and anonymity profile of the IP address.
+	Security *EmailValidateV2ResponseAddressSecurity `json:"security,omitempty" url:"security,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EmailValidateV2ResponseAddress) GetValidIPAddress() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.ValidIPAddress
+}
+
+func (e *EmailValidateV2ResponseAddress) GetLocation() *EmailValidateV2ResponseAddressLocation {
+	if e == nil {
+		return nil
+	}
+	return e.Location
+}
+
+func (e *EmailValidateV2ResponseAddress) GetSecurity() *EmailValidateV2ResponseAddressSecurity {
+	if e == nil {
+		return nil
+	}
+	return e.Security
+}
+
+func (e *EmailValidateV2ResponseAddress) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EmailValidateV2ResponseAddress) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetValidIPAddress sets the ValidIPAddress field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddress) SetValidIPAddress(validIPAddress *bool) {
+	e.ValidIPAddress = validIPAddress
+	e.require(emailValidateV2ResponseAddressFieldValidIPAddress)
+}
+
+// SetLocation sets the Location field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddress) SetLocation(location *EmailValidateV2ResponseAddressLocation) {
+	e.Location = location
+	e.require(emailValidateV2ResponseAddressFieldLocation)
+}
+
+// SetSecurity sets the Security field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddress) SetSecurity(security *EmailValidateV2ResponseAddressSecurity) {
+	e.Security = security
+	e.require(emailValidateV2ResponseAddressFieldSecurity)
+}
+
+func (e *EmailValidateV2ResponseAddress) UnmarshalJSON(data []byte) error {
+	type unmarshaler EmailValidateV2ResponseAddress
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EmailValidateV2ResponseAddress(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EmailValidateV2ResponseAddress) MarshalJSON() ([]byte, error) {
+	type embed EmailValidateV2ResponseAddress
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EmailValidateV2ResponseAddress) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	emailValidateV2ResponseAddressLocationFieldCity                = big.NewInt(1 << 0)
+	emailValidateV2ResponseAddressLocationFieldDistrict            = big.NewInt(1 << 1)
+	emailValidateV2ResponseAddressLocationFieldZipcode             = big.NewInt(1 << 2)
+	emailValidateV2ResponseAddressLocationFieldStateProv           = big.NewInt(1 << 3)
+	emailValidateV2ResponseAddressLocationFieldCountryName         = big.NewInt(1 << 4)
+	emailValidateV2ResponseAddressLocationFieldCountryNameOfficial = big.NewInt(1 << 5)
+	emailValidateV2ResponseAddressLocationFieldCountryCode2        = big.NewInt(1 << 6)
+	emailValidateV2ResponseAddressLocationFieldCountryCode3        = big.NewInt(1 << 7)
+	emailValidateV2ResponseAddressLocationFieldContinentName       = big.NewInt(1 << 8)
+	emailValidateV2ResponseAddressLocationFieldContinentCode       = big.NewInt(1 << 9)
+	emailValidateV2ResponseAddressLocationFieldAccuracyRadius      = big.NewInt(1 << 10)
+	emailValidateV2ResponseAddressLocationFieldConfidence          = big.NewInt(1 << 11)
+	emailValidateV2ResponseAddressLocationFieldIsEu                = big.NewInt(1 << 12)
+)
+
+// Geolocation data for the IP address.
+type EmailValidateV2ResponseAddressLocation struct {
+	// City or municipality of the IP address.
+	City *string `json:"city,omitempty" url:"city,omitempty"`
+	// District, neighborhood or sub-municipal division. Not included for every IP.
+	District *string `json:"district,omitempty" url:"district,omitempty"`
+	// Postal or ZIP code of the location.
+	Zipcode *string `json:"zipcode,omitempty" url:"zipcode,omitempty"`
+	// State, province or first-level administrative division.
+	StateProv *string `json:"state_prov,omitempty" url:"state_prov,omitempty"`
+	// Common country name in English.
+	CountryName *string `json:"country_name,omitempty" url:"country_name,omitempty"`
+	// Official country name.
+	CountryNameOfficial *string `json:"country_name_official,omitempty" url:"country_name_official,omitempty"`
+	// Two-letter country code (ISO 3166-1 alpha-2).
+	CountryCode2 *string `json:"country_code2,omitempty" url:"country_code2,omitempty"`
+	// Three-letter country code (ISO 3166-1 alpha-3).
+	CountryCode3 *string `json:"country_code3,omitempty" url:"country_code3,omitempty"`
+	// Continent name.
+	ContinentName *string `json:"continent_name,omitempty" url:"continent_name,omitempty"`
+	// Two-letter continent code.
+	ContinentCode *string `json:"continent_code,omitempty" url:"continent_code,omitempty"`
+	// Precision radius of the geolocation. Not included for every IP.
+	AccuracyRadius *string `json:"accuracy_radius,omitempty" url:"accuracy_radius,omitempty"`
+	// Confidence in the geolocation accuracy. Not included for every IP.
+	Confidence *string `json:"confidence,omitempty" url:"confidence,omitempty"`
+	// Whether the country is a member of the European Union.
+	IsEu *bool `json:"is_eu,omitempty" url:"is_eu,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetCity() *string {
+	if e == nil {
+		return nil
+	}
+	return e.City
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetDistrict() *string {
+	if e == nil {
+		return nil
+	}
+	return e.District
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetZipcode() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Zipcode
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetStateProv() *string {
+	if e == nil {
+		return nil
+	}
+	return e.StateProv
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetCountryName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.CountryName
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetCountryNameOfficial() *string {
+	if e == nil {
+		return nil
+	}
+	return e.CountryNameOfficial
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetCountryCode2() *string {
+	if e == nil {
+		return nil
+	}
+	return e.CountryCode2
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetCountryCode3() *string {
+	if e == nil {
+		return nil
+	}
+	return e.CountryCode3
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetContinentName() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ContinentName
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetContinentCode() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ContinentCode
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetAccuracyRadius() *string {
+	if e == nil {
+		return nil
+	}
+	return e.AccuracyRadius
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetConfidence() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Confidence
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetIsEu() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsEu
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetCity sets the City field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetCity(city *string) {
+	e.City = city
+	e.require(emailValidateV2ResponseAddressLocationFieldCity)
+}
+
+// SetDistrict sets the District field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetDistrict(district *string) {
+	e.District = district
+	e.require(emailValidateV2ResponseAddressLocationFieldDistrict)
+}
+
+// SetZipcode sets the Zipcode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetZipcode(zipcode *string) {
+	e.Zipcode = zipcode
+	e.require(emailValidateV2ResponseAddressLocationFieldZipcode)
+}
+
+// SetStateProv sets the StateProv field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetStateProv(stateProv *string) {
+	e.StateProv = stateProv
+	e.require(emailValidateV2ResponseAddressLocationFieldStateProv)
+}
+
+// SetCountryName sets the CountryName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetCountryName(countryName *string) {
+	e.CountryName = countryName
+	e.require(emailValidateV2ResponseAddressLocationFieldCountryName)
+}
+
+// SetCountryNameOfficial sets the CountryNameOfficial field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetCountryNameOfficial(countryNameOfficial *string) {
+	e.CountryNameOfficial = countryNameOfficial
+	e.require(emailValidateV2ResponseAddressLocationFieldCountryNameOfficial)
+}
+
+// SetCountryCode2 sets the CountryCode2 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetCountryCode2(countryCode2 *string) {
+	e.CountryCode2 = countryCode2
+	e.require(emailValidateV2ResponseAddressLocationFieldCountryCode2)
+}
+
+// SetCountryCode3 sets the CountryCode3 field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetCountryCode3(countryCode3 *string) {
+	e.CountryCode3 = countryCode3
+	e.require(emailValidateV2ResponseAddressLocationFieldCountryCode3)
+}
+
+// SetContinentName sets the ContinentName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetContinentName(continentName *string) {
+	e.ContinentName = continentName
+	e.require(emailValidateV2ResponseAddressLocationFieldContinentName)
+}
+
+// SetContinentCode sets the ContinentCode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetContinentCode(continentCode *string) {
+	e.ContinentCode = continentCode
+	e.require(emailValidateV2ResponseAddressLocationFieldContinentCode)
+}
+
+// SetAccuracyRadius sets the AccuracyRadius field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetAccuracyRadius(accuracyRadius *string) {
+	e.AccuracyRadius = accuracyRadius
+	e.require(emailValidateV2ResponseAddressLocationFieldAccuracyRadius)
+}
+
+// SetConfidence sets the Confidence field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetConfidence(confidence *string) {
+	e.Confidence = confidence
+	e.require(emailValidateV2ResponseAddressLocationFieldConfidence)
+}
+
+// SetIsEu sets the IsEu field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressLocation) SetIsEu(isEu *bool) {
+	e.IsEu = isEu
+	e.require(emailValidateV2ResponseAddressLocationFieldIsEu)
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) UnmarshalJSON(data []byte) error {
+	type unmarshaler EmailValidateV2ResponseAddressLocation
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EmailValidateV2ResponseAddressLocation(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) MarshalJSON() ([]byte, error) {
+	type embed EmailValidateV2ResponseAddressLocation
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EmailValidateV2ResponseAddressLocation) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	emailValidateV2ResponseAddressSecurityFieldThreatScore     = big.NewInt(1 << 0)
+	emailValidateV2ResponseAddressSecurityFieldIsTor           = big.NewInt(1 << 1)
+	emailValidateV2ResponseAddressSecurityFieldIsProxy         = big.NewInt(1 << 2)
+	emailValidateV2ResponseAddressSecurityFieldProxyType       = big.NewInt(1 << 3)
+	emailValidateV2ResponseAddressSecurityFieldProxyProvider   = big.NewInt(1 << 4)
+	emailValidateV2ResponseAddressSecurityFieldIsAnonymous     = big.NewInt(1 << 5)
+	emailValidateV2ResponseAddressSecurityFieldIsKnownAttacker = big.NewInt(1 << 6)
+	emailValidateV2ResponseAddressSecurityFieldIsSpam          = big.NewInt(1 << 7)
+	emailValidateV2ResponseAddressSecurityFieldIsBot           = big.NewInt(1 << 8)
+	emailValidateV2ResponseAddressSecurityFieldIsCloudProvider = big.NewInt(1 << 9)
+	emailValidateV2ResponseAddressSecurityFieldCloudProvider   = big.NewInt(1 << 10)
+)
+
+// Threat and anonymity profile of the IP address.
+type EmailValidateV2ResponseAddressSecurity struct {
+	// Risk score of the IP address. Higher values mean higher security risk.
+	ThreatScore *int `json:"threat_score,omitempty" url:"threat_score,omitempty"`
+	// Whether the IP address is routed through the Tor network.
+	IsTor *bool `json:"is_tor,omitempty" url:"is_tor,omitempty"`
+	// Whether the IP address operates as a proxy server.
+	IsProxy *bool `json:"is_proxy,omitempty" url:"is_proxy,omitempty"`
+	// Type of proxy, for example `VPN`, `HTTP` or `SOCKS`. Included only when `is_proxy` is `true`, and not for every proxy.
+	ProxyType *string `json:"proxy_type,omitempty" url:"proxy_type,omitempty"`
+	// Service operating the proxy. Included only when `is_proxy` is `true`.
+	ProxyProvider *string `json:"proxy_provider,omitempty" url:"proxy_provider,omitempty"`
+	// Whether the IP address hides the identity of its user.
+	IsAnonymous *bool `json:"is_anonymous,omitempty" url:"is_anonymous,omitempty"`
+	// Whether the IP address is a confirmed malicious source.
+	IsKnownAttacker *bool `json:"is_known_attacker,omitempty" url:"is_known_attacker,omitempty"`
+	// Whether the IP address is associated with sending spam.
+	IsSpam *bool `json:"is_spam,omitempty" url:"is_spam,omitempty"`
+	// Whether the IP address belongs to a bot network.
+	IsBot *bool `json:"is_bot,omitempty" url:"is_bot,omitempty"`
+	// Whether the IP address belongs to a cloud provider.
+	IsCloudProvider *bool `json:"is_cloud_provider,omitempty" url:"is_cloud_provider,omitempty"`
+	// Name of the cloud or hosting provider. An empty string when there is none.
+	CloudProvider *string `json:"cloud_provider,omitempty" url:"cloud_provider,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetThreatScore() *int {
+	if e == nil {
+		return nil
+	}
+	return e.ThreatScore
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetIsTor() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsTor
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetIsProxy() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsProxy
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetProxyType() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ProxyType
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetProxyProvider() *string {
+	if e == nil {
+		return nil
+	}
+	return e.ProxyProvider
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetIsAnonymous() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsAnonymous
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetIsKnownAttacker() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsKnownAttacker
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetIsSpam() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsSpam
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetIsBot() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsBot
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetIsCloudProvider() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.IsCloudProvider
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetCloudProvider() *string {
+	if e == nil {
+		return nil
+	}
+	return e.CloudProvider
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetThreatScore sets the ThreatScore field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetThreatScore(threatScore *int) {
+	e.ThreatScore = threatScore
+	e.require(emailValidateV2ResponseAddressSecurityFieldThreatScore)
+}
+
+// SetIsTor sets the IsTor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetIsTor(isTor *bool) {
+	e.IsTor = isTor
+	e.require(emailValidateV2ResponseAddressSecurityFieldIsTor)
+}
+
+// SetIsProxy sets the IsProxy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetIsProxy(isProxy *bool) {
+	e.IsProxy = isProxy
+	e.require(emailValidateV2ResponseAddressSecurityFieldIsProxy)
+}
+
+// SetProxyType sets the ProxyType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetProxyType(proxyType *string) {
+	e.ProxyType = proxyType
+	e.require(emailValidateV2ResponseAddressSecurityFieldProxyType)
+}
+
+// SetProxyProvider sets the ProxyProvider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetProxyProvider(proxyProvider *string) {
+	e.ProxyProvider = proxyProvider
+	e.require(emailValidateV2ResponseAddressSecurityFieldProxyProvider)
+}
+
+// SetIsAnonymous sets the IsAnonymous field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetIsAnonymous(isAnonymous *bool) {
+	e.IsAnonymous = isAnonymous
+	e.require(emailValidateV2ResponseAddressSecurityFieldIsAnonymous)
+}
+
+// SetIsKnownAttacker sets the IsKnownAttacker field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetIsKnownAttacker(isKnownAttacker *bool) {
+	e.IsKnownAttacker = isKnownAttacker
+	e.require(emailValidateV2ResponseAddressSecurityFieldIsKnownAttacker)
+}
+
+// SetIsSpam sets the IsSpam field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetIsSpam(isSpam *bool) {
+	e.IsSpam = isSpam
+	e.require(emailValidateV2ResponseAddressSecurityFieldIsSpam)
+}
+
+// SetIsBot sets the IsBot field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetIsBot(isBot *bool) {
+	e.IsBot = isBot
+	e.require(emailValidateV2ResponseAddressSecurityFieldIsBot)
+}
+
+// SetIsCloudProvider sets the IsCloudProvider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetIsCloudProvider(isCloudProvider *bool) {
+	e.IsCloudProvider = isCloudProvider
+	e.require(emailValidateV2ResponseAddressSecurityFieldIsCloudProvider)
+}
+
+// SetCloudProvider sets the CloudProvider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseAddressSecurity) SetCloudProvider(cloudProvider *string) {
+	e.CloudProvider = cloudProvider
+	e.require(emailValidateV2ResponseAddressSecurityFieldCloudProvider)
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) UnmarshalJSON(data []byte) error {
+	type unmarshaler EmailValidateV2ResponseAddressSecurity
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EmailValidateV2ResponseAddressSecurity(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) MarshalJSON() ([]byte, error) {
+	type embed EmailValidateV2ResponseAddressSecurity
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EmailValidateV2ResponseAddressSecurity) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	emailValidateV2ResponseDNSFieldMxRecord = big.NewInt(1 << 0)
+	emailValidateV2ResponseDNSFieldARecord  = big.NewInt(1 << 1)
+)
+
+// DNS records of the email domain. Left out when the domain publishes neither an MX nor an A record, and for a malformed address.
+type EmailValidateV2ResponseDNS struct {
+	// Every mail host at the domain's lowest MX preference, not just one. Hostnames keep their trailing dot. `["."]` means the domain publishes a null MX and accepts no mail at all. Left out when the domain has no MX record: check `aRecord` in that case.
+	MxRecord []string `json:"mxRecord,omitempty" url:"mxRecord,omitempty"`
+	// IPv4 addresses from the A records of the domain. Returned when the domain has no MX record but does resolve.
+	ARecord []string `json:"aRecord,omitempty" url:"aRecord,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EmailValidateV2ResponseDNS) GetMxRecord() []string {
+	if e == nil {
+		return nil
+	}
+	return e.MxRecord
+}
+
+func (e *EmailValidateV2ResponseDNS) GetARecord() []string {
+	if e == nil {
+		return nil
+	}
+	return e.ARecord
+}
+
+func (e *EmailValidateV2ResponseDNS) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EmailValidateV2ResponseDNS) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetMxRecord sets the MxRecord field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseDNS) SetMxRecord(mxRecord []string) {
+	e.MxRecord = mxRecord
+	e.require(emailValidateV2ResponseDNSFieldMxRecord)
+}
+
+// SetARecord sets the ARecord field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseDNS) SetARecord(aRecord []string) {
+	e.ARecord = aRecord
+	e.require(emailValidateV2ResponseDNSFieldARecord)
+}
+
+func (e *EmailValidateV2ResponseDNS) UnmarshalJSON(data []byte) error {
+	type unmarshaler EmailValidateV2ResponseDNS
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EmailValidateV2ResponseDNS(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EmailValidateV2ResponseDNS) MarshalJSON() ([]byte, error) {
+	type embed EmailValidateV2ResponseDNS
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EmailValidateV2ResponseDNS) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	emailValidateV2ResponseDomainFieldName        = big.NewInt(1 << 0)
+	emailValidateV2ResponseDomainFieldValidDomain = big.NewInt(1 << 1)
+	emailValidateV2ResponseDomainFieldDisposable  = big.NewInt(1 << 2)
+	emailValidateV2ResponseDomainFieldSpam        = big.NewInt(1 << 3)
+	emailValidateV2ResponseDomainFieldFree        = big.NewInt(1 << 4)
+	emailValidateV2ResponseDomainFieldAlias       = big.NewInt(1 << 5)
+	emailValidateV2ResponseDomainFieldAliasType   = big.NewInt(1 << 6)
+)
+
+// Domain of the email address, with its reputation flags.
+type EmailValidateV2ResponseDomain struct {
+	// Domain part of the email address.
+	Name string `json:"name" url:"name"`
+	// Whether the domain resolves and is set up for mail.
+	ValidDomain bool `json:"validDomain" url:"validDomain"`
+	// Whether the domain belongs to a known temporary or disposable email provider. Left out when no domain can be read from the address.
+	Disposable *bool `json:"disposable,omitempty" url:"disposable,omitempty"`
+	// Whether the domain is listed in spam databases. Left out when no domain can be read from the address.
+	Spam *bool `json:"spam,omitempty" url:"spam,omitempty"`
+	// Whether the domain is a free or consumer email provider. Left out when no domain can be read from the address.
+	Free *bool `json:"free,omitempty" url:"free,omitempty"`
+	// Whether the domain is an alias service, for example duck.com, SimpleLogin or addy.io, that forwards mail to a real, lasting inbox under a different address. An alias domain is not reported as `disposable`.
+	Alias bool `json:"alias" url:"alias"`
+	// Returned only when `alias` is `true`. `free`: anyone can create aliases at this service for free. `premium`: the service needs a paid plan for aliases, or offers both free and paid plans.
+	AliasType *EmailValidateV2ResponseDomainAliasType `json:"aliasType,omitempty" url:"aliasType,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *EmailValidateV2ResponseDomain) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EmailValidateV2ResponseDomain) GetValidDomain() bool {
+	if e == nil {
+		return false
+	}
+	return e.ValidDomain
+}
+
+func (e *EmailValidateV2ResponseDomain) GetDisposable() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.Disposable
+}
+
+func (e *EmailValidateV2ResponseDomain) GetSpam() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.Spam
+}
+
+func (e *EmailValidateV2ResponseDomain) GetFree() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.Free
+}
+
+func (e *EmailValidateV2ResponseDomain) GetAlias() bool {
+	if e == nil {
+		return false
+	}
+	return e.Alias
+}
+
+func (e *EmailValidateV2ResponseDomain) GetAliasType() *EmailValidateV2ResponseDomainAliasType {
+	if e == nil {
+		return nil
+	}
+	return e.AliasType
+}
+
+func (e *EmailValidateV2ResponseDomain) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *EmailValidateV2ResponseDomain) require(field *big.Int) {
+	next := new(big.Int)
+	if e.explicitFields != nil {
+		next.Set(e.explicitFields)
+	}
+	next.Or(next, field)
+	e.explicitFields = next
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseDomain) SetName(name string) {
+	e.Name = name
+	e.require(emailValidateV2ResponseDomainFieldName)
+}
+
+// SetValidDomain sets the ValidDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseDomain) SetValidDomain(validDomain bool) {
+	e.ValidDomain = validDomain
+	e.require(emailValidateV2ResponseDomainFieldValidDomain)
+}
+
+// SetDisposable sets the Disposable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseDomain) SetDisposable(disposable *bool) {
+	e.Disposable = disposable
+	e.require(emailValidateV2ResponseDomainFieldDisposable)
+}
+
+// SetSpam sets the Spam field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseDomain) SetSpam(spam *bool) {
+	e.Spam = spam
+	e.require(emailValidateV2ResponseDomainFieldSpam)
+}
+
+// SetFree sets the Free field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseDomain) SetFree(free *bool) {
+	e.Free = free
+	e.require(emailValidateV2ResponseDomainFieldFree)
+}
+
+// SetAlias sets the Alias field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseDomain) SetAlias(alias bool) {
+	e.Alias = alias
+	e.require(emailValidateV2ResponseDomainFieldAlias)
+}
+
+// SetAliasType sets the AliasType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailValidateV2ResponseDomain) SetAliasType(aliasType *EmailValidateV2ResponseDomainAliasType) {
+	e.AliasType = aliasType
+	e.require(emailValidateV2ResponseDomainFieldAliasType)
+}
+
+func (e *EmailValidateV2ResponseDomain) UnmarshalJSON(data []byte) error {
+	type unmarshaler EmailValidateV2ResponseDomain
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = EmailValidateV2ResponseDomain(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *EmailValidateV2ResponseDomain) MarshalJSON() ([]byte, error) {
+	type embed EmailValidateV2ResponseDomain
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *EmailValidateV2ResponseDomain) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+// Returned only when `alias` is `true`. `free`: anyone can create aliases at this service for free. `premium`: the service needs a paid plan for aliases, or offers both free and paid plans.
+type EmailValidateV2ResponseDomainAliasType string
+
+const (
+	EmailValidateV2ResponseDomainAliasTypeFree    EmailValidateV2ResponseDomainAliasType = "free"
+	EmailValidateV2ResponseDomainAliasTypePremium EmailValidateV2ResponseDomainAliasType = "premium"
+)
+
+func NewEmailValidateV2ResponseDomainAliasTypeFromString(s string) (EmailValidateV2ResponseDomainAliasType, error) {
+	switch s {
+	case "free":
+		return EmailValidateV2ResponseDomainAliasTypeFree, nil
+	case "premium":
+		return EmailValidateV2ResponseDomainAliasTypePremium, nil
+	}
+	var t EmailValidateV2ResponseDomainAliasType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EmailValidateV2ResponseDomainAliasType) Ptr() *EmailValidateV2ResponseDomainAliasType {
+	return &e
+}
+
+// A fixed code for the outcome, always present. Branch on it rather than showing it to people. `accepted_email`: the mailbox was accepted, with status `valid`, or `accept_all` when the domain is catch-all. `rejected_email`: the mail server rejected the mailbox, status `invalid`. `invalid_email`: the address is malformed, for example a doubled @ sign, a space or a trailing dot, status `invalid`. `invalid_domain`: the domain is not a real domain name, has no MX record or accepts no mail, status `invalid`. `mailbox_full`: the mailbox is full, status `risky`. `greylisted`: the server asked the verifier to try again later, status `unknown`, and a later check often succeeds. `unavailable_smtp`: the mail server would not talk to the verifier, status `unknown`. `timeout`: the check could not finish in time. With status `unknown`, try the address again. With status `accept_all`, the domain accepts mail but the mailbox could not be confirmed in time, for example at a catch-all free provider such as Yahoo, and checking again shortly after usually gives `valid` or `invalid`. `unknown`: the outcome could not be determined, status `unknown`.
+type EmailValidateV2ResponseReason string
+
+const (
+	EmailValidateV2ResponseReasonAcceptedEmail   EmailValidateV2ResponseReason = "accepted_email"
+	EmailValidateV2ResponseReasonRejectedEmail   EmailValidateV2ResponseReason = "rejected_email"
+	EmailValidateV2ResponseReasonInvalidEmail    EmailValidateV2ResponseReason = "invalid_email"
+	EmailValidateV2ResponseReasonInvalidDomain   EmailValidateV2ResponseReason = "invalid_domain"
+	EmailValidateV2ResponseReasonMailboxFull     EmailValidateV2ResponseReason = "mailbox_full"
+	EmailValidateV2ResponseReasonGreylisted      EmailValidateV2ResponseReason = "greylisted"
+	EmailValidateV2ResponseReasonUnavailableSMTP EmailValidateV2ResponseReason = "unavailable_smtp"
+	EmailValidateV2ResponseReasonTimeout         EmailValidateV2ResponseReason = "timeout"
+	EmailValidateV2ResponseReasonUnknown         EmailValidateV2ResponseReason = "unknown"
+)
+
+func NewEmailValidateV2ResponseReasonFromString(s string) (EmailValidateV2ResponseReason, error) {
+	switch s {
+	case "accepted_email":
+		return EmailValidateV2ResponseReasonAcceptedEmail, nil
+	case "rejected_email":
+		return EmailValidateV2ResponseReasonRejectedEmail, nil
+	case "invalid_email":
+		return EmailValidateV2ResponseReasonInvalidEmail, nil
+	case "invalid_domain":
+		return EmailValidateV2ResponseReasonInvalidDomain, nil
+	case "mailbox_full":
+		return EmailValidateV2ResponseReasonMailboxFull, nil
+	case "greylisted":
+		return EmailValidateV2ResponseReasonGreylisted, nil
+	case "unavailable_smtp":
+		return EmailValidateV2ResponseReasonUnavailableSMTP, nil
+	case "timeout":
+		return EmailValidateV2ResponseReasonTimeout, nil
+	case "unknown":
+		return EmailValidateV2ResponseReasonUnknown, nil
+	}
+	var t EmailValidateV2ResponseReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EmailValidateV2ResponseReason) Ptr() *EmailValidateV2ResponseReason {
+	return &e
+}
+
+// Band for `riskScore`, sent exactly when `riskScore` is. Branch on this rather than on fixed score numbers, since the cut-offs may be tuned. `low`: 0 to 29. `medium`: 30 to 69. `high`: 70 to 100.
+type EmailValidateV2ResponseRiskLevel string
+
+const (
+	EmailValidateV2ResponseRiskLevelLow    EmailValidateV2ResponseRiskLevel = "low"
+	EmailValidateV2ResponseRiskLevelMedium EmailValidateV2ResponseRiskLevel = "medium"
+	EmailValidateV2ResponseRiskLevelHigh   EmailValidateV2ResponseRiskLevel = "high"
+)
+
+func NewEmailValidateV2ResponseRiskLevelFromString(s string) (EmailValidateV2ResponseRiskLevel, error) {
+	switch s {
+	case "low":
+		return EmailValidateV2ResponseRiskLevelLow, nil
+	case "medium":
+		return EmailValidateV2ResponseRiskLevelMedium, nil
+	case "high":
+		return EmailValidateV2ResponseRiskLevelHigh, nil
+	}
+	var t EmailValidateV2ResponseRiskLevel
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EmailValidateV2ResponseRiskLevel) Ptr() *EmailValidateV2ResponseRiskLevel {
+	return &e
+}
+
+// Deliverability assessment, always one of five values. `valid`: the mail server accepted the mailbox. `accept_all`: the server accepted the address, but the domain accepts every address, so the mailbox itself is unconfirmed. `invalid`: the address cannot receive mail. `risky`: the mailbox exists but delivery is likely to fail. `unknown`: no definite answer could be obtained, for example when the server asked to try again later or would not talk to the verifier.
+type EmailValidateV2ResponseStatus string
+
+const (
+	EmailValidateV2ResponseStatusValid     EmailValidateV2ResponseStatus = "valid"
+	EmailValidateV2ResponseStatusAcceptAll EmailValidateV2ResponseStatus = "accept_all"
+	EmailValidateV2ResponseStatusInvalid   EmailValidateV2ResponseStatus = "invalid"
+	EmailValidateV2ResponseStatusRisky     EmailValidateV2ResponseStatus = "risky"
+	EmailValidateV2ResponseStatusUnknown   EmailValidateV2ResponseStatus = "unknown"
+)
+
+func NewEmailValidateV2ResponseStatusFromString(s string) (EmailValidateV2ResponseStatus, error) {
+	switch s {
+	case "valid":
+		return EmailValidateV2ResponseStatusValid, nil
+	case "accept_all":
+		return EmailValidateV2ResponseStatusAcceptAll, nil
+	case "invalid":
+		return EmailValidateV2ResponseStatusInvalid, nil
+	case "risky":
+		return EmailValidateV2ResponseStatusRisky, nil
+	case "unknown":
+		return EmailValidateV2ResponseStatusUnknown, nil
+	}
+	var t EmailValidateV2ResponseStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EmailValidateV2ResponseStatus) Ptr() *EmailValidateV2ResponseStatus {
+	return &e
+}
+
 type FloodForecastRequestFormat string
 
 const (
@@ -109269,6 +114530,180 @@ func (n *NotFoundErrorBodyUnresolvedValue) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", n)
+}
+
+type OcrPredictRequestModel string
+
+const (
+	OcrPredictRequestModelOcrV1     OcrPredictRequestModel = "ocr-v1"
+	OcrPredictRequestModelMiniOcrV1 OcrPredictRequestModel = "mini-ocr-v1"
+)
+
+func NewOcrPredictRequestModelFromString(s string) (OcrPredictRequestModel, error) {
+	switch s {
+	case "ocr-v1":
+		return OcrPredictRequestModelOcrV1, nil
+	case "mini-ocr-v1":
+		return OcrPredictRequestModelMiniOcrV1, nil
+	}
+	var t OcrPredictRequestModel
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (o OcrPredictRequestModel) Ptr() *OcrPredictRequestModel {
+	return &o
+}
+
+var (
+	ocrPredictResponseFieldOcrText = big.NewInt(1 << 0)
+)
+
+// The text read from the files sent.
+type OcrPredictResponse struct {
+	// One entry for each image, page, file or zone sent, in the order sent. By default each entry is a string, with line breaks as \n and tables as HTML. With new_line=1 each entry is an array of strings, one for each line. For a text CAPTCHA the string is the code.
+	OcrText []*OcrPredictResponseOcrTextItem `json:"OCRText" url:"OCRText"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (o *OcrPredictResponse) GetOcrText() []*OcrPredictResponseOcrTextItem {
+	if o == nil {
+		return nil
+	}
+	return o.OcrText
+}
+
+func (o *OcrPredictResponse) GetExtraProperties() map[string]interface{} {
+	if o == nil {
+		return nil
+	}
+	return o.extraProperties
+}
+
+func (o *OcrPredictResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if o.explicitFields != nil {
+		next.Set(o.explicitFields)
+	}
+	next.Or(next, field)
+	o.explicitFields = next
+}
+
+// SetOcrText sets the OcrText field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (o *OcrPredictResponse) SetOcrText(ocrText []*OcrPredictResponseOcrTextItem) {
+	o.OcrText = ocrText
+	o.require(ocrPredictResponseFieldOcrText)
+}
+
+func (o *OcrPredictResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler OcrPredictResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*o = OcrPredictResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *o)
+	if err != nil {
+		return err
+	}
+	o.extraProperties = extraProperties
+	o.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (o *OcrPredictResponse) MarshalJSON() ([]byte, error) {
+	type embed OcrPredictResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*o),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, o.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (o *OcrPredictResponse) String() string {
+	if o == nil {
+		return "<nil>"
+	}
+	if len(o.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(o.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(o); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", o)
+}
+
+type OcrPredictResponseOcrTextItem struct {
+	// The text of one image, page, file or zone. Line breaks are \n and tables are HTML.
+	String string
+	// The text of one image, page, file or zone split into lines. Returned when new_line=1.
+	StringList []string
+
+	typ string
+}
+
+func (o *OcrPredictResponseOcrTextItem) GetString() string {
+	if o == nil {
+		return ""
+	}
+	return o.String
+}
+
+func (o *OcrPredictResponseOcrTextItem) GetStringList() []string {
+	if o == nil {
+		return nil
+	}
+	return o.StringList
+}
+
+func (o *OcrPredictResponseOcrTextItem) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		o.typ = "String"
+		o.String = valueString
+		return nil
+	}
+	var valueStringList []string
+	if err := json.Unmarshal(data, &valueStringList); err == nil {
+		o.typ = "StringList"
+		o.StringList = valueStringList
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, o)
+}
+
+func (o OcrPredictResponseOcrTextItem) MarshalJSON() ([]byte, error) {
+	if o.typ == "String" || o.String != "" {
+		return json.Marshal(o.String)
+	}
+	if o.typ == "StringList" || o.StringList != nil {
+		return json.Marshal(o.StringList)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", o)
+}
+
+type OcrPredictResponseOcrTextItemVisitor interface {
+	VisitString(string) error
+	VisitStringList([]string) error
+}
+
+func (o *OcrPredictResponseOcrTextItem) Accept(visitor OcrPredictResponseOcrTextItemVisitor) error {
+	if o.typ == "String" || o.String != "" {
+		return visitor.VisitString(o.String)
+	}
+	if o.typ == "StringList" || o.StringList != nil {
+		return visitor.VisitStringList(o.StringList)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", o)
 }
 
 var (

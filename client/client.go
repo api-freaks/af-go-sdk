@@ -688,6 +688,66 @@ func (c *Client) BulkDisposableEmailCheckV2(
 	return response.Body, nil
 }
 
+// Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+//
+// Example:
+//
+//	request := &v2.EmailValidateV2Request{
+//	    APIKey: "apiKey",
+//	    Email: "email",
+//	}
+//	_, err := client.EmailValidateV2(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) EmailValidateV2(
+	ctx context.Context,
+	request *v2.EmailValidateV2Request,
+	opts ...option.RequestOption,
+) (*v2.EmailValidateV2Response, error) {
+	response, err := c.WithRawResponse.EmailValidateV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+//
+// Example:
+//
+//	request := &v2.BulkEmailValidateV2Request{
+//	    APIKey: "apiKey",
+//	    EmailData: []*v2.BulkEmailValidateV2RequestEmailDataItem{
+//	        &v2.BulkEmailValidateV2RequestEmailDataItem{
+//	            Email: "email",
+//	        },
+//	    },
+//	}
+//	_, err := client.BulkEmailValidateV2(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) BulkEmailValidateV2(
+	ctx context.Context,
+	request *v2.BulkEmailValidateV2Request,
+	opts ...option.RequestOption,
+) (*v2.BulkEmailValidateV2Response, error) {
+	response, err := c.WithRawResponse.BulkEmailValidateV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Validates a single phone number and returns detailed metadata including carrier, line type, geolocation, time zones, and standardized formats.
 //
 // Example:
@@ -1140,6 +1200,92 @@ func (c *Client) BulkDomainWhoisLookupV2(
 	opts ...option.RequestOption,
 ) (*v2.BulkDomainWhoisLookupV2Response, error) {
 	response, err := c.WithRawResponse.BulkDomainWhoisLookupV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+//
+// Example:
+//
+//	request := &v2.DomainAvailabilityCheckV2Request{
+//	    APIKey: "apiKey",
+//	    Domain: "domain",
+//	}
+//	_, err := client.DomainAvailabilityCheckV2(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) DomainAvailabilityCheckV2(
+	ctx context.Context,
+	request *v2.DomainAvailabilityCheckV2Request,
+	opts ...option.RequestOption,
+) (*v2.DomainAvailabilityCheckV2Response, error) {
+	response, err := c.WithRawResponse.DomainAvailabilityCheckV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+//
+// Example:
+//
+//	request := &v2.BulkDomainAvailabilityCheckV2Request{
+//	    APIKey: "apiKey",
+//	    DomainNames: []string{
+//	        "domainNames",
+//	    },
+//	}
+//	_, err := client.BulkDomainAvailabilityCheckV2(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) BulkDomainAvailabilityCheckV2(
+	ctx context.Context,
+	request *v2.BulkDomainAvailabilityCheckV2Request,
+	opts ...option.RequestOption,
+) (*v2.BulkDomainAvailabilityCheckV2Response, error) {
+	response, err := c.WithRawResponse.BulkDomainAvailabilityCheckV2(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+//
+// Example:
+//
+//	request := &v2.DomainAvailabilitySuggestionsV2Request{
+//	    APIKey: "apiKey",
+//	    Domain: "domain",
+//	}
+//	_, err := client.DomainAvailabilitySuggestionsV2(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) DomainAvailabilitySuggestionsV2(
+	ctx context.Context,
+	request *v2.DomainAvailabilitySuggestionsV2Request,
+	opts ...option.RequestOption,
+) (*v2.DomainAvailabilitySuggestionsV2Response, error) {
+	response, err := c.WithRawResponse.DomainAvailabilitySuggestionsV2(
 		ctx,
 		request,
 		opts...,
@@ -2179,6 +2325,37 @@ func (c *Client) BulkScreenshotCapture(
 	opts ...option.RequestOption,
 ) (*v2.BulkScreenshotCaptureResponse, error) {
 	response, err := c.WithRawResponse.BulkScreenshotCapture(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+//
+// Example:
+//
+//	request := &v2.OcrPredictRequest{
+//	    APIKey: "apiKey",
+//	    Model: v2.OcrPredictRequestModelOcrV1,
+//	    File: strings.NewReader(
+//	        "",
+//	    ),
+//	}
+//	_, err := client.OcrPredict(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) OcrPredict(
+	ctx context.Context,
+	request *v2.OcrPredictRequest,
+	opts ...option.RequestOption,
+) (*v2.OcrPredictResponse, error) {
+	response, err := c.WithRawResponse.OcrPredict(
 		ctx,
 		request,
 		opts...,
